@@ -1,4 +1,4 @@
-# CareOS eval harness (WE / ST-245 — docs/16 §3.1)
+# Selmou AI eval harness (WE / ST-245 — docs/16 §3.1)
 
 The merge gate for every registry prompt. Each AI capability ships **with** a case set;
 a prompt change that regresses its cases fails CI before it reaches a human.
@@ -67,4 +67,4 @@ one, so anybody who can see the run can tell these four apart without asking:
 | `Eval gate unarmed` | No `OPENAI_API_KEY`, or the local registry is unreachable | Set the secret (CI) or export the key (local) |
 
 `CAREOS_EVALS_MODEL` overrides `ai_capability.model` for EVALUATION ONLY — the registry pin
-is still what ships. Use it when the provider does not serve CareOS's own model vocabulary.
+is still what ships. Use it when the provider does not serve Selmou AI's own model vocabulary.

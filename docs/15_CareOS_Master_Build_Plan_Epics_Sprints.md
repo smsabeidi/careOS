@@ -1,4 +1,4 @@
-# CareOS — Master Build Plan: Epics, Stories & Sprint Map
+# Selmou AI — Master Build Plan: Epics, Stories & Sprint Map
 
 **Client:** American Care Team (Maryland) · **Document:** 15 of 15 · **Version:** 1.2 (Draft) · **Prepared by:** OCTSERVICES LLC
 **Implements:** Doc 04 phases on the Doc 06 stack; stories trace to Doc 01/05 FRs; gates per Doc 12; ops per Doc 13; the verified-visit layer per Doc 17.
@@ -62,7 +62,7 @@ The Supabase/Vercel consolidation removes the dedicated infra/platform role from
 | S7 | Field completeness + pilot migration | Voice notes (T2) · task checklists · family-update drafts (T2, behind flag) · exec dashboard v1 · pilot cohort migrated (M0) · founder demo = full loop |
 | S8 | Hardening & UAT | Perf/load, pentest window, restore drill, chaos drills · UAT tranches + fixes · wave migration (M1) begins · release-gate checklist to green |
 
-Phase-1 exit = Doc 04 Milestone-2 acceptance: the agency runs intake→schedule→visit→document→comply→prove on CareOS for the pilot-plus cohort, parallel-run underway. (Phases 2–3 continue per Doc 04 roadmap + Doc 05 §8 AI phases — plan refresh at S8 retro.)
+Phase-1 exit = Doc 04 Milestone-2 acceptance: the agency runs intake→schedule→visit→document→comply→prove on Selmou AI for the pilot-plus cohort, parallel-run underway. (Phases 2–3 continue per Doc 04 roadmap + Doc 05 §8 AI phases — plan refresh at S8 retro.)
 
 ## 4. Story detail — Sprints 0–3 (IDs stable; ACs are the acceptance contract)
 

@@ -190,7 +190,7 @@ export function AttentionQueuePanel({
       </div>
 
       <p className="mb-4 text-[13px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-        Everything waiting on you, from every part of CareOS, in one list ordered by how
+        Everything waiting on you, from every part of Selmou AI, in one list ordered by how
         serious it is and how long it has waited. You only see what your own access already
         lets you see. Acknowledging a row takes it off your queue and puts your name and the
         time on the record — it never deletes anything, and it never clears it from anyone

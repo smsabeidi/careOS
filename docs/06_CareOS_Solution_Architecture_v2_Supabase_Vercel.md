@@ -1,4 +1,4 @@
-# CareOS — Solution Architecture v2 (Supabase + Vercel Edition)
+# Selmou AI — Solution Architecture v2 (Supabase + Vercel Edition)
 
 **Client:** American Care Team (Maryland) · **Document:** 06 of 15 · **Version:** 1.0 (Draft) · **Prepared by:** OCTSERVICES LLC
 **Supersedes:** Doc 03 §4 (stack), §8 (integrations hosting), §10–11 (DevOps/reliability specifics). **Carries forward unchanged:** Doc 03 §1 (architecture principles), §5 (core data model concepts), §6 (immutable versioning design), §7 (security architecture intent), §9 (offline-first requirements).
@@ -12,9 +12,9 @@
 The pivot from the AWS-primitives design (Doc 03) to Supabase + Vercel is **approved with conditions**. The reasoning:
 
 **What we gain.**
-1. **The compliance spine drops in natively.** CareOS's two deepest design commitments — *append-only versioning* and *database-enforced row-level security* — are Postgres-native patterns. Supabase **is** Postgres. Nothing in the core design is compromised; most of it gets simpler.
+1. **The compliance spine drops in natively.** Selmou AI's two deepest design commitments — *append-only versioning* and *database-enforced row-level security* — are Postgres-native patterns. Supabase **is** Postgres. Nothing in the core design is compromised; most of it gets simpler.
 2. **Verified HIPAA path on every tier of the stack.** As of mid-2026: Supabase signs BAAs for Team/Enterprise orgs with a **HIPAA add-on** and per-project **High-Compliance mode** that runs *continuous* configuration checks via its Security Advisor (e.g., it warns if connection logging is disabled — on by default for HIPAA projects since July 2026). Vercel signs a BAA **self-serve on Pro** (HIPAA add-on in billing) and on Enterprise, covering its entire global infrastructure, with annual HIPAA audits and Secure Compute (private networking) available at Enterprise. PowerSync — the offline sync engine — achieved **SOC 2 + HIPAA compliance in January 2026** on its Cloud offering and offers self-hosted editions. Every layer can be under BAA.
-3. **Velocity as a competitive weapon.** One integrated data platform (DB + Auth + Storage + Realtime + Queues + Cron + Vector) plus one integrated app platform (build → preview → deploy → edge) removes an entire infrastructure-engineering headcount from the plan and cuts iteration time dramatically. Against incumbents shipping quarterly on legacy stacks, CareOS ships weekly.
+3. **Velocity as a competitive weapon.** One integrated data platform (DB + Auth + Storage + Realtime + Queues + Cron + Vector) plus one integrated app platform (build → preview → deploy → edge) removes an entire infrastructure-engineering headcount from the plan and cuts iteration time dramatically. Against incumbents shipping quarterly on legacy stacks, Selmou AI ships weekly.
 4. **AI-native by construction.** `pgvector` lives *inside* the system of record, so the Agency Brain's retrieval index inherits the same RLS, the same backups, the same BAA boundary as the data itself — no second data platform to secure.
 5. **Lower run-rate.** Managed Postgres + serverless app hosting at this agency's scale (≤100 staff, low-thousands of visits/month) costs a fraction of the ECS/EKS footprint in Doc 03, with better DX.
 
@@ -97,9 +97,9 @@ The pivot from the AWS-primitives design (Doc 03) to Supabase + Vercel is **appr
 | Document OCR/extraction | **Claude vision extraction (structured outputs)** primary; **AWS Textract via the minimal AWS account** as adjunct for degraded/handwritten faxes | Replaces Textract-primary. 2026 frontier multimodal extraction under one BAA simplifies the boundary; Textract stays available where classic OCR wins. |
 | Speech-to-text | **Deepgram medical STT under BAA** (streaming + batch) | Replaces Transcribe Medical (no AWS dependency needed for the happy path). |
 | Text-to-speech | **On-device OS TTS** (mobile) | Zero PHI egress, zero cost, offline-capable. Cloud TTS deferred. |
-| E-signature | **Native CareOS click-to-sign** bound to version hash (internal); **DocuSign under BAA** only for external parties | Replaces DocuSign-primary. Internal signatures = identity (AAL2 session) + intent + version `content_hash` + audit event — stronger and cheaper (Doc 08 §5). |
+| E-signature | **Native Selmou AI click-to-sign** bound to version hash (internal); **DocuSign under BAA** only for external parties | Replaces DocuSign-primary. Internal signatures = identity (AAL2 session) + intent + version `content_hash` + audit event — stronger and cheaper (Doc 08 §5). |
 | Messaging | **Twilio under BAA** (SMS/voice, 10DLC registered), minimized content | Unchanged. |
-| Email | **Notification-not-content**: transactional email ("You have a new task in CareOS") with zero PHI, via Resend/Postmark | Removes email from the PHI boundary entirely. |
+| Email | **Notification-not-content**: transactional email ("You have a new task in Selmou AI") with zero PHI, via Resend/Postmark | Removes email from the PHI boundary entirely. |
 | Observability | **Sentry under BAA** (errors/traces, scrubbed) + Vercel & Supabase **log drains** into a BAA-covered store; OpenTelemetry throughout | Replaces CloudWatch-centric plan. PHI-scrubbing at emit is a hard rule (Doc 09 §7, Doc 13 §6). |
 | IaC/config | Declarative repo: SQL migrations (Supabase CLI), `vercel.json`, config-as-code for both platforms | Replaces Terraform-heavy plan; Terraform providers optional later. |
 
@@ -154,7 +154,7 @@ The Doc 05 architecture maps cleanly: **L0** = §5 backbone; **L1 services** = s
 
 ## 10. How this beats the market (the competitive thesis, made technical)
 
-| Axis | Incumbents (AlayaCare, WellSky, AxisCare, Axxess, HHAeXchange…) | CareOS |
+| Axis | Incumbents (AlayaCare, WellSky, AxisCare, Axxess, HHAeXchange…) | Selmou AI |
 |---|---|---|
 | Data integrity | App-level edit history at best; audits reconstructed manually | **Database-enforced append-only + hash-chained audit**; survey evidence in seconds |
 | AI | Bolt-on chatbots, marketing-grade "AI" | **AI-native fabric**: governed autonomy tiers, RBAC-aware Brain, document-driven intake, agents on the audit log |

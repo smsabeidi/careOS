@@ -1,9 +1,9 @@
-# CareOS — Database Schema & Data Dictionary
+# Selmou AI — Database Schema & Data Dictionary
 
 **Client:** American Care Team (Maryland) · **Document:** 07 of 15 · **Version:** 1.0 (Draft) · **Prepared by:** OCTSERVICES LLC
 **Implements:** Doc 01 (FR-* requirements), Doc 02 (COMAR/EVV/HIPAA obligations), Doc 03 §5–6 (data model & versioning design), Doc 06 (platform).
 
-> **Purpose.** The authoritative physical data model for CareOS on Supabase Postgres 16. §3–§9 are **real DDL** for the compliance spine — the parts where correctness is existential. §10 is the data dictionary for the remaining domains (full DDL generated from it as migrations `0001…` in the repo). Every table states its RLS class and retention. Conventions here are binding for all future migrations.
+> **Purpose.** The authoritative physical data model for Selmou AI on Supabase Postgres 16. §3–§9 are **real DDL** for the compliance spine — the parts where correctness is existential. §10 is the data dictionary for the remaining domains (full DDL generated from it as migrations `0001…` in the repo). Every table states its RLS class and retention. Conventions here are binding for all future migrations.
 
 ---
 
@@ -23,7 +23,7 @@
 ## 2. Extensions & roles
 
 ```sql
--- Extensions never land in `public`. The three CareOS calls directly are installed into
+-- Extensions never land in `public`. The three Selmou AI calls directly are installed into
 -- the `extensions` schema (the Supabase convention; USAGE granted in 0001), so their
 -- types are referenced schema-qualified everywhere — `extensions.geography(Point,4326)`,
 -- `extensions.vector(1024)` — and no extension object can shadow a domain table.
@@ -865,7 +865,7 @@ create table public.evv_submission (                                       -- [A
 
 `element_completeness` may not be a free-form bag — CHECKs pin all six keys (`service_type`, `individual_receiving`, `service_date`, `service_location`, `individual_providing`, `service_times`), so "which element is missing?" is always answerable, and `is_complete` is not an opinion but their conjunction, true by constraint. Builders: `app.build_evv_record(p_visit)` (canonicalise + hash + completeness), `app.submit_evv(p_visit)` (enqueues; a no-op when the adapter is disabled), `app.reconcile_evv(p_submission, p_status, p_external_reference, p_response_code, p_response_message)` (worker lane only).
 
-**Maryland ships as `('isas','MD', mode='reconcile', enabled=false)`** and is correct under both answers to V17: in a closed model CareOS reconciles against ISAS as system of record, in an open model the same canonical record flips to `mode='capture'` with one row update and an adapter implementation. `evv_adapter` is the one mutable table here — flipping the mode must be an UPDATE, not a version chain.
+**Maryland ships as `('isas','MD', mode='reconcile', enabled=false)`** and is correct under both answers to V17: in a closed model Selmou AI reconciles against ISAS as system of record, in an open model the same canonical record flips to `mode='capture'` with one row update and an adapter implementation. `evv_adapter` is the one mutable table here — flipping the mode must be an UPDATE, not a version chain.
 
 **RLS.** `evv_record` PHI ⇒ AAL2, read = `evv.read`/`evv.manage`, own record, or care-team on the client (the same three-way scope `visit_event` uses, so the two ledgers agree). `evv_submission` AAL2 + `evv.read`/`evv.manage` only — a caregiver has no operational use for a vendor rejection code. `evv_adapter` carries no PHI, so permission-gated without AAL2 (the `feature_flag` posture).
 

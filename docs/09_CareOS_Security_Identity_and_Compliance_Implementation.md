@@ -1,4 +1,4 @@
-# CareOS — Security, Identity & Compliance Implementation
+# Selmou AI — Security, Identity & Compliance Implementation
 
 **Client:** American Care Team (Maryland) · **Document:** 09 of 15 · **Version:** 1.1 (Draft) · **Prepared by:** OCTSERVICES LLC
 
@@ -133,7 +133,7 @@ The vendor seam exists and ships **disabled**. A future provider enters as two t
 
 ## 9. HIPAA Security Rule control mapping (excerpt — full matrix maintained in `compliance/hipaa-map.md`)
 
-| 45 CFR §164.312 control | CareOS implementation | Evidence |
+| 45 CFR §164.312 control | Selmou AI implementation | Evidence |
 |---|---|---|
 | (a)(1) Access control | RLS catalog + permission grants; AAL2 gating | Policy catalog + pgTAP results |
 | (a)(2)(i) Unique user ID | Supabase Auth per-human accounts; system actors named | User export |

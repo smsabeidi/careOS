@@ -138,7 +138,7 @@ test.describe("Operations · approving hours", () => {
     await expect(
       minutes,
       "invariant 13: a pre-filled figure resubmitted untouched would be stored as a manual " +
-        "override and destroy the distinction between 'CareOS measured this' and 'a person " +
+        "override and destroy the distinction between 'Selmou AI measured this' and 'a person " +
         "decided this'. The field must start empty."
     ).toHaveValue("");
 

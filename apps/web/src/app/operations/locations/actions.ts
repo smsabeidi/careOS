@@ -50,7 +50,7 @@ function friendly(raw: string | undefined): string {
     case "CAREOS_FORBIDDEN":
       return "Your role does not include managing places of care. Nothing was saved.";
     case "CAREOS_BAD_KIND":
-      return "That is not a kind of place CareOS records. Nothing was saved.";
+      return "That is not a kind of place Selmou AI records. Nothing was saved.";
     case "CAREOS_BAD_ADDRESS":
       return "A street line is required. Nothing was saved.";
     case "CAREOS_NOT_FOUND":
@@ -148,7 +148,7 @@ export async function createServiceLocation(formData: FormData): Promise<ActionR
     ok: true,
     message:
       `Saved as version ${result.version_no ?? 1}. There is no pin on it yet — a coordinator has to confirm ` +
-      "where it actually is before CareOS will check anyone's arrival against it.",
+      "where it actually is before Selmou AI will check anyone's arrival against it.",
   };
 }
 

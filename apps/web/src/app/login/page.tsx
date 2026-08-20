@@ -22,7 +22,7 @@ const DEMO_MODE = process.env.NEXT_PUBLIC_CAREOS_DEMO_MODE === "true";
 const MSG_CREDENTIALS =
   "Email and password didn't match. Your entries are unchanged. Check and try again.";
 const MSG_UNREACHABLE =
-  "We couldn't reach CareOS just now. Nothing was sent and your entries are unchanged. Check your connection and try again in a moment.";
+  "We couldn't reach Selmou AI just now. Nothing was sent and your entries are unchanged. Check your connection and try again in a moment.";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -75,7 +75,7 @@ export default function LoginPage() {
             image this layout exists to keep clean. */}
         <div className="auth-art-body flex shrink-0 items-center gap-2.5">
           <BrandLogo size={30} />
-          <span className="text-[16px] font-semibold tracking-[-0.01em]">CareOS</span>
+          <span className="text-[16px] font-semibold tracking-[-0.01em]">Selmou AI</span>
         </div>
 
         <div className="auth-photo-card flex flex-col justify-end p-8 xl:p-10">
@@ -87,7 +87,7 @@ export default function LoginPage() {
               Save hundreds of hours every week.
             </h2>
             <p className="auth-art-muted mt-4 text-[15px] leading-relaxed">
-              CareOS handles scheduling, paperwork, compliance and billing across your
+              Selmou AI handles scheduling, paperwork, compliance and billing across your
               agency. Your team gets more time with clients. You get more room to grow.
             </p>
 
@@ -121,14 +121,14 @@ export default function LoginPage() {
           {/* Brand shows here only when the art panel is hidden, so it never doubles. */}
           <div className="mb-9 flex flex-col gap-5 lg:mb-10">
             <span className="lg:hidden">
-              <BrandLogo size={52} onLight />
+              <BrandLogo size={52} />
             </span>
             <div className="flex flex-col gap-2">
               <h1 className="title-lg text-[clamp(1.75rem,4vw,2.125rem)] tracking-[-0.02em]">
                 Sign in
               </h1>
               <p className="text-[15px]" style={{ color: "var(--text-secondary)" }}>
-                CareOS care operations platform
+                Selmou AI care operations platform
               </p>
             </div>
           </div>

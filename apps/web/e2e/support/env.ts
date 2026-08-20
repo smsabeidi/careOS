@@ -226,7 +226,7 @@ export function skipReason(requirement: Requirement = {}): string {
   const missing = whatIsMissing(requirement);
   if (missing.length === 0) return "";
   return (
-    `NOT RUN — no CareOS platform to test against. Missing: ${missing.join(", ")}. ` +
+    `NOT RUN — no Selmou AI platform to test against. Missing: ${missing.join(", ")}. ` +
     `This journey asserted nothing. See apps/web/e2e/README.md.`
   );
 }

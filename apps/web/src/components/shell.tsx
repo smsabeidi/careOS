@@ -176,7 +176,7 @@ export async function AppShell({
       >
         <Link href="/" className="mb-8 flex items-center gap-3 px-2.5">
           <BrandMark size={30} />
-          <span className="text-[19px] font-semibold tracking-[-0.02em]">CareOS</span>
+          <span className="text-[19px] font-semibold tracking-[-0.02em]">Selmou AI</span>
         </Link>
 
         <nav className="flex flex-col gap-1" aria-label="Primary">
@@ -253,7 +253,7 @@ export async function AppShell({
             <BrandMark size={26} />
             {/* The wordmark yields below 360px so the session chip and the chrome
                 cluster both stay whole on a small phone. The mark never yields. */}
-            <span className="text-[17px] font-semibold tracking-[-0.02em] max-[359px]:hidden">CareOS</span>
+            <span className="text-[17px] font-semibold tracking-[-0.02em] max-[359px]:hidden">Selmou AI</span>
           </Link>
           <div className="flex shrink-0 items-center gap-2">
             <StatusChip status="aal2" />

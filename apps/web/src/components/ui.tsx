@@ -1,4 +1,4 @@
-/** CareOS component set — Apple 2026 language. Locked variants; extend here, never inline.
+/** Selmou AI component set — Apple 2026 language. Locked variants; extend here, never inline.
  *  Server-safe (no "use client"): imported by server components. Interactive controls use the
  *  `.switch` / `.segmented` CSS primitives from globals.css inside client files. */
 import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";

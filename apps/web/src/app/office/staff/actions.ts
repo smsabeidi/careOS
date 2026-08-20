@@ -100,7 +100,7 @@ export async function inviteStaff(formData: FormData): Promise<ActionResult> {
     ok: true,
     message:
       `Invitation recorded for ${fullName}. Hand them the link below — ` +
-      "CareOS does not send email yet, so it travels by you.",
+      "Selmou AI does not send email yet, so it travels by you.",
     inviteLink: `${await siteOrigin()}/accept?token=${rawToken}`,
   };
 }

@@ -2,7 +2,7 @@
  * The extractor is the riskiest code in PDF form import, so it is the code with the most
  * proof (ST-237, W4).
  *
- * It is hand-written rather than imported — CareOS ships no PDF library and adding a
+ * It is hand-written rather than imported — Selmou AI ships no PDF library and adding a
  * vendor is a docs/09 §6 decision, not an implementation detail — which means the usual
  * "the dependency is tested upstream" argument does not apply here. Every claim the panel
  * makes rests on this file: that a digital-text form yields its printed labels, that an

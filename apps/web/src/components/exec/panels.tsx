@@ -297,7 +297,7 @@ const HORIZON = [
     detail: "Geofenced clock-in/out and a real-time map of visit locations." },
   { icon: <IconShield />, title: "Credential tracking & expirations",
     detail: "All caregiver credentials, with renewals flagged before expiration." },
-  { icon: <IconSparkle />, title: "Ask CareOS",
+  { icon: <IconSparkle />, title: "Ask Selmou AI",
     detail: "Plain-language questions about the agency, answered under your permissions." },
 ];
 export function HorizonPanel() {

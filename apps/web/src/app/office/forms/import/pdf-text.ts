@@ -4,7 +4,7 @@
  * WHY THIS FILE EXISTS RATHER THAN AN IMPORT. The v1 boundary (program plan R3/3A) is
  * that the raw file NEVER leaves the coordinator's computer: only the text a page already
  * carries is sent to the server, and a scan is refused with honest copy. That requires
- * decoding a PDF client-side. CareOS ships no PDF library — apps/web depends on Next,
+ * decoding a PDF client-side. Selmou AI ships no PDF library — apps/web depends on Next,
  * React and Supabase and nothing else — and adding a vendor to a HIPAA product is a
  * docs/09 §6 register decision, not a convenience an implementation story may take. So
  * the extraction is done here, in ~250 lines of pure string and byte work, using

@@ -712,7 +712,7 @@ export default async function EvidencePage({
                         hour: "numeric",
                         minute: "2-digit",
                       })}
-                      , under that account&rsquo;s own permissions, from records held in CareOS. This packet is
+                      , under that account&rsquo;s own permissions, from records held in Selmou AI. This packet is
                       itself an append-only record: it is never edited, and rebuilding produces a new packet
                       alongside it. Packet identifier {openPacket.id}.
                     </p>

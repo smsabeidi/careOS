@@ -20,16 +20,16 @@ const inter = Inter({
 /* ─────────────────────────────────────────────────────────────────────────────
    Installable, because the field tool has to survive a basement (docs/17 §7.6)
    ───────────────────────────────────────────────────────────────────────────
-   The manifest and the icons make CareOS installable to a phone's home screen;
+   The manifest and the icons make Selmou AI installable to a phone's home screen;
    the service worker registered below gives an offline navigation somewhere to
    land. Neither one caches a PHI response — public/sw.js is an allowlist of
    build assets and two static files, and the reasoning is written out there.
    `start_url` is /today because the person who installs this is a caregiver.
 ──────────────────────────────────────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: { default: "CareOS", template: "%s · CareOS" },
+  title: { default: "Selmou AI", template: "%s · Selmou AI" },
   description: "Care operations, provably in order.",
-  applicationName: "CareOS",
+  applicationName: "Selmou AI",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     // iOS ignores SVG for the home screen and will fall back to a screenshot without this.
     apple: [{ url: "/icon-180.png", sizes: "180x180", type: "image/png" }],
   },
-  appleWebApp: { capable: true, title: "CareOS", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Selmou AI", statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };
 

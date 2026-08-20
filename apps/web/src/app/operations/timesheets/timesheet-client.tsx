@@ -189,7 +189,7 @@ export function HoursDecision({
           <p className="text-[12px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
             Leave the minutes blank to approve{" "}
             {suggestedMinutes === null ? "the measured time" : minutesLabel(suggestedMinutes)} as
-            CareOS measured it. Fill it in only to record a deliberate override — the measured figure
+            Selmou AI measured it. Fill it in only to record a deliberate override — the measured figure
             stays on the record beside yours.
           </p>
           <div className="flex flex-wrap items-end gap-2">

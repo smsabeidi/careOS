@@ -51,7 +51,7 @@ export default async function FamilyPage() {
 
   // Not linked (or a non-family user landed here): the honest preview.
   //
-  // This is the only CareOS screen a client's family ever sees, and for most of them it
+  // This is the only Selmou AI screen a client's family ever sees, and for most of them it
   // arrives before there is a single row to read — so it opens with a welcome rather than
   // an absence. Three beats, in this order: what this place is (with its current state as
   // a quiet chip, not a paragraph), what will appear once it opens, and what stays private.

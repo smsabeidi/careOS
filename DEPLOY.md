@@ -1,4 +1,4 @@
-# Deploying the CareOS demo to Vercel
+# Deploying the Selmou AI demo to Vercel
 
 This deploys the **synthetic Meadowbrook demo** (no real PHI) to a public Vercel URL.
 It is a real full-stack deploy: Next.js on Vercel + a **hosted** Supabase backend (Vercel

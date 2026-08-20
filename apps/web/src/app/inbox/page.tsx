@@ -285,7 +285,7 @@ function originOf(
     return {
       origin: "fallback",
       note:
-        "No model call produced this draft. It was assembled from records in CareOS by the deterministic drafter" +
+        "No model call produced this draft. It was assembled from records in Selmou AI by the deterministic drafter" +
         (degrade ? `, because the model was unavailable (${degrade}).` : ".") +
         " It is still yours to edit, approve or reject.",
     };

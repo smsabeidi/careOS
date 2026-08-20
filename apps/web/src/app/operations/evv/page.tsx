@@ -240,7 +240,7 @@ export default async function EvvPage({
   const header = (
     <PageHeader
       title="EVV records"
-      sub="What CareOS asserts about each visit, and what has been sent"
+      sub="What Selmou AI asserts about each visit, and what has been sent"
     />
   );
 
@@ -415,7 +415,7 @@ export default async function EvvPage({
           <SectionTitle icon={<IconShield />}>Nothing is being sent, and nothing is being lost</SectionTitle>
           <p className="text-[13px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>
             Maryland&rsquo;s adapter ships switched off on purpose. The state has not yet said whether agencies
-            submit their own visit data or reconcile against the state&rsquo;s system, and CareOS is not guessing
+            submit their own visit data or reconcile against the state&rsquo;s system, and Selmou AI is not guessing
             at the answer. Every visit is still recorded here against the same six elements, hashed, and kept —
             so when the answer arrives, the adapter changes mode and these records go out unchanged. A record
             with no submission attempt below is the expected state today, not a backlog.

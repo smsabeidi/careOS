@@ -37,7 +37,7 @@ export const dynamic = "force-dynamic";
  * keep meaning what it meant (invariant 1, the D-014 binding precedent).
  *
  * **D-025 — a coordinate arrives only by human attestation.** No geocoding provider puts a
- * pin on a map in CareOS. A coordinator reads the address, decides where it is, and signs
+ * pin on a map in Selmou AI. A coordinator reads the address, decides where it is, and signs
  * for it; `app.verify_service_location` records their id and the moment. A revised address
  * therefore starts unverified with no pin at all — a person attested to the old address,
  * not this one. That is why "Confirm this pin" is worded as a signature and not as a save.
@@ -507,9 +507,9 @@ export default async function LocationsPage({
         <div className="card-inset mb-6 px-5 py-4">
           <SectionTitle icon={<IconShield />}>A pin is something a person signs for</SectionTitle>
           <p className="text-[13px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-            CareOS does not geocode addresses on its own and never guesses where a client lives. A coordinator
+            Selmou AI does not geocode addresses on its own and never guesses where a client lives. A coordinator
             reads the address, decides where it actually is, and confirms it — and their name and the moment go
-            on the record. This is the only screen in CareOS that shows a coordinate, because it is the only
+            on the record. This is the only screen in Selmou AI that shows a coordinate, because it is the only
             place where someone is being asked to vouch for one. Everywhere else, an arrival is described in
             words: inside, nearby, or too far to tell.
           </p>
@@ -677,7 +677,7 @@ export default async function LocationsPage({
                       {/* ── The D-025 attestation ── */}
                       <Disclosure summary={verified ? "Confirm this pin again" : "Confirm this pin"}>
                         <p className="mb-3 text-[13px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                          You are saying: this pin is where that address is. CareOS records your name and the
+                          You are saying: this pin is where that address is. Selmou AI records your name and the
                           moment against it, and from then on arrivals here are measured from it. Confirming
                           appends a new version — the one on file now is kept, so what was in use before stays
                           readable.

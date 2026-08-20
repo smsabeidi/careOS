@@ -1,4 +1,4 @@
-# CareOS E2E — Verified Visit & Workforce Intelligence journeys
+# Selmou AI E2E — Verified Visit & Workforce Intelligence journeys
 
 ## Read this first
 
@@ -23,7 +23,7 @@ entire extent of what has been verified about them, and they additionally need t
 geographic anchors and the self-approver fixture that the a11y specs do not.
 
 What has **not** happened for those journeys: no browser has driven them, no assertion has
-been evaluated against a running CareOS, and no result — pass or fail — has been observed.
+been evaluated against a running Selmou AI, and no result — pass or fail — has been observed.
 Nothing under `specs/caregiver/` or `specs/operations/` is evidence about the product yet.
 
 The reason was stated plainly rather than buried, and still explains the shape of this
@@ -91,7 +91,7 @@ that deliberately avoids 3000 so it cannot quietly drive somebody's `next dev`. 
 first:
 
 ```bash
-pnpm --filter @careos/web build
+pnpm --filter @selmou/web build
 ```
 
 Or point at something already running, and Playwright will not start a server:

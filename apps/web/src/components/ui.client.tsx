@@ -1,6 +1,6 @@
 "use client";
 
-/** CareOS interactive primitives — the client island half of the component set.
+/** Selmou AI interactive primitives — the client island half of the component set.
  *  Kept separate from ui.tsx (which is server-safe) and re-exported from it, so
  *  callers still `import { Sheet } from "@/components/ui"`. Apple 2026 language:
  *  frosted scrim, spring-eased sheet, reduced-motion-safe via globals.css. */

@@ -1,4 +1,4 @@
-# CareOS — AI Implementation Specification
+# Selmou AI — AI Implementation Specification
 
 **Client:** American Care Team (Maryland) · **Document:** 11 of 15 · **Version:** 1.0 (Draft) · **Prepared by:** OCTSERVICES LLC
 **Implements:** Doc 05 (intelligence architecture, FR-AI-*, tiers T0–T3) on the Doc 06 stack; tables in Doc 07 §10 (`ai.*`, knowledge).

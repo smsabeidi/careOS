@@ -486,7 +486,7 @@ export function CommandBar({ actionsEnabled }: { actionsEnabled: boolean }) {
         setResult({
           kind: "error",
           message:
-            "That didn't reach CareOS. Nothing was saved and nothing was changed — try again.",
+            "That didn't reach Selmou AI. Nothing was saved and nothing was changed — try again.",
         });
       }
     });

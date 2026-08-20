@@ -648,7 +648,7 @@ export default async function VisitPolicyPage({
               <EmptyState
                 icon={<IconAlert />}
                 title="This agency has no visit policy yet"
-                body="Nothing is being measured against anything. Set the agency default below — every other scope builds on it, and CareOS refuses to resolve a policy at all until it exists. The values shown are the starting points CareOS ships with, not rules anyone has agreed to yet."
+                body="Nothing is being measured against anything. Set the agency default below — every other scope builds on it, and Selmou AI refuses to resolve a policy at all until it exists. The values shown are the starting points Selmou AI ships with, not rules anyone has agreed to yet."
               />
             ) : (
               <div className="mb-6">

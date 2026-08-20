@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   CareOS service worker — docs/17 §7.6 · invariant 5 · docs/09 §4
+   Selmou AI service worker — docs/17 §7.6 · invariant 5 · docs/09 §4
    ───────────────────────────────────────────────────────────────────────────
    THIS FILE IS A SECURITY BOUNDARY. A service worker is a programmable proxy in
    front of every request the app makes, and its cache is durable storage on a
@@ -38,7 +38,11 @@
    from the page, under the caregiver's live session and RLS, is the honest path.
 ──────────────────────────────────────────────────────────────────────────── */
 
-const VERSION = "careos-v1";
+/* Bumping this string is what retires a previous cache: `activate` below deletes
+   every key that is not the current SHELL_CACHE. The rebrand needed that — the
+   icons and the manifest are cacheable (see STATIC_PREFIXES), so an already
+   installed device would otherwise keep serving the old mark indefinitely. */
+const VERSION = "selmou-v1";
 const SHELL_CACHE = `${VERSION}-shell`;
 
 /** URL prefixes safe to serve from cache: content-hashed build output and brand assets.
@@ -62,17 +66,17 @@ const STATIC_PREFIXES = [
 const COPY = {
   en: {
     title: "You're offline right now",
-    lead: "CareOS couldn't reach the network, so this page can't open. Nothing you already saved was lost.",
+    lead: "Selmou AI couldn't reach the network, so this page can't open. Nothing you already saved was lost.",
     held: "Anything you recorded while offline is held on this device and sends by itself as soon as you have a signal.",
     retry: "Try again",
-    docTitle: "No connection · CareOS",
+    docTitle: "No connection · Selmou AI",
   },
   es: {
     title: "Está sin conexión",
-    lead: "CareOS no pudo conectarse a la red, así que esta página no puede abrirse. No se perdió nada de lo que ya guardó.",
+    lead: "Selmou AI no pudo conectarse a la red, así que esta página no puede abrirse. No se perdió nada de lo que ya guardó.",
     held: "Lo que registró sin conexión se guarda en este dispositivo y se envía solo en cuanto tenga señal.",
     retry: "Intentar de nuevo",
-    docTitle: "Sin conexión · CareOS",
+    docTitle: "Sin conexión · Selmou AI",
   },
 };
 

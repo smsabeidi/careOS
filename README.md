@@ -1,4 +1,4 @@
-# CareOS
+# Selmou AI
 
 HIPAA-grade, AI-native care-operations platform for a Maryland Residential Service Agency (COMAR 10.07.05). Built by OCTSERVICES on Supabase + Vercel. The full specification lives in [`docs/`](docs/) — start at [`docs/00`](docs/00_CareOS_Master_Index_and_Decision_Log.md) (master index + authoritative decision log). The agent operating constitution is [`CLAUDE.md`](CLAUDE.md).
 

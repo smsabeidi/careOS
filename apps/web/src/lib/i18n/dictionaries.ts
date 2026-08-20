@@ -291,7 +291,7 @@ export const en = {
 
   /* ── Sign-in and MFA step-up ── */
   "auth.signIn": "Sign in",
-  "auth.tagline": "CareOS care operations platform",
+  "auth.tagline": "Selmou AI care operations platform",
   "auth.workEmail": "Work email",
   "auth.emailPlaceholder": "you@agency.com",
   "auth.password": "Password",
@@ -338,7 +338,7 @@ export const en = {
   "onboarding.intro.family":
     "This is your window into your family member's care. These steps explain what you can see and who to call with a question.",
   "onboarding.progress": "{done} of {total} steps finished",
-  "onboarding.ready": "Continue to CareOS",
+  "onboarding.ready": "Continue to Selmou AI",
   "onboarding.skip": "Skip for now",
   /* Read out beside a finished row: the tick is a shape and a colour, and this is
      the same fact in words, so "done" never depends on seeing green. */
@@ -347,7 +347,7 @@ export const en = {
     "Your progress saves as you go. If you close this page, you can pick up where you left off.",
   "onboarding.error.title": "Couldn't open your welcome page",
   "onboarding.error.body":
-    "Nothing was lost, and anything you already finished is saved. Try again, or carry on into CareOS and set the rest up later.",
+    "Nothing was lost, and anything you already finished is saved. Try again, or carry on into Selmou AI and set the rest up later.",
 
   /* Steps — caregiver */
   "onboarding.step.first_look.title": "See your day",
@@ -355,14 +355,14 @@ export const en = {
     "Your visits for today, in order, with the time, the client, and the address. This is the screen you'll open the most.",
   "onboarding.step.language.title": "Choose your language",
   "onboarding.step.language.body":
-    "CareOS speaks English and Spanish. Pick the one you'd rather read — you can change it whenever you like.",
-  "onboarding.step.home_screen.title": "Put CareOS on your phone",
+    "Selmou AI speaks English and Spanish. Pick the one you'd rather read — you can change it whenever you like.",
+  "onboarding.step.home_screen.title": "Put Selmou AI on your phone",
   "onboarding.step.home_screen.body":
     "Add it to your home screen and it opens like an app — straight to your day, with no web address to remember.",
   "onboarding.step.home_screen.ios":
-    "On iPhone: open CareOS in Safari, tap the share button, then tap Add to Home Screen.",
+    "On iPhone: open Selmou AI in Safari, tap the share button, then tap Add to Home Screen.",
   "onboarding.step.home_screen.android":
-    "On Android: open CareOS in Chrome, tap the three-dot menu, then tap Add to Home screen.",
+    "On Android: open Selmou AI in Chrome, tap the three-dot menu, then tap Add to Home screen.",
   "onboarding.step.how_visits_work.title": "How a visit is recorded",
   "onboarding.step.how_visits_work.body":
     "You open the visit, clock in when you arrive, and complete it when you leave. Your phone confirms you're at the address on file once at the start and once at the end, and not in between. If something isn't right, you can say why and carry on — the visit is never blocked, and nothing you record is lost.",
@@ -678,7 +678,7 @@ export const es: Dictionary = {
 
   /* ── Inicio de sesión y verificación MFA ── */
   "auth.signIn": "Iniciar sesión",
-  "auth.tagline": "CareOS, plataforma de operaciones de cuidado",
+  "auth.tagline": "Selmou AI, plataforma de operaciones de cuidado",
   "auth.workEmail": "Correo del trabajo",
   "auth.emailPlaceholder": "usted@agencia.com",
   "auth.password": "Contraseña",
@@ -724,14 +724,14 @@ export const es: Dictionary = {
   "onboarding.intro.family":
     "Esta es su ventana al cuidado de su familiar. Estos pasos le explican qué puede ver y a quién llamar si tiene una pregunta.",
   "onboarding.progress": "{done} de {total} pasos completados",
-  "onboarding.ready": "Continuar a CareOS",
+  "onboarding.ready": "Continuar a Selmou AI",
   "onboarding.skip": "Omitir por ahora",
   "onboarding.stepDone": "Completado",
   "onboarding.savedNote":
     "Su progreso se guarda solo. Si cierra esta página, puede continuar donde lo dejó.",
   "onboarding.error.title": "No se pudo abrir su página de bienvenida",
   "onboarding.error.body":
-    "No se perdió nada y lo que ya completó está guardado. Vuelva a intentarlo, o continúe a CareOS y configure el resto más tarde.",
+    "No se perdió nada y lo que ya completó está guardado. Vuelva a intentarlo, o continúe a Selmou AI y configure el resto más tarde.",
 
   /* Pasos — cuidador */
   "onboarding.step.first_look.title": "Vea su día",
@@ -739,14 +739,14 @@ export const es: Dictionary = {
     "Sus visitas de hoy, en orden, con la hora, el cliente y la dirección. Es la pantalla que más va a abrir.",
   "onboarding.step.language.title": "Elija su idioma",
   "onboarding.step.language.body":
-    "CareOS está en inglés y en español. Elija el idioma en el que prefiera leer; puede cambiarlo cuando quiera.",
-  "onboarding.step.home_screen.title": "Ponga CareOS en su teléfono",
+    "Selmou AI está en inglés y en español. Elija el idioma en el que prefiera leer; puede cambiarlo cuando quiera.",
+  "onboarding.step.home_screen.title": "Ponga Selmou AI en su teléfono",
   "onboarding.step.home_screen.body":
     "Añádalo a su pantalla de inicio y se abrirá como una aplicación: directo a su día, sin ninguna dirección web que recordar.",
   "onboarding.step.home_screen.ios":
-    "En iPhone: abra CareOS en Safari, toque el botón de compartir y luego toque Añadir a pantalla de inicio.",
+    "En iPhone: abra Selmou AI en Safari, toque el botón de compartir y luego toque Añadir a pantalla de inicio.",
   "onboarding.step.home_screen.android":
-    "En Android: abra CareOS en Chrome, toque el menú de tres puntos y luego toque Añadir a pantalla de inicio.",
+    "En Android: abra Selmou AI en Chrome, toque el menú de tres puntos y luego toque Añadir a pantalla de inicio.",
   "onboarding.step.how_visits_work.title": "Cómo se registra una visita",
   "onboarding.step.how_visits_work.body":
     "Usted abre la visita, marca la entrada al llegar y la finaliza al salir. Su teléfono confirma que está en la dirección registrada una vez al empezar y otra al terminar, y no entre medias. Si algo no cuadra, puede decir por qué y continuar: la visita nunca se bloquea y nada de lo que registra se pierde.",

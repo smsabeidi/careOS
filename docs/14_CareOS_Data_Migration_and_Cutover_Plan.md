@@ -1,9 +1,9 @@
-# CareOS — Data Migration & Cutover Plan
+# Selmou AI — Data Migration & Cutover Plan
 
 **Client:** American Care Team (Maryland) · **Document:** 14 of 15 · **Version:** 1.0 (Draft) · **Prepared by:** OCTSERVICES LLC
 **Implements:** Doc 01 G1 (100% consolidation) · Doc 02 §7 (forms inventory) · reuses the Doc 11 §4 extraction pipeline · feeds Doc 15 Sprint plan.
 
-> **Purpose.** A decade of operating truth lives in sprawling Google Drive folders, personal drives, and paper. Getting it into CareOS *safely* — with provenance, without losing anything, without poisoning the new system with duplicates — is a first-class engineering project, not an afterthought. It is also, run correctly, **the agency's first real compliance audit**: the migration scorecard tells the founder exactly where her records stand against COMAR before a surveyor ever asks.
+> **Purpose.** A decade of operating truth lives in sprawling Google Drive folders, personal drives, and paper. Getting it into Selmou AI *safely* — with provenance, without losing anything, without poisoning the new system with duplicates — is a first-class engineering project, not an afterthought. It is also, run correctly, **the agency's first real compliance audit**: the migration scorecard tells the founder exactly where her records stand against COMAR before a surveyor ever asks.
 
 ---
 
@@ -12,7 +12,7 @@
 1. **Nothing is deleted; everything is provenance-tagged.** Legacy files land as `document` rows (`source='migration'`, original path + timestamps preserved) and, where structured, as versioned records (`form_version.kind='import'`). The originals archive read-only.
 2. **AI classifies, humans adjudicate.** The same extraction pipeline that powers intake (Doc 11 §4) does the heavy lifting; every merge/identity decision above a confidence bar is one-click-reviewed, below it human-decided. **No auto-merge, ever.**
 3. **Migrate by cohort, not big-bang.** Pilot cohort proves the machine; the rest follows in waves; the old world stays readable until sign-off.
-4. **The scorecard is a deliverable.** Per-client and per-employee COMAR completeness (which required documents exist, are current, are signed) — gaps become remediation tasks in CareOS itself.
+4. **The scorecard is a deliverable.** Per-client and per-employee COMAR completeness (which required documents exist, are current, are signed) — gaps become remediation tasks in Selmou AI itself.
 
 ## 2. Scope & source inventory (Sprint 3 start)
 
@@ -43,13 +43,13 @@ Zero unresolved identity ambiguities in the cohort · every active client has: c
 
 | Stage | What happens | Exit |
 |---|---|---|
-| M0 Pilot cohort (Sprint 7) | 5 clients + their care teams fully migrated; staff work them in CareOS while legacy stays read-only reference | Pilot staff sign off; defect list triaged |
+| M0 Pilot cohort (Sprint 7) | 5 clients + their care teams fully migrated; staff work them in Selmou AI while legacy stays read-only reference | Pilot staff sign off; defect list triaged |
 | M1 Wave migration (Sprint 8) | Remaining active clients/employees in 2–3 waves; scorecard gaps → remediation tasks | Gates §4 green per wave |
-| M2 Parallel-run (2 weeks) | New work happens **in CareOS only**; legacy Drive locked read-only (edit rights removed — the overwrite risk ends here); daily delta sweep catches stragglers | Zero critical deltas 5 consecutive days |
-| M3 Authoritative cutover | CareOS declared system of record (dated, signed by founder); legacy archived (retention-preserved, access-logged) | Go-live acceptance (Doc 12 §8) |
+| M2 Parallel-run (2 weeks) | New work happens **in Selmou AI only**; legacy Drive locked read-only (edit rights removed — the overwrite risk ends here); daily delta sweep catches stragglers | Zero critical deltas 5 consecutive days |
+| M3 Authoritative cutover | Selmou AI declared system of record (dated, signed by founder); legacy archived (retention-preserved, access-logged) | Go-live acceptance (Doc 12 §8) |
 | M4 Historical backfill (Phase 2, optional) | Discharged-client records within 6-yr retention migrated document-level | Retention ledger complete |
 
-**Rollback:** any stage before M3 can pause/revert to legacy without data loss (CareOS work is exportable; legacy untouched). Post-M3 rollback is a DR event (Doc 13 §8), not a migration event — by design, because parallel-run has already proven the system.
+**Rollback:** any stage before M3 can pause/revert to legacy without data loss (Selmou AI work is exportable; legacy untouched). Post-M3 rollback is a DR event (Doc 13 §8), not a migration event — by design, because parallel-run has already proven the system.
 
 ## 6. Roles (RACI-lite)
 

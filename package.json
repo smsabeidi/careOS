@@ -1,8 +1,8 @@
 {
-  "name": "careos",
+  "name": "selmou-ai",
   "private": true,
   "version": "0.1.0",
-  "description": "CareOS — HIPAA-grade, AI-native care-operations platform (American Care Team / OCTSERVICES)",
+  "description": "Selmou AI — HIPAA-grade, AI-native care-operations platform (American Care Team / OCTSERVICES)",
   "packageManager": "pnpm@9.15.9",
   "scripts": {
     "db:start": "supabase db start",
@@ -10,10 +10,10 @@
     "db:test": "supabase test db",
     "drift:gate": "bash scripts/spec-drift-gate.sh",
     "check:matrix": "bash scripts/check-matrix.sh",
-    "typecheck": "pnpm --filter @careos/web typecheck",
+    "typecheck": "pnpm --filter @selmou/web typecheck",
     "lint": "bash scripts/check-matrix.sh && bash scripts/spec-drift-gate.sh",
     "test": "supabase test db",
-    "test:web": "pnpm --filter @careos/web test",
-    "test:web:coverage": "pnpm --filter @careos/web test:coverage"
+    "test:web": "pnpm --filter @selmou/web test",
+    "test:web:coverage": "pnpm --filter @selmou/web test:coverage"
   }
 }

@@ -38,7 +38,7 @@ jobs:
           # repo secrets: SUPABASE_URL and CAREOS_DEADMAN_KEY (docs/09 §5 custody —
           # set via the GitHub UI or an authenticated `gh secret set`, never committed).
           if [ -z "$SUPABASE_URL" ] || [ -z "$CAREOS_DEADMAN_KEY" ]; then
-            echo "::warning::CareOS deadman is UNARMED — repo secrets SUPABASE_URL / CAREOS_DEADMAN_KEY are not set. This run proved nothing about production health."
+            echo "::warning::Selmou AI deadman is UNARMED — repo secrets SUPABASE_URL / CAREOS_DEADMAN_KEY are not set. This run proved nothing about production health."
             echo "unarmed: secrets missing; skipping probe (this is not a health signal)"
             exit 0
           fi
@@ -55,7 +55,7 @@ jobs:
           ok="$(echo "$resp" | jq -r '.ok')"
           stalled="$(echo "$resp" | jq '.stalled | length')"
           if [ "$ok" != "true" ] || [ "$stalled" != "0" ]; then
-            echo "::error::CareOS deadman: health_check reports ok=$ok, stalled=$stalled job(s) — see output above"
+            echo "::error::Selmou AI deadman: health_check reports ok=$ok, stalled=$stalled job(s) — see output above"
             exit 1
           fi
           echo "healthy: no stalled jobs"

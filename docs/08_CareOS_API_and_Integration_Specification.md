@@ -1,9 +1,9 @@
-# CareOS — API & Integration Specification
+# Selmou AI — API & Integration Specification
 
 **Client:** American Care Team (Maryland) · **Document:** 08 of 15 · **Version:** 1.0 (Draft) · **Prepared by:** OCTSERVICES LLC
 **Implements:** Doc 01 module requirements · Doc 06 §4–5 (access lanes, async backbone) · Doc 07 (RPCs, tables) · Doc 17 (Verified Visit & Workforce Intelligence — the 0043–0052 surface, §2.1/§2.2, §3.2–§3.9, §6.1, §8 here).
 
-> **Purpose.** The binding contract for how clients (web, mobile, agents, integrations) talk to CareOS, and the engineering spec for every external integration. Anything not specified here follows the conventions in §2.
+> **Purpose.** The binding contract for how clients (web, mobile, agents, integrations) talk to Selmou AI, and the engineering spec for every external integration. Anything not specified here follows the conventions in §2.
 
 ---
 
@@ -27,7 +27,7 @@
 - **Rate limiting:** Vercel WAF baseline + per-user token budget (auth endpoints 10/min, mutation lanes 120/min, AI endpoints per Doc 11 §8 cost caps) → `429` with `Retry-After`.
 - **Headers:** requests carry `X-Request-Id` (generated if absent) propagated through OTel traces and into `audit_event.payload.request_id`.
 - **Webhooks (inbound):** every provider endpoint verifies the provider's signature **and** timestamp window (≤5 min), enforces allow-listed source where offered, responds `2xx` fast, and defers work to `q_integrations`. Unverified → `401` + security alert.
-- **Webhooks (outbound, future SaaS):** HMAC-SHA256 signed, `X-CareOS-Signature`, retries with exponential backoff ×6 → DLQ.
+- **Webhooks (outbound, future SaaS):** HMAC-SHA256 signed, `X-Selmou AI-Signature`, retries with exponential backoff ×6 → DLQ.
 
 ### 2.1 Error catalog — Verified Visit & Workforce Intelligence (0043–0052)
 
@@ -224,29 +224,29 @@ Legally robust internal e-sign without a vendor round-trip: (1) signer authentic
 
 ### 6.1 EVV — a state-agnostic canonical record behind a translating adapter (D-026)
 
-- **Posture.** CareOS is the operational system of record. Where a state runs a **closed, state-mandated EVV** — the working assumption for Maryland's ISAS within LTSSMaryland, for Medicaid personal-care services — **that state's system remains the system of record for Medicaid EVV**: we integrate and reconcile, we do not replace. What this section previously drew as a corollary — that the exact modality (API, SFTP batch, dual-entry alternative-EVV rules) had to be settled before EVV could be designed — is **superseded by D-026**. It does not have to be, because the internal record is identical under an open and a closed model; CareOS builds the canonical object and lets an adapter translate. **Discovery item D-Q16** (Doc 04 §8) and **V17** (open-vs-closed) both remain open: they now select an `evv_adapter` column value and gate the flip to live submission, not the design.
+- **Posture.** Selmou AI is the operational system of record. Where a state runs a **closed, state-mandated EVV** — the working assumption for Maryland's ISAS within LTSSMaryland, for Medicaid personal-care services — **that state's system remains the system of record for Medicaid EVV**: we integrate and reconcile, we do not replace. What this section previously drew as a corollary — that the exact modality (API, SFTP batch, dual-entry alternative-EVV rules) had to be settled before EVV could be designed — is **superseded by D-026**. It does not have to be, because the internal record is identical under an open and a closed model; Selmou AI builds the canonical object and lets an adapter translate. **Discovery item D-Q16** (Doc 04 §8) and **V17** (open-vs-closed) both remain open: they now select an `evv_adapter` column value and gate the flip to live submission, not the design.
 - **The canonical record.** `public.evv_record` carries exactly the six federally required Cures-Act elements, named for what they are and nothing else: `service_type_id`, `client_id`, `service_date`, `service_location_version_id`, `caregiver_id`, `start_at`/`end_at`. It is built by `app.build_evv_record` (§3.6) deterministically from the append-only ledger — honouring corrections, so a time a human already fixed is never quietly re-filed — with `element_completeness`, `is_complete` and a canonical `record_sha256`. No state's field names, code lists or file layout appear anywhere in the schema. Building a single state's format into the database is what would have made the open-vs-closed answer load-bearing; every incumbent did it, and it is the mistake this design refuses.
 - **The adapter seam.** `public.evv_adapter` is one row per `(tenant_id, target, state_code)` with `target ∈ {isas, sandata, hhax, none}`, `mode ∈ {capture, reconcile, dual, disabled}`, `enabled boolean`, `adapter_version`, and a `config jsonb` that is **structurally non-secret** — a CHECK refuses any object carrying `api_key`, `secret`, `client_secret`, `password`, `token` or `bearer`, because adapter credentials live in Vault (Doc 09 §5). A second CHECK makes `enabled` with `mode='disabled'` unrepresentable. Maryland ships as **`('isas','MD', mode='reconcile', enabled=false)`**, seeded for every tenant. Flipping to an open model is one row update plus an adapter implementation; flipping the state is a new row. Neither is a migration.
-- **Flow.** `visit_event` → `app.build_evv_record` (client lane, `evv.manage`) → `app.submit_evv` appends an `evv_submission` attempt and hands off through the outbox (`evv.submitted` on `q_events`) → the Edge Function worker holds the vendor connection and reports back through **`app.reconcile_evv`, which is granted to `service_role` alone** → append-only state machine `pending → submitted → accepted|rejected → reconciled`, each outcome a **new row** for the same `(evv_record_id, adapter_id, attempt_no)`, projected onto `visit.evv_status`. Nightly **reconciliation report** (CareOS vs state deltas) feeds the coordinator exception queue. Rejects never edit history: corrections are new events referencing originals, and a rebuilt record appends with `supersedes_id`.
+- **Flow.** `visit_event` → `app.build_evv_record` (client lane, `evv.manage`) → `app.submit_evv` appends an `evv_submission` attempt and hands off through the outbox (`evv.submitted` on `q_events`) → the Edge Function worker holds the vendor connection and reports back through **`app.reconcile_evv`, which is granted to `service_role` alone** → append-only state machine `pending → submitted → accepted|rejected → reconciled`, each outcome a **new row** for the same `(evv_record_id, adapter_id, attempt_no)`, projected onto `visit.evv_status`. Nightly **reconciliation report** (Selmou AI vs state deltas) feeds the coordinator exception queue. Rejects never edit history: corrections are new events referencing originals, and a rebuilt record appends with `supersedes_id`.
 - **Disabled is a first-class state, not an error.** With no enabled adapter, `app.submit_evv` returns `{ok:true, skipped:true, reason:'adapter_disabled'}`. That is the shipped Maryland posture and the reason the whole layer is exercisable end-to-end today: capture, canonicalisation, completeness and hashing are all live and tested; only the last hop is dark. **No live submission endpoint is wired until D-Q16/V10/V17 resolve** (D-026 condition), and the path is feature-flagged (`evv.submission`, `evv.offline_capture`) as well as adapter-disabled.
 - **PHI direction of travel.** Vendor codes come back; client details do not. `evv_submission.response_message` is vendor prose, truncated and bounded by CHECK, and nothing downstream may render it to a caregiver surface, put it in a notification, or feed it to a model.
-- **Non-Medicaid clients:** CareOS EVV runs identically (private-pay accountability is a product goal), minus state submission — `service_type.evv_required` and `payer_kind` decide, not a hard-coded payer list.
+- **Non-Medicaid clients:** Selmou AI EVV runs identically (private-pay accountability is a product goal), minus state submission — `service_type.evv_required` and `payer_kind` decide, not a hard-coded payer list.
 - **Failure doctrine:** the state system down ⇒ care and clocking proceed; the outbox drains on recovery; aging submissions alert at 24 h/72 h.
 
 ### 6.2 Twilio (SMS/voice) — BAA required
-Messaging Service + registered **10DLC** campaign (lead time — start Sprint 0). Content rule: operational minimum ("Your 2:00 PM shift is confirmed — details in CareOS"), no diagnoses or care details in SMS. Inbound webhooks signature-verified; STOP/HELP honored natively; `sms_log` stores delivery states with minimized bodies. Voice: on-call hotline → IVR → escalation policy; call metadata logged to the on-call log (COMAR 1-hr response evidence).
+Messaging Service + registered **10DLC** campaign (lead time — start Sprint 0). Content rule: operational minimum ("Your 2:00 PM shift is confirmed — details in Selmou AI"), no diagnoses or care details in SMS. Inbound webhooks signature-verified; STOP/HELP honored natively; `sms_log` stores delivery states with minimized bodies. Voice: on-call hotline → IVR → escalation policy; call metadata logged to the on-call log (COMAR 1-hr response evidence).
 
 ### 6.3 Checkr (background checks) — supports COMAR 10.07.05.10
 Candidate invite from onboarding flow → status webhooks (`invitation.completed`, `report.completed`, adjudication) → `credential` rows of type `background_check` with report reference (no raw report content stored beyond required determinations). **Adjudication is always human** (FR-AI-052 boundary); Maryland State CHRC handled procedurally alongside (tracked as a credential type with document evidence).
 
-### 6.4 QuickBooks Online (GL) — CareOS bills, QBO books
-OAuth2 connection (tokens in Vault). Export batches map `billable_visit` (EVV-verified only — FR-AI-070 gate) → invoices/journal entries with idempotent external refs; payroll summary export per period; drift report reconciles QBO vs CareOS monthly. CareOS never becomes the accounting book of record (Doc 01 non-goal).
+### 6.4 QuickBooks Online (GL) — Selmou AI bills, QBO books
+OAuth2 connection (tokens in Vault). Export batches map `billable_visit` (EVV-verified only — FR-AI-070 gate) → invoices/journal entries with idempotent external refs; payroll summary export per period; drift report reconciles QBO vs Selmou AI monthly. Selmou AI never becomes the accounting book of record (Doc 01 non-goal).
 
 ### 6.5 Deepgram (medical STT) — BAA required
 Short-lived scoped tokens minted server-side; live streaming for field dictation (mobile) and batch for uploads; transcripts land only in the structured-note pipeline (never raw into logs). Fallback: record-locally → batch on reconnect (offline path, Doc 10 §6).
 
 ### 6.6 Email (Resend/Postmark) — notification-not-content (D-005)
-Templates contain zero PHI by construction (lint-enforced: template variables whitelisted to names-of-things-in-CareOS only, e.g., "a document requires your signature"). Deep links require full auth (+AAL2 for PHI). Bounce/complaint webhooks maintain suppression list.
+Templates contain zero PHI by construction (lint-enforced: template variables whitelisted to names-of-things-in-Selmou AI only, e.g., "a document requires your signature"). Deep links require full auth (+AAL2 for PHI). Bounce/complaint webhooks maintain suppression list.
 
 ### 6.7 DocuSign — external signatures only (BAA)
 Envelope create from finalized versions; recipient auth ≥ access-code/SMS; `envelope.completed` webhook → archive + hash-link; voided envelopes audited.
@@ -259,7 +259,7 @@ Reads: logical replication from Postgres filtered by **sync rules** that mirror 
 ## 7. Sequence — open-shift fill (Coordination Agent, T1)
 
 ```
-Coordinator          CareOS (Lane B/C)                 Agent worker            Caregivers
+Coordinator          Selmou AI (Lane B/C)                 Agent worker            Caregivers
     │  cancel/callout ▶ app.cancel_shift ──► outbox q_events
     │                                        └─► agent_task(open_shift_fill)
     │                                             rank candidates (matching svc)

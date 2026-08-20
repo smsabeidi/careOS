@@ -36,7 +36,7 @@ function friendly(raw: string | undefined): string {
     case "CAREOS_FORBIDDEN":
       return "Your role does not include authoring visit policy. Nothing was saved.";
     case "CAREOS_BAD_SCOPE":
-      return "That combination of scope and target is not one CareOS can store. Nothing was saved.";
+      return "That combination of scope and target is not one Selmou AI can store. Nothing was saved.";
     case "CAREOS_REASON_REQUIRED":
       return "A reason is required — it is kept on the new version so anyone reading the history knows why it changed.";
     case "CAREOS_BAD_SETTING":
@@ -88,7 +88,7 @@ export async function saveVisitPolicy(formData: FormData): Promise<ActionResult>
   const reason = String(formData.get("reason") ?? "").trim();
 
   if (!SCOPE_KINDS.has(scopeKind)) {
-    return { ok: false, error: "That policy scope is not one CareOS can store. Nothing was saved." };
+    return { ok: false, error: "That policy scope is not one Selmou AI can store. Nothing was saved." };
   }
   const needsId = scopeKind === "service_type" || scopeKind === "client";
   if (needsId && !scopeIdRaw) {

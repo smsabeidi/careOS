@@ -542,7 +542,7 @@ export default async function TimesheetsPage({
         </div>
 
         <p className="mb-6 text-[13px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-          Every figure here is measured by CareOS from the clock record and rounded by this
+          Every figure here is measured by Selmou AI from the clock record and rounded by this
           agency&apos;s own policy — this screen never calculates anyone&apos;s time. Approving appends a
           decision with your name on it rather than editing the visit, so a later correction sits
           beside the first decision instead of replacing it. Nobody can approve their own hours.
@@ -697,7 +697,7 @@ export default async function TimesheetsPage({
                             Booked is the schedule window; actual is the measured time from the
                             clock record. The difference between them is the two figures above
                             subtracted — it is not what anybody is paid, and approving still
-                            records the time CareOS measured under this agency&rsquo;s rounding
+                            records the time Selmou AI measured under this agency&rsquo;s rounding
                             policy.
                           </p>
                           <TrustEvidence assessment={trustByVisit.get(v.visit_id) ?? null} />

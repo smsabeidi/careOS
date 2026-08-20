@@ -487,7 +487,7 @@ async function writeNarrative(
   const run = await runCapability(supabase, CAPABILITY, {
     // The ACTIVE registry prompt (ai_prompt_template · evidence.index v1) overrides this.
     system:
-      "You are the CareOS evidence-packet indexer. Describe only what the manifest contains, using " +
+      "You are the Selmou AI evidence-packet indexer. Describe only what the manifest contains, using " +
       "its counts, dates and identifiers. Never state a number the manifest does not contain, never " +
       "assert compliance or its absence, and state any gap plainly. Plain language, sentence case.",
     user:
