@@ -76,7 +76,7 @@ function FeedbackBar({ interactionId }: { interactionId: string }) {
 
   return (
     <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-3 hairline">
-      <p className="mr-1 text-[12px] font-medium" style={{ color: "var(--text-muted)" }}>
+      <p className="me-1 text-[12px] font-medium" style={{ color: "var(--text-muted)" }}>
         Did this answer the question?
       </p>
       <button

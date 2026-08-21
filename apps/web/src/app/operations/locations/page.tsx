@@ -544,7 +544,7 @@ export default async function LocationsPage({
 
         <details className="card mb-6 px-5 py-4">
           <summary className="cursor-pointer list-none text-[14px] font-medium" style={{ color: "var(--accent-text)" }}>
-            <IconPlus width={14} height={14} className="mr-1.5 inline align-[-2px]" />
+            <IconPlus width={14} height={14} className="me-1.5 inline align-[-2px]" />
             Add a place of care
           </summary>
           <div className="mt-4">{addForm}</div>
@@ -884,7 +884,7 @@ export default async function LocationsPage({
                             ))}
                           </ol>
                           <p className="mt-3 text-[12px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                            <IconHistory width={12} height={12} className="mr-1 inline align-[-1px]" />
+                            <IconHistory width={12} height={12} className="me-1 inline align-[-1px]" />
                             Earlier versions are never removed. A visit records which version it was measured
                             against, so this history is what makes an old visit still legible.
                           </p>
@@ -899,7 +899,7 @@ export default async function LocationsPage({
         )}
 
         <p className="mt-6 text-[12px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-          <IconPen width={12} height={12} className="mr-1 inline align-[-1px]" />
+          <IconPen width={12} height={12} className="me-1 inline align-[-1px]" />
           Every change here runs through a database function on your own session, which checks your permission
           and your verification, assigns the version number, and refuses to attach a confirmation to anything but
           the current version. Nothing on this screen can write around that.

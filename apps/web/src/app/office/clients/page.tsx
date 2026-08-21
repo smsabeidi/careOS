@@ -82,7 +82,7 @@ export default async function ClientsPage({
               <IconSearch
                 width={17}
                 height={17}
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2"
+                className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2"
                 style={{ color: "var(--text-muted)" }}
               />
               <input

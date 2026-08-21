@@ -297,6 +297,8 @@ export const en = {
   "auth.password": "Password",
   "auth.signInError":
     "Email and password didn't match. Your entries are unchanged. Check and try again.",
+  "auth.signInUnreachable":
+    "We couldn't reach Selmou AI just now. Nothing was sent and your entries are unchanged. Check your connection and try again in a moment.",
   "auth.signingIn": "Signing in…",
   "auth.continue": "Continue",
   "auth.mfaNext":
@@ -355,7 +357,7 @@ export const en = {
     "Your visits for today, in order, with the time, the client, and the address. This is the screen you'll open the most.",
   "onboarding.step.language.title": "Choose your language",
   "onboarding.step.language.body":
-    "Selmou AI speaks English and Spanish. Pick the one you'd rather read — you can change it whenever you like.",
+    "Selmou AI speaks English, Spanish, French and Arabic. Pick the one you'd rather read — you can change it whenever you like.",
   "onboarding.step.home_screen.title": "Put Selmou AI on your phone",
   "onboarding.step.home_screen.body":
     "Add it to your home screen and it opens like an app — straight to your day, with no web address to remember.",
@@ -684,6 +686,8 @@ export const es: Dictionary = {
   "auth.password": "Contraseña",
   "auth.signInError":
     "El correo y la contraseña no coinciden. Sus datos no se modificaron. Revíselos e inténtelo de nuevo.",
+  "auth.signInUnreachable":
+    "No pudimos conectar con Selmou AI en este momento. No se envió nada y sus datos están sin cambios. Revise su conexión e inténtelo de nuevo en un momento.",
   "auth.signingIn": "Iniciando sesión…",
   "auth.continue": "Continuar",
   "auth.mfaNext":
@@ -739,7 +743,7 @@ export const es: Dictionary = {
     "Sus visitas de hoy, en orden, con la hora, el cliente y la dirección. Es la pantalla que más va a abrir.",
   "onboarding.step.language.title": "Elija su idioma",
   "onboarding.step.language.body":
-    "Selmou AI está en inglés y en español. Elija el idioma en el que prefiera leer; puede cambiarlo cuando quiera.",
+    "Selmou AI está en inglés, español, francés y árabe. Elija el idioma en el que prefiera leer; puede cambiarlo cuando quiera.",
   "onboarding.step.home_screen.title": "Ponga Selmou AI en su teléfono",
   "onboarding.step.home_screen.body":
     "Añádalo a su pantalla de inicio y se abrirá como una aplicación: directo a su día, sin ninguna dirección web que recordar.",
@@ -788,7 +792,722 @@ export const es: Dictionary = {
 
 };
 
-export const DICTIONARIES: Record<Locale, Dictionary> = { en, es };
+/**
+ * French. Formal register ("vous"), the same docs/10 voice as `en`, and the same
+ * D-030 silence: no GPS, géorepérage, précision, rayon, mètres or coordonnées
+ * anywhere a caregiver can read. `coordinateur` is deliberately NOT banned — the
+ * coordinator is exactly who a caregiver is told to call.
+ *
+ * NOT YET REVIEWED BY A NATIVE CLINICAL READER (D-033). The gates in
+ * dictionaries.test.ts prove structure — key parity, tokens, banned vocabulary,
+ * voice — not nuance.
+ */
+export const fr: Dictionary = {
+  /* ── Navigation ── */
+  "nav.command": "Centre de commande",
+  "nav.approvals": "Validations",
+  "nav.clients": "Clients",
+  "nav.compliance": "Conformité",
+  "nav.credentials": "Habilitations",
+  "nav.intake": "Admissions",
+  "nav.analytics": "Analyses",
+  "nav.brain": "Cerveau",
+  "nav.schedule": "Planning",
+  "nav.operations": "Opérations",
+  "nav.clinical": "Clinique",
+  "nav.today": "Aujourd'hui",
+  "nav.myClients": "Mes clients",
+  "nav.myNotes": "Mes notes",
+  "nav.family": "Famille",
+  "nav.staff": "Personnel",
+  "nav.forms": "Formulaires",
+  "nav.signOut": "Se déconnecter",
+  "nav.viewAs": "Voir en tant que",
+  "nav.demo": "Démonstration",
+  /* ── Actions and common labels ── */
+  "common.loading": "Chargement",
+  "common.save": "Enregistrer",
+  "common.cancel": "Annuler",
+  "common.close": "Fermer",
+  "common.search": "Rechercher",
+  "common.filter": "Filtrer",
+  "common.all": "Tout",
+  "common.none": "Aucun",
+  "common.back": "Retour",
+  "common.next": "Suivant",
+  "common.previous": "Précédent",
+  "common.showAll": "Tout afficher",
+  "common.tryAgain": "Réessayer",
+  "common.refresh": "Actualiser",
+  "common.approve": "Approuver",
+  "common.edit": "Modifier",
+  "common.reject": "Refuser",
+  "common.dismiss": "Ignorer",
+  "common.acknowledge": "Accuser réception",
+  "common.open": "Ouvrir",
+  "common.view": "Voir",
+  "common.today": "Aujourd'hui",
+  "common.yesterday": "Hier",
+  "common.overdue": "En retard",
+  "common.dueToday": "À échéance aujourd'hui",
+  "common.atRisk": "À risque",
+  "common.verifiedSession": "Session vérifiée",
+  "common.appendOnlyRecords": "Les enregistrements ne sont jamais écrasés",
+  /* ── The four states ── */
+  "states.emptyTitle": "Rien pour l'instant",
+  "states.emptyBody": "Dès qu'il y aura quelque chose à afficher, cela apparaîtra ici.",
+  "states.errorTitle": "Chargement impossible",
+  "states.errorBody": "Rien n'a été perdu. Réessayez dans un instant.",
+  "states.noResults": "Aucun résultat",
+  "states.nothingHere": "Rien ici",
+  /* ── Appearance ── */
+  "appearance.label": "Apparence",
+  "appearance.light": "Clair",
+  "appearance.dark": "Sombre",
+  "appearance.system": "Système",
+  /* ── Language ── */
+  "language.label": "Langue",
+  /* ── Page titles ── */
+  "page.command": "Centre de commande",
+  "page.approvals": "Validations",
+  "page.clients": "Clients",
+  "page.compliance": "Conformité",
+  "page.credentials": "Habilitations",
+  "page.intake": "Admissions",
+  "page.evidence": "Preuves",
+  "page.analytics": "Analyses",
+  "page.brain": "Cerveau",
+  "page.clinical": "Clinique",
+  "page.today": "Aujourd'hui",
+  "page.family": "Famille",
+  "page.staff": "Personnel",
+  "page.forms": "Formulaires",
+  "page.schedule": "Planning",
+  "page.aiActivity": "Activité de l'IA",
+  /* ── Clinical desk ── */
+  "clinical.tabSignatures": "À signer",
+  "clinical.tabFlags": "Signalements",
+  "clinical.tabCarePlans": "Plans de soins",
+  "clinical.tabSupervisory": "Supervision",
+  "clinical.tabCaseload": "Portefeuille",
+  "clinical.clientFallback": "Client",
+  "clinical.carePlanFallback": "Plan de soins",
+  "clinical.recordFallback": "Enregistrement",
+  "clinical.subSignaturesOne": "{count} enregistrement attend votre signature",
+  "clinical.subSignaturesMany": "{count} enregistrements attendent votre signature",
+  "clinical.subSignaturesNone": "Aucun enregistrement en attente de signature",
+  "clinical.subFlagsOne": "{count} signalement attend votre examen",
+  "clinical.subFlagsMany": "{count} signalements attendent votre examen",
+  "clinical.subFlagsNone": "Aucun signalement n'attend votre examen",
+  "clinical.subCaseloadOne": "{count} client dans votre portefeuille",
+  "clinical.subCaseloadMany": "{count} clients dans votre portefeuille",
+  "clinical.needsYourSignature": "Attend votre signature",
+  "clinical.noPendingSignature": "Aucune évaluation en attente de signature.",
+  "clinical.lastUpdated": "Dernière mise à jour {date}",
+  "clinical.reviewAndSign": "Examiner et signer",
+  "clinical.supervisoryTitle": "Visites de supervision (45/90/120 jours)",
+  "clinical.noSupervisoryTitle": "Aucune visite de supervision assignée",
+  "clinical.noSupervisoryBody":
+    "Les visites de supervision à 45, 90 et 120 jours imposées par la COMAR apparaissent ici avec leurs échéances.",
+  "clinical.colClient": "Client",
+  "clinical.colVisit": "Visite",
+  "clinical.colDue": "Échéance",
+  "clinical.colStatus": "Statut",
+  "clinical.supervisoryDay": "Supervision à {days} jours",
+  "clinical.supervisoryOther": "Supervision {kind}",
+  "clinical.visitCompleted": "Terminée",
+  "clinical.visitMissed": "Manquée",
+  "clinical.visitScheduled": "Planifiée",
+  "clinical.yourCaseload": "Votre portefeuille",
+  "clinical.noCaseloadTitle": "Aucun portefeuille assigné pour l'instant",
+  "clinical.noCaseloadBody":
+    "Les clients dont vous assurez le suivi apparaissent ici dès que votre coordinateur vous les assigne.",
+  /* ── Today (field screen) ── */
+  "today.subVisits": "{done} visites terminées sur {total}",
+  "today.yourVisits": "Vos visites",
+  "today.noVisitsTitle": "Aucune visite prévue aujourd'hui",
+  "today.noVisitsBody":
+    "Les visites planifiées par votre coordinateur apparaissent ici avec l'heure, le client et l'adresse.",
+  "today.clientFallback": "Client",
+  "today.completed": "Terminée",
+  "today.inProgress": "En cours",
+  "today.openNotes": "Ouvrir les notes",
+  "today.clockNote":
+    "Le pointage d'arrivée et de départ inscrit l'heure et le lieu de la visite sur l'enregistrement. Votre position est vérifiée une fois quand vous commencez et une fois quand vous terminez. Elle n'est pas suivie entre les deux.",
+  "today.flagged": "Votre coordinateur examinera cette visite.",
+  "today.errorTitle": "Impossible de charger votre journée",
+  "today.errorBody":
+    "Rien n'a été perdu et aucune visite n'a été modifiée. Actualisez pour réessayer — si cela se reproduit, appelez votre coordinateur.",
+  "today.lockedTitle": "Vérifiez votre session pour voir vos visites",
+  "today.lockedBody":
+    "Le détail des visites nomme les personnes dont vous vous occupez : il ne s'ouvre que sur une session vérifiée. Votre journée est inchangée — rien ne manque.",
+  "today.lockedCta": "Vérifier la session",
+  "today.upcoming": "Prochaines visites",
+  "today.noClients": "Aucun client assigné. Les clients assignés apparaissent ici.",
+  "today.myOpenNotes": "Mes notes en cours",
+  "today.noDrafts":
+    "Aucun brouillon en cours. Les brouillons sont enregistrés automatiquement et apparaissent ici.",
+  "today.noteFallback": "Note",
+  "today.savedAt": "enregistré {time}",
+  "today.emptyCoach.title": "Votre journée est libre",
+  "today.emptyCoach.body":
+    "Dès qu'une visite est planifiée pour vous, elle apparaît ici avec l'heure, l'adresse et les tâches qui l'accompagnent. Si vous en attendiez une aujourd'hui, appelez votre coordinateur — ce qu'il ajoute s'affiche ici tout seul.",
+  /* ── The clock (D-030) ── */
+  "clock.in": "Pointer l'arrivée",
+  "clock.completeVisit": "Terminer la visite",
+  "clock.visitCompleted": "Visite terminée",
+  "clock.checking": "Vérification du lieu…",
+  "clock.saving": "Enregistrement…",
+  "clock.clockedInAt": "Arrivée pointée · {time}",
+  "clock.clockedOutAt": "Départ pointé · {time}",
+  "clock.visitInProgress": "Visite en cours",
+  "clock.alreadyRecorded": "Déjà enregistré — rien n'a été dupliqué.",
+  "clock.flaggedForReview": "Enregistré. Votre coordinateur examinera celle-ci.",
+  "clock.unverifiedTitle": "Nous n'avons pas encore pu vérifier où vous êtes.",
+  "clock.unverifiedBody":
+    "Rien n'a été perdu et votre visite n'est pas bloquée. Réessayez, ou dites-nous pourquoi et poursuivez.",
+  "clock.hintNear":
+    "Vous êtes peut-être à une autre entrée que celle inscrite au dossier. Réessayez, ou dites-nous pourquoi et poursuivez.",
+  "clock.hintFar":
+    "Cela ne correspond pas à l'adresse inscrite au dossier pour cette visite. Réessayez, ou dites-nous pourquoi et poursuivez.",
+  "clock.requestException": "Demander une exception",
+  "clock.reasonLabel": "Motif",
+  "clock.reasonPlaceholder": "Choisissez un motif",
+  "clock.reasonHelp": "Votre coordinateur le voit avec la visite, et cela reste au dossier.",
+  "clock.reasonSubmit": "Envoyer et poursuivre",
+  "clock.noteLabel": "Quelque chose à ajouter (facultatif)",
+  "clock.notePlaceholder": "Une phrase suffit.",
+  "clock.reasonNoFix": "Mon téléphone n'a pas trouvé où je suis",
+  "clock.reasonAlternate": "La visite a lieu à une autre adresse",
+  "clock.reasonAddressWrong": "L'adresse au dossier semble erronée",
+  "clock.reasonEmergency": "C'est une visite d'urgence",
+  "clock.reasonDevice": "Mon téléphone a un problème",
+  "clock.reasonNetwork": "Je n'ai pas de réseau ici",
+  "clock.reasonOther": "Un autre motif",
+  "clock.queuedTitle": "Enregistré sur cet appareil",
+  "clock.queuedBody":
+    "Vous êtes hors ligne. Cela part tout seul dès que vous aurez du réseau — il n'y a rien d'autre à faire.",
+  "clock.errQueueFailed":
+    "Cet appareil n'a pas pu conserver l'entrée, donc rien n'a été enregistré. Placez-vous là où vous avez du réseau et réessayez.",
+  "clock.errAal2":
+    "Votre session doit être vérifiée à nouveau. Déverrouillez avec votre application d'authentification, puis réessayez. Rien n'a été enregistré.",
+  "clock.errNotYours":
+    "Cette visite est assignée à quelqu'un d'autre : elle ne peut pas être pointée ici. Rien n'a été enregistré.",
+  "clock.errNotFound":
+    "Cette visite ne vous est pas accessible. Rien n'a été enregistré — vérifiez votre journée et réessayez.",
+  "clock.errAlreadyIn":
+    "Vous avez déjà pointé votre arrivée pour cette visite. Rien n'a été dupliqué.",
+  "clock.errNotIn": "Aucun pointage d'arrivée n'est ouvert sur cette visite. Rien n'a été modifié.",
+  "clock.errLocationRequired":
+    "Cette visite ne peut être pointée qu'à l'adresse inscrite au dossier. Rien n'a été enregistré — appelez votre coordinateur si vous êtes au bon endroit.",
+  "clock.errExceptionNotAllowed":
+    "Cette visite n'accepte pas de motif à la place du lieu. Rien n'a été enregistré — appelez votre coordinateur.",
+  "clock.errBadRequest": "Quelque chose n'allait pas, donc rien n'a été enregistré. Réessayez.",
+  "clock.errGeneric": "Une erreur est survenue et rien n'a été enregistré. Réessayez.",
+  "clock.errSignedOut": "Vous avez été déconnecté. Reconnectez-vous — rien n'a été enregistré.",
+  /* ── Connectivity ── */
+  "offline.live": "En direct",
+  "offline.syncing": "Synchronisation ({count})",
+  "offline.offline": "Hors ligne",
+  "offline.offlineTitle": "Vous êtes hors ligne",
+  "offline.offlineBody":
+    "Vous pouvez toujours pointer vos arrivées et vos départs. Ce que vous enregistrez est conservé sur cet appareil et part tout seul.",
+  "offline.offlineHeld":
+    "{count} en attente sur cet appareil. Ils partent tout seuls dès que vous aurez du réseau.",
+  "offline.syncingTitle": "Envoi de ce que vous avez enregistré",
+  "offline.syncingBody":
+    "{count} encore à envoyer. Vous pouvez continuer — cela se termine tout seul.",
+  "offline.sendNow": "Envoyer maintenant",
+  "offline.needsAttention":
+    "{count} sont revenus et demandent votre attention. Ouvrez la visite et pointez-la à nouveau — on vous demandera ce qui s'est passé.",
+  /* ── Family portal ── */
+  "family.welcome.title": "Bienvenue sur le portail famille",
+  "family.welcome.body":
+    "C'est ici que l'équipe de soins partage ce que votre proche a accepté de partager avec vous : les mises à jour approuvées, le calendrier des visites et les documents, au même endroit. Il s'ouvre dès que l'agence relie votre compte — rien n'apparaît ici sans consentement.",
+  "family.sub": "Les soins de votre proche, partagés avec son consentement.",
+  "family.notActiveTitle": "Portail famille pas encore actif",
+  "family.notActiveBody":
+    "Quand l'agence activera le portail et que le consentement sera au dossier, les mises à jour approuvées, le calendrier des visites et les documents partagés apparaîtront ici. Rien n'est partagé sans consentement.",
+  "family.whatIncluded": "Ce que contient ce portail",
+  "family.previewUpdatesTitle": "Mises à jour approuvées",
+  "family.previewUpdatesBody":
+    "Les mises à jour que l'équipe de soins a choisi de partager avec vous.",
+  "family.previewCalendarTitle": "Calendrier des visites",
+  "family.previewCalendarBody":
+    "Les visites à venir, limitées à ce que vous êtes autorisé à consulter.",
+  "family.previewDocumentsTitle": "Documents partagés",
+  "family.previewDocumentsBody": "Les plans de soins et les documents que l'agence partage.",
+  "family.previewContactTitle": "Contacts et astreinte",
+  "family.previewContactBody":
+    "Les contacts de journée et le personnel d'astreinte en dehors des heures d'ouverture.",
+  "family.scopeUpdates": "Mises à jour",
+  "family.scopeCalendar": "Calendrier des visites",
+  "family.scopeDocuments": "Documents",
+  "family.yourFamilyMember": "Votre proche",
+  "family.yourRelationship": "Votre {relationship}",
+  "family.youCanView": "Vous pouvez consulter :",
+  "family.noneGranted": "aucun accès accordé",
+  "family.updatesTitle": "Mises à jour approuvées",
+  "family.noUpdates": "Aucune mise à jour partagée pour l'instant.",
+  "family.calendarTitle": "Calendrier des visites",
+  "family.noVisits": "Aucune visite planifiée.",
+  "family.visitCompleted": "Terminée",
+  "family.documentsTitle": "Documents partagés",
+  "family.noDocuments": "Aucun document partagé pour l'instant.",
+  "family.privateTitle": "Privé par défaut",
+  "family.privateBody":
+    "Vous voyez uniquement ce que {name} a accepté de partager, et cela peut changer à tout moment. Rien n'apparaît ici sans son consentement.",
+  "family.privateFallbackName": "votre proche",
+  /* ── Sign-in and MFA ── */
+  "auth.signIn": "Se connecter",
+  "auth.tagline": "Selmou AI, plateforme d'opérations de soins",
+  "auth.workEmail": "Adresse e-mail professionnelle",
+  "auth.emailPlaceholder": "vous@agence.com",
+  "auth.password": "Mot de passe",
+  "auth.signInError":
+    "L'adresse e-mail et le mot de passe ne correspondent pas. Vos saisies sont inchangées. Vérifiez et réessayez.",
+  "auth.signInUnreachable":
+    "Nous n'avons pas pu joindre Selmou AI pour le moment. Rien n'a été envoyé et vos saisies sont inchangées. Vérifiez votre connexion et réessayez dans un instant.",
+  "auth.signingIn": "Connexion…",
+  "auth.continue": "Continuer",
+  "auth.mfaNext":
+    "Vous allez ensuite vérifier avec votre application d'authentification. Les dossiers des patients exigent une session vérifiée.",
+  "auth.mfaEnrollTitle": "Configurez votre application d'authentification",
+  "auth.mfaVerifyTitle": "Vérifiez votre identité",
+  "auth.mfaSubtitle": "Les dossiers des patients ne s'ouvrent que dans une session vérifiée.",
+  "auth.mfaChecking": "Vérification de votre configuration de sécurité",
+  "auth.mfaCheckError":
+    "Impossible de vérifier votre configuration de sécurité. Votre connexion est intacte. Réessayez.",
+  "auth.mfaEnrollError":
+    "Impossible de lancer la configuration de l'authentification. Votre connexion est intacte. Réessayez.",
+  "auth.mfaChallengeError": "Impossible de lancer la vérification. Réessayez.",
+  "auth.mfaCodeError":
+    "Le code ne correspond pas. Les codes se renouvellent toutes les 30 secondes. Saisissez le code actuel.",
+  "auth.mfaScanHelp":
+    "Scannez ceci avec une application d'authentification (1Password, Google Authenticator, Authy), puis saisissez le code à 6 chiffres qu'elle affiche.",
+  "auth.mfaQrAlt": "Code QR d'inscription à l'authentification",
+  "auth.mfaManualKey": "Si vous ne pouvez pas scanner, saisissez cette clé manuellement :",
+  "auth.mfaCodeLabel": "Code à 6 chiffres",
+  "auth.mfaVerifying": "Vérification…",
+  "auth.mfaVerifyCta": "Vérifier et continuer",
+  /* ── First run ── */
+  "onboarding.title": "Bienvenue, {name}",
+  "onboarding.intro.owner":
+    "Vous voyez toute l'agence depuis ici. Ces étapes ouvrent les vues qui répondent aux questions qu'on vous pose le plus souvent.",
+  "onboarding.intro.coordinator":
+    "Votre poste réunit les personnes, les dossiers et les jours à venir. Ces étapes ouvrent les écrans que vous utiliserez le plus.",
+  "onboarding.intro.rn":
+    "Votre poste clinique est prêt. Ces étapes vous montrent où se trouvent vos signatures, vos examens et votre portefeuille.",
+  "onboarding.intro.caregiver":
+    "Tout ce dont vous avez besoin pour une visite tient sur un seul écran. Commencez par les étapes ci-dessous — chacune prend environ une minute.",
+  "onboarding.intro.family":
+    "C'est votre fenêtre sur les soins de votre proche. Ces étapes expliquent ce que vous pouvez voir et qui appeler en cas de question.",
+  "onboarding.progress": "{done} étapes terminées sur {total}",
+  "onboarding.ready": "Continuer vers Selmou AI",
+  "onboarding.skip": "Passer pour l'instant",
+  "onboarding.stepDone": "Terminé",
+  "onboarding.savedNote":
+    "Votre progression est enregistrée au fur et à mesure. Si vous fermez cette page, vous pourrez reprendre où vous en étiez.",
+  "onboarding.error.title": "Impossible d'ouvrir votre page d'accueil",
+  "onboarding.error.body":
+    "Rien n'a été perdu, et tout ce que vous avez déjà terminé est enregistré. Réessayez, ou poursuivez vers Selmou AI et configurez le reste plus tard.",
+  "onboarding.step.first_look.title": "Voyez votre journée",
+  "onboarding.step.first_look.body":
+    "Vos visites du jour, dans l'ordre, avec l'heure, le client et l'adresse. C'est l'écran que vous ouvrirez le plus souvent.",
+  "onboarding.step.language.title": "Choisissez votre langue",
+  "onboarding.step.language.body":
+    "Selmou AI parle anglais, espagnol, français et arabe. Choisissez celle que vous préférez lire — vous pouvez en changer quand vous voulez.",
+  "onboarding.step.home_screen.title": "Mettez Selmou AI sur votre téléphone",
+  "onboarding.step.home_screen.body":
+    "Ajoutez-le à votre écran d'accueil et il s'ouvre comme une application — directement sur votre journée, sans adresse web à retenir.",
+  "onboarding.step.home_screen.ios":
+    "Sur iPhone : ouvrez Selmou AI dans Safari, touchez le bouton de partage, puis touchez Sur l'écran d'accueil.",
+  "onboarding.step.home_screen.android":
+    "Sur Android : ouvrez Selmou AI dans Chrome, touchez le menu à trois points, puis touchez Ajouter à l'écran d'accueil.",
+  "onboarding.step.how_visits_work.title": "Comment une visite est enregistrée",
+  "onboarding.step.how_visits_work.body":
+    "Vous ouvrez la visite, pointez votre arrivée en entrant et la terminez en partant. Votre téléphone confirme que vous êtes à l'adresse inscrite au dossier une fois au début et une fois à la fin, et pas entre les deux. Si quelque chose ne va pas, vous pouvez dire pourquoi et poursuivre — la visite n'est jamais bloquée, et rien de ce que vous enregistrez n'est perdu.",
+  "onboarding.step.what_you_see.title": "Ce que vous pouvez voir ici",
+  "onboarding.step.what_you_see.body":
+    "Les mises à jour, les visites et les documents que votre proche a accepté de partager avec vous, et rien d'autre. Votre proche choisit ce qui est partagé, et peut le modifier à tout moment.",
+  "onboarding.step.who_to_contact.title": "À qui vous adresser",
+  "onboarding.step.who_to_contact.body":
+    "Pour tout ce qui touche aux soins quotidiens, appelez l'agence et demandez le coordinateur de soins, comme d'habitude. Cette page vous montre ce qui est partagé ; elle ne remplace pas le contact avec l'équipe.",
+  "onboarding.step.clients.title": "Ouvrez votre liste de clients",
+  "onboarding.step.clients.body":
+    "Toutes les personnes suivies par l'agence, en une seule liste. Ouvrez un client pour voir son dossier, son planning et ce qui arrive à échéance.",
+  "onboarding.step.intake.title": "Suivez une orientation dans les admissions",
+  "onboarding.step.intake.body":
+    "Les nouvelles orientations démarrent ici et avancent une étape à la fois. Vous voyez où en est chacune et ce qu'elle attend.",
+  "onboarding.step.compliance.title": "Voyez ce qui arrive à échéance",
+  "onboarding.step.compliance.body":
+    "Les habilitations, les visites et les documents qui portent une date, classés par ce qui demande votre attention en premier, pour que rien ne passe inaperçu.",
+  "onboarding.step.clinical_home.title": "Commencez à votre poste clinique",
+  "onboarding.step.clinical_home.body":
+    "Les enregistrements qui attendent votre signature, les signalements à examiner et les clients de votre portefeuille — un seul écran, dans l'ordre qui compte.",
+  "onboarding.step.reviews.title": "Vos examens planifiés",
+  "onboarding.step.reviews.body":
+    "Les visites que vous devez examiner apparaissent à votre poste avec leur échéance et y restent jusqu'à votre signature. Votre signature ajoute un nouvel enregistrement — rien de ce que vous écrivez n'est jamais écrasé.",
+  "onboarding.step.exec_overview.title": "Voyez l'agence d'un coup d'œil",
+  "onboarding.step.exec_overview.body":
+    "Les personnes suivies, le personnel et ce qui demande attention aujourd'hui — les chiffres sur lesquels votre équipe travaille, sur un seul écran.",
+  "onboarding.step.evidence.title": "Montrez votre travail quand on vous le demande",
+  "onboarding.step.evidence.body":
+    "Chaque signature, visite et modification est conservée avec sa date et la personne qui en est à l'origine. Quand quelqu'un demande à voir comment les soins ont été dispensés, tout est déjà rassemblé.",
+};
+
+/**
+ * Arabic (Modern Standard). RIGHT-TO-LEFT: the layout half of this lives in
+ * `LOCALE_DIR` and <html dir>, not here.
+ *
+ * The D-030 vocabulary ban needed new patterns rather than translated ones,
+ * because Arabic has no \b: a naive /دقة/ ("accuracy") also matches inside
+ * المصادقة ("authentication"), which would have failed the suite on four
+ * innocent strings. dictionaries.test.ts anchors the Arabic terms against an
+ * Arabic letter class instead.
+ *
+ * NOT YET REVIEWED BY A NATIVE CLINICAL READER (D-033), same as `fr`.
+ */
+export const ar: Dictionary = {
+  /* ── Navigation ── */
+  "nav.command": "مركز القيادة",
+  "nav.approvals": "الموافقات",
+  "nav.clients": "العملاء",
+  "nav.compliance": "الامتثال",
+  "nav.credentials": "المؤهلات",
+  "nav.intake": "الاستقبال",
+  "nav.analytics": "التحليلات",
+  "nav.brain": "العقل",
+  "nav.schedule": "الجدول",
+  "nav.operations": "العمليات",
+  "nav.clinical": "السريري",
+  "nav.today": "اليوم",
+  "nav.myClients": "عملائي",
+  "nav.myNotes": "ملاحظاتي",
+  "nav.family": "العائلة",
+  "nav.staff": "الموظفون",
+  "nav.forms": "النماذج",
+  "nav.signOut": "تسجيل الخروج",
+  "nav.viewAs": "العرض بصفة",
+  "nav.demo": "عرض توضيحي",
+  /* ── Actions and common labels ── */
+  "common.loading": "جارٍ التحميل",
+  "common.save": "حفظ",
+  "common.cancel": "إلغاء",
+  "common.close": "إغلاق",
+  "common.search": "بحث",
+  "common.filter": "تصفية",
+  "common.all": "الكل",
+  "common.none": "لا شيء",
+  "common.back": "رجوع",
+  "common.next": "التالي",
+  "common.previous": "السابق",
+  "common.showAll": "عرض الكل",
+  "common.tryAgain": "أعد المحاولة",
+  "common.refresh": "تحديث",
+  "common.approve": "الموافقة",
+  "common.edit": "تعديل",
+  "common.reject": "رفض",
+  "common.dismiss": "تجاهل",
+  "common.acknowledge": "إقرار بالاستلام",
+  "common.open": "فتح",
+  "common.view": "عرض",
+  "common.today": "اليوم",
+  "common.yesterday": "أمس",
+  "common.overdue": "متأخر",
+  "common.dueToday": "مستحق اليوم",
+  "common.atRisk": "معرّض للخطر",
+  "common.verifiedSession": "جلسة موثّقة",
+  "common.appendOnlyRecords": "لا تُستبدل السجلات أبدًا",
+  /* ── The four states ── */
+  "states.emptyTitle": "لا شيء هنا بعد",
+  "states.emptyBody": "عندما يصبح هناك ما يُعرض، سيظهر هنا.",
+  "states.errorTitle": "تعذّر التحميل",
+  "states.errorBody": "لم يُفقد شيء. أعد المحاولة بعد لحظة.",
+  "states.noResults": "لا نتائج",
+  "states.nothingHere": "لا شيء هنا",
+  /* ── Appearance ── */
+  "appearance.label": "المظهر",
+  "appearance.light": "فاتح",
+  "appearance.dark": "داكن",
+  "appearance.system": "النظام",
+  /* ── Language ── */
+  "language.label": "اللغة",
+  /* ── Page titles ── */
+  "page.command": "مركز القيادة",
+  "page.approvals": "الموافقات",
+  "page.clients": "العملاء",
+  "page.compliance": "الامتثال",
+  "page.credentials": "المؤهلات",
+  "page.intake": "الاستقبال",
+  "page.evidence": "الأدلة",
+  "page.analytics": "التحليلات",
+  "page.brain": "العقل",
+  "page.clinical": "السريري",
+  "page.today": "اليوم",
+  "page.family": "العائلة",
+  "page.staff": "الموظفون",
+  "page.forms": "النماذج",
+  "page.schedule": "الجدول",
+  "page.aiActivity": "نشاط الذكاء الاصطناعي",
+  /* ── Clinical desk ── */
+  "clinical.tabSignatures": "بحاجة إلى توقيع",
+  "clinical.tabFlags": "الإشارات",
+  "clinical.tabCarePlans": "خطط الرعاية",
+  "clinical.tabSupervisory": "الإشراف",
+  "clinical.tabCaseload": "الحالات",
+  "clinical.clientFallback": "عميل",
+  "clinical.carePlanFallback": "خطة رعاية",
+  "clinical.recordFallback": "سجل",
+  "clinical.subSignaturesOne": "{count} سجل بحاجة إلى توقيعك",
+  "clinical.subSignaturesMany": "{count} سجلات بحاجة إلى توقيعك",
+  "clinical.subSignaturesNone": "لا سجلات تنتظر التوقيع",
+  "clinical.subFlagsOne": "{count} إشارة تنتظر مراجعتك",
+  "clinical.subFlagsMany": "{count} إشارات تنتظر مراجعتك",
+  "clinical.subFlagsNone": "لا إشارات تنتظر مراجعتك",
+  "clinical.subCaseloadOne": "{count} عميل ضمن حالاتك",
+  "clinical.subCaseloadMany": "{count} عملاء ضمن حالاتك",
+  "clinical.needsYourSignature": "بحاجة إلى توقيعك",
+  "clinical.noPendingSignature": "لا تقييمات تنتظر التوقيع.",
+  "clinical.lastUpdated": "آخر تحديث {date}",
+  "clinical.reviewAndSign": "المراجعة والتوقيع",
+  "clinical.supervisoryTitle": "زيارات الإشراف (45/90/120 يومًا)",
+  "clinical.noSupervisoryTitle": "لا زيارات إشراف مسندة إليك",
+  "clinical.noSupervisoryBody":
+    "زيارات الإشراف بعد 45 و90 و120 يومًا التي تفرضها لائحة COMAR تظهر هنا مع مواعيد استحقاقها.",
+  "clinical.colClient": "العميل",
+  "clinical.colVisit": "الزيارة",
+  "clinical.colDue": "الاستحقاق",
+  "clinical.colStatus": "الحالة",
+  "clinical.supervisoryDay": "إشراف بعد {days} يومًا",
+  "clinical.supervisoryOther": "إشراف {kind}",
+  "clinical.visitCompleted": "مكتملة",
+  "clinical.visitMissed": "فائتة",
+  "clinical.visitScheduled": "مجدولة",
+  "clinical.yourCaseload": "حالاتك",
+  "clinical.noCaseloadTitle": "لم تُسند إليك حالات بعد",
+  "clinical.noCaseloadBody":
+    "يظهر هنا العملاء الذين تتولى إدارة حالاتهم بمجرد أن يسندهم إليك المنسّق.",
+  /* ── Today (field screen) ── */
+  "today.subVisits": "اكتملت {done} زيارات من أصل {total}",
+  "today.yourVisits": "زياراتك",
+  "today.noVisitsTitle": "لا زيارات مجدولة اليوم",
+  "today.noVisitsBody": "تظهر هنا الزيارات التي يجدولها المنسّق مع الوقت والعميل والعنوان.",
+  "today.clientFallback": "عميل",
+  "today.completed": "مكتملة",
+  "today.inProgress": "قيد التنفيذ",
+  "today.openNotes": "فتح الملاحظات",
+  "today.clockNote":
+    "تسجيل الحضور والانصراف يُثبت وقت الزيارة ومكانها في السجل. يُتحقق من مكانك مرة عند البدء ومرة عند الانتهاء، ولا يجري تتبعك بينهما.",
+  "today.flagged": "سيطّلع المنسّق على هذه الزيارة.",
+  "today.errorTitle": "تعذّر تحميل يومك",
+  "today.errorBody":
+    "لم يُفقد شيء ولم تتغير أي زيارة. حدّث الصفحة وأعد المحاولة — وإن تكرر الأمر، اتصل بالمنسّق.",
+  "today.lockedTitle": "وثّق جلستك لرؤية زياراتك",
+  "today.lockedBody":
+    "تفاصيل الزيارة تذكر أسماء من ترعاهم، لذا لا تُفتح إلا في جلسة موثّقة. يومك كما هو — لا شيء ناقص.",
+  "today.lockedCta": "توثيق الجلسة",
+  "today.upcoming": "الزيارات القادمة",
+  "today.noClients": "لا عملاء مسندين إليك. يظهر هنا العملاء المسندون إليك.",
+  "today.myOpenNotes": "ملاحظاتي المفتوحة",
+  "today.noDrafts": "لا مسودات مفتوحة. تُحفظ المسودات تلقائيًا وتظهر هنا.",
+  "today.noteFallback": "ملاحظة",
+  "today.savedAt": "حُفظت {time}",
+  "today.emptyCoach.title": "يومك خالٍ",
+  "today.emptyCoach.body":
+    "عندما تُجدول لك زيارة، تظهر هنا مع الوقت والعنوان والمهام المرتبطة بها. وإن كنت تتوقع زيارة اليوم، اتصل بالمنسّق — وكل ما يضيفه يظهر هنا من تلقاء نفسه.",
+  /* ── The clock (D-030) ── */
+  "clock.in": "تسجيل الحضور",
+  "clock.completeVisit": "إنهاء الزيارة",
+  "clock.visitCompleted": "اكتملت الزيارة",
+  "clock.checking": "جارٍ التحقق من المكان…",
+  "clock.saving": "جارٍ الحفظ…",
+  "clock.clockedInAt": "سُجّل الحضور · {time}",
+  "clock.clockedOutAt": "سُجّل الانصراف · {time}",
+  "clock.visitInProgress": "الزيارة قيد التنفيذ",
+  "clock.alreadyRecorded": "سُجّل من قبل — لم يتكرر شيء.",
+  "clock.flaggedForReview": "سُجّل. سيطّلع المنسّق على هذه الزيارة.",
+  "clock.unverifiedTitle": "لم نتمكن بعد من التحقق من مكانك.",
+  "clock.unverifiedBody": "لم يُفقد شيء وزيارتك ليست موقوفة. أعد المحاولة، أو أخبرنا بالسبب وتابع.",
+  "clock.hintNear":
+    "قد تكون عند مدخل غير المدخل المثبت في الملف. أعد المحاولة، أو أخبرنا بالسبب وتابع.",
+  "clock.hintFar":
+    "هذا لا يبدو العنوان المثبت في الملف لهذه الزيارة. أعد المحاولة، أو أخبرنا بالسبب وتابع.",
+  "clock.requestException": "طلب استثناء",
+  "clock.reasonLabel": "السبب",
+  "clock.reasonPlaceholder": "اختر سببًا",
+  "clock.reasonHelp": "يراه المنسّق مع الزيارة، ويبقى في السجل.",
+  "clock.reasonSubmit": "أرسل وتابع",
+  "clock.noteLabel": "أي شيء تود إضافته (اختياري)",
+  "clock.notePlaceholder": "جملة واحدة تكفي.",
+  "clock.reasonNoFix": "لم يتعرّف هاتفي على مكاني",
+  "clock.reasonAlternate": "الزيارة في عنوان آخر",
+  "clock.reasonAddressWrong": "العنوان المثبت في الملف يبدو خاطئًا",
+  "clock.reasonEmergency": "هذه زيارة طارئة",
+  "clock.reasonDevice": "هناك خلل في هاتفي",
+  "clock.reasonNetwork": "لا تغطية لديّ هنا",
+  "clock.reasonOther": "سبب آخر",
+  "clock.queuedTitle": "حُفظ على هذا الجهاز",
+  "clock.queuedBody":
+    "أنت دون اتصال. سيُرسل هذا تلقائيًا بمجرد توفر التغطية — ولا شيء آخر عليك فعله.",
+  "clock.errQueueFailed":
+    "لم يستطع هذا الجهاز الاحتفاظ بالإدخال، لذا لم يُسجل شيء. انتقل إلى مكان تتوفر فيه التغطية وأعد المحاولة.",
+  "clock.errAal2":
+    "جلستك بحاجة إلى توثيق من جديد. افتح القفل بتطبيق المصادقة لديك، ثم أعد المحاولة. لم يُسجل شيء.",
+  "clock.errNotYours": "هذه الزيارة مسندة إلى شخص آخر، لذا لا يمكن تسجيلها هنا. لم يُسجل شيء.",
+  "clock.errNotFound": "هذه الزيارة غير متاحة لك. لم يُسجل شيء — راجع يومك وأعد المحاولة.",
+  "clock.errAlreadyIn": "سجّلت حضورك لهذه الزيارة من قبل. لم يتكرر شيء.",
+  "clock.errNotIn": "لا يوجد تسجيل حضور مفتوح لإغلاقه في هذه الزيارة. لم يتغير شيء.",
+  "clock.errLocationRequired":
+    "لا يمكن تسجيل هذه الزيارة إلا في العنوان المثبت في الملف. لم يُسجل شيء — اتصل بالمنسّق إن كنت في المكان الصحيح.",
+  "clock.errExceptionNotAllowed":
+    "هذه الزيارة لا تقبل سببًا بديلًا عن المكان. لم يُسجل شيء — اتصل بالمنسّق.",
+  "clock.errBadRequest": "كان هناك خطأ ما في ذلك، لذا لم يُسجل شيء. أعد المحاولة.",
+  "clock.errGeneric": "حدث خطأ ولم يُسجل شيء. أعد المحاولة.",
+  "clock.errSignedOut": "تم تسجيل خروجك. سجّل الدخول من جديد — لم يُسجل شيء.",
+  /* ── Connectivity ── */
+  "offline.live": "مباشر",
+  "offline.syncing": "جارٍ المزامنة ({count})",
+  "offline.offline": "دون اتصال",
+  "offline.offlineTitle": "أنت دون اتصال",
+  "offline.offlineBody":
+    "ما زال بإمكانك تسجيل الحضور والانصراف. ما تسجله يُحفظ على هذا الجهاز ويُرسل تلقائيًا.",
+  "offline.offlineHeld": "{count} محفوظة على هذا الجهاز. تُرسل تلقائيًا بمجرد توفر التغطية.",
+  "offline.syncingTitle": "جارٍ إرسال ما سجلته",
+  "offline.syncingBody": "بقي {count} للإرسال. يمكنك متابعة العمل — ينتهي هذا من تلقاء نفسه.",
+  "offline.sendNow": "أرسل الآن",
+  "offline.needsAttention":
+    "عادت {count} وتحتاج إلى انتباهك. افتح الزيارة وسجّلها من جديد — وسيُطلب منك بيان ما حدث.",
+  /* ── Family portal ── */
+  "family.welcome.title": "أهلًا بك في بوابة العائلة",
+  "family.welcome.body":
+    "هنا يشارك فريق الرعاية ما وافق قريبك على مشاركته معك: التحديثات المعتمدة، وتقويم الزيارات، والمستندات، في مكان واحد. تُفتح البوابة بمجرد أن تربط الوكالة حسابك — ولا يظهر هنا شيء دون موافقة.",
+  "family.sub": "رعاية قريبك، تُشارك بموافقته.",
+  "family.notActiveTitle": "بوابة العائلة غير مفعّلة بعد",
+  "family.notActiveBody":
+    "عندما تفعّل الوكالة البوابة وتكون الموافقة في الملف، تظهر هنا التحديثات المعتمدة وتقويم الزيارات والمستندات المشتركة. لا يُشارك شيء دون موافقة.",
+  "family.whatIncluded": "ما تتضمنه هذه البوابة",
+  "family.previewUpdatesTitle": "التحديثات المعتمدة",
+  "family.previewUpdatesBody": "التحديثات التي اختار فريق الرعاية مشاركتها معك.",
+  "family.previewCalendarTitle": "تقويم الزيارات",
+  "family.previewCalendarBody": "الزيارات القادمة، في حدود ما يُسمح لك بالاطلاع عليه.",
+  "family.previewDocumentsTitle": "المستندات المشتركة",
+  "family.previewDocumentsBody": "خطط الرعاية والمستندات التي تشاركها الوكالة.",
+  "family.previewContactTitle": "جهات الاتصال والمناوبة",
+  "family.previewContactBody": "جهات الاتصال النهارية وموظفو المناوبة خارج ساعات العمل.",
+  "family.scopeUpdates": "التحديثات",
+  "family.scopeCalendar": "تقويم الزيارات",
+  "family.scopeDocuments": "المستندات",
+  "family.yourFamilyMember": "قريبك",
+  "family.yourRelationship": "صلة القرابة: {relationship}",
+  "family.youCanView": "يمكنك الاطلاع على:",
+  "family.noneGranted": "لم تُمنح أي صلاحية",
+  "family.updatesTitle": "التحديثات المعتمدة",
+  "family.noUpdates": "لم تُشارك أي تحديثات بعد.",
+  "family.calendarTitle": "تقويم الزيارات",
+  "family.noVisits": "لا زيارات مجدولة.",
+  "family.visitCompleted": "مكتملة",
+  "family.documentsTitle": "المستندات المشتركة",
+  "family.noDocuments": "لم تُشارك أي مستندات بعد.",
+  "family.privateTitle": "خاص افتراضيًا",
+  "family.privateBody":
+    "لا ترى إلا ما وافق {name} على مشاركته، ويمكن تغيير ذلك في أي وقت. لا يظهر هنا شيء دون موافقته.",
+  "family.privateFallbackName": "قريبك",
+  /* ── Sign-in and MFA ── */
+  "auth.signIn": "تسجيل الدخول",
+  "auth.tagline": "Selmou AI، منصة عمليات الرعاية",
+  "auth.workEmail": "البريد الإلكتروني للعمل",
+  "auth.emailPlaceholder": "name@agency.com",
+  "auth.password": "كلمة المرور",
+  "auth.signInError":
+    "البريد الإلكتروني وكلمة المرور غير متطابقين. ما أدخلته كما هو. تحقق وأعد المحاولة.",
+  "auth.signInUnreachable":
+    "تعذّر الوصول إلى Selmou AI في الوقت الحالي. لم يُرسل شيء وما أدخلته كما هو. تحقق من اتصالك وأعد المحاولة بعد لحظة.",
+  "auth.signingIn": "جارٍ تسجيل الدخول…",
+  "auth.continue": "متابعة",
+  "auth.mfaNext": "ستوثّق بعد ذلك عبر تطبيق المصادقة لديك. سجلات المرضى تتطلب جلسة موثّقة.",
+  "auth.mfaEnrollTitle": "إعداد تطبيق المصادقة",
+  "auth.mfaVerifyTitle": "تحقق من هويتك",
+  "auth.mfaSubtitle": "لا تُفتح سجلات المرضى إلا في جلسة موثّقة.",
+  "auth.mfaChecking": "جارٍ التحقق من إعدادات الأمان لديك",
+  "auth.mfaCheckError": "تعذّر التحقق من إعدادات الأمان. تسجيل دخولك سليم. أعد المحاولة.",
+  "auth.mfaEnrollError": "تعذّر بدء إعداد المصادقة. تسجيل دخولك سليم. أعد المحاولة.",
+  "auth.mfaChallengeError": "تعذّر بدء التحقق. أعد المحاولة.",
+  "auth.mfaCodeError": "الرمز غير مطابق. تتجدد الرموز كل 30 ثانية. أدخل الرمز الحالي.",
+  "auth.mfaScanHelp":
+    "امسح هذا بأي تطبيق مصادقة (1Password أو Google Authenticator أو Authy)، ثم أدخل الرمز المكوّن من 6 أرقام الذي يعرضه.",
+  "auth.mfaQrAlt": "رمز الاستجابة السريعة لتسجيل المصادقة",
+  "auth.mfaManualKey": "إن تعذّر المسح، أدخل هذا المفتاح يدويًا:",
+  "auth.mfaCodeLabel": "رمز من 6 أرقام",
+  "auth.mfaVerifying": "جارٍ التحقق…",
+  "auth.mfaVerifyCta": "تحقق وتابع",
+  /* ── First run ── */
+  "onboarding.title": "أهلًا بك، {name}",
+  "onboarding.intro.owner":
+    "ترى الوكالة بأكملها من هنا. تفتح هذه الخطوات الشاشات التي تجيب عن الأسئلة التي تُطرح عليك أكثر من غيرها.",
+  "onboarding.intro.coordinator":
+    "مكتبك يجمع الأشخاص والمستندات والأيام القادمة. تفتح هذه الخطوات الشاشات التي ستستخدمها أكثر من غيرها.",
+  "onboarding.intro.rn":
+    "مكتبك السريري جاهز. تبيّن لك هذه الخطوات أين تجد توقيعاتك ومراجعاتك وحالاتك.",
+  "onboarding.intro.caregiver":
+    "كل ما تحتاجه لزيارة واحدة في شاشة واحدة. ابدأ بالخطوات أدناه — كل خطوة تستغرق نحو دقيقة.",
+  "onboarding.intro.family":
+    "هذه نافذتك على رعاية قريبك. تشرح هذه الخطوات ما يمكنك رؤيته وبمن تتصل عند أي سؤال.",
+  "onboarding.progress": "اكتملت {done} خطوات من أصل {total}",
+  "onboarding.ready": "المتابعة إلى Selmou AI",
+  "onboarding.skip": "التخطي الآن",
+  "onboarding.stepDone": "تم",
+  "onboarding.savedNote":
+    "يُحفظ تقدمك أولًا بأول. وإن أغلقت هذه الصفحة، يمكنك المتابعة من حيث توقفت.",
+  "onboarding.error.title": "تعذّر فتح صفحة الترحيب",
+  "onboarding.error.body":
+    "لم يُفقد شيء، وكل ما أنجزته محفوظ. أعد المحاولة، أو تابع إلى Selmou AI وأكمل الإعداد لاحقًا.",
+  "onboarding.step.first_look.title": "اطّلع على يومك",
+  "onboarding.step.first_look.body":
+    "زياراتك اليوم بالترتيب، مع الوقت والعميل والعنوان. هذه الشاشة التي ستفتحها أكثر من غيرها.",
+  "onboarding.step.language.title": "اختر لغتك",
+  "onboarding.step.language.body":
+    "يتحدث Selmou AI الإنجليزية والإسبانية والفرنسية والعربية. اختر التي تفضل القراءة بها — ويمكنك تغييرها متى شئت.",
+  "onboarding.step.home_screen.title": "ضع Selmou AI على هاتفك",
+  "onboarding.step.home_screen.body":
+    "أضفه إلى الشاشة الرئيسية ليفتح كتطبيق — مباشرة على يومك، دون عنوان ويب تحفظه.",
+  "onboarding.step.home_screen.ios":
+    "على iPhone: افتح Selmou AI في Safari، والمس زر المشاركة، ثم المس إضافة إلى الشاشة الرئيسية.",
+  "onboarding.step.home_screen.android":
+    "على Android: افتح Selmou AI في Chrome، والمس قائمة النقاط الثلاث، ثم المس إضافة إلى الشاشة الرئيسية.",
+  "onboarding.step.how_visits_work.title": "كيف تُسجَّل الزيارة",
+  "onboarding.step.how_visits_work.body":
+    "تفتح الزيارة، وتسجل حضورك عند الوصول، وتنهيها عند المغادرة. يؤكد هاتفك أنك في العنوان المثبت في الملف مرة عند البدء ومرة عند الانتهاء، ولا شيء بينهما. وإن كان هناك ما لا يستقيم، يمكنك ذكر السبب والمتابعة — فالزيارة لا تُوقف أبدًا، ولا يضيع شيء مما تسجله.",
+  "onboarding.step.what_you_see.title": "ما يمكنك رؤيته هنا",
+  "onboarding.step.what_you_see.body":
+    "التحديثات والزيارات والمستندات التي وافق قريبك على مشاركتها معك، ولا شيء غيرها. قريبك هو من يختار ما يُشارك، ويمكنه تغيير ذلك في أي وقت.",
+  "onboarding.step.who_to_contact.title": "بمن تتصل",
+  "onboarding.step.who_to_contact.body":
+    "لأي أمر يخص الرعاية اليومية، اتصل بالوكالة واطلب منسّق الرعاية، كما تفعل دائمًا. تعرض لك هذه الصفحة ما يُشارك؛ وهي لا تغني عن التحدث إلى الفريق.",
+  "onboarding.step.clients.title": "افتح قائمة عملائك",
+  "onboarding.step.clients.body":
+    "كل من تخدمهم الوكالة في قائمة واحدة. افتح عميلًا لترى ملفه وجدوله وما هو مستحق.",
+  "onboarding.step.intake.title": "تابع إحالة عبر الاستقبال",
+  "onboarding.step.intake.body":
+    "تبدأ الإحالات الجديدة هنا وتتقدم خطوة خطوة. ترى أين وصلت كل إحالة وما الذي تنتظره.",
+  "onboarding.step.compliance.title": "اطّلع على ما يقترب استحقاقه",
+  "onboarding.step.compliance.body":
+    "المؤهلات والزيارات والمستندات التي لها تاريخ، مرتبة بحسب ما يحتاج الانتباه أولًا، حتى لا يمر شيء دون ملاحظة.",
+  "onboarding.step.clinical_home.title": "ابدأ من مكتبك السريري",
+  "onboarding.step.clinical_home.body":
+    "السجلات التي تنتظر توقيعك، والإشارات التي تحتاج مراجعة، والعملاء ضمن حالاتك — شاشة واحدة، بالترتيب الذي يهم.",
+  "onboarding.step.reviews.title": "مراجعاتك المجدولة",
+  "onboarding.step.reviews.body":
+    "تظهر الزيارات المقرر أن تراجعها على مكتبك مع مواعيد استحقاقها وتبقى حتى توقّع. توقيعك يضيف سجلًا جديدًا — ولا يُستبدل أبدًا ما تكتبه.",
+  "onboarding.step.exec_overview.title": "اطّلع على الوكالة في لمحة",
+  "onboarding.step.exec_overview.body":
+    "عدد المستفيدين والتوظيف وما يحتاج الانتباه اليوم — الأرقام التي يعمل بها فريقك، في شاشة واحدة.",
+  "onboarding.step.evidence.title": "أظهر عملك عند الطلب",
+  "onboarding.step.evidence.body":
+    "كل توقيع وزيارة وتغيير محفوظ بتاريخه وبالشخص الذي قام به. وعندما يطلب أحد الاطلاع على كيفية تقديم الرعاية، يكون كل شيء مجموعًا سلفًا.",
+};
+
+export const DICTIONARIES: Record<Locale, Dictionary> = { en, es, fr, ar };
 
 /** Interpolation values. Numbers are formatted for the locale by `createTranslator`. */
 export type TranslationVars = Record<string, string | number>;

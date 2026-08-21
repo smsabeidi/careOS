@@ -252,7 +252,7 @@ export default async function EvidencePage({
                 <IconSearch
                   width={17}
                   height={17}
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2"
+                  className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2"
                   style={{ color: "var(--text-muted)" }}
                 />
                 <input
@@ -261,7 +261,7 @@ export default async function EvidencePage({
                   name="q"
                   defaultValue={q}
                   placeholder="Search by name"
-                  className="input w-full pl-10"
+                  className="input w-full ps-10"
                 />
               </div>
             </form>

@@ -403,7 +403,7 @@ export default async function WorkforcePage({
         <span key="late" className="tabular">
           {f.late_count}
           {f.avg_late_minutes !== null && (
-            <span className="ml-1.5 text-[12px]" style={{ color: "var(--text-muted)" }}>
+            <span className="ms-1.5 text-[12px]" style={{ color: "var(--text-muted)" }}>
               avg {f.avg_late_minutes} min
             </span>
           )}
@@ -525,7 +525,7 @@ export default async function WorkforcePage({
           <section className="mt-6">
             <h2 className="mb-3 text-[15px] font-semibold tracking-[-0.01em]">
               {nameOf(selected.caregiverId)}
-              <span className="ml-2 text-[13px] font-normal" style={{ color: "var(--text-muted)" }}>
+              <span className="ms-2 text-[13px] font-normal" style={{ color: "var(--text-muted)" }}>
                 {longDate(window.from)} to {longDate(window.to)}
               </span>
             </h2>
@@ -589,25 +589,25 @@ export default async function WorkforcePage({
                   />
                   <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-[13px]">
                     <dt style={{ color: "var(--text-muted)" }}>Late starts</dt>
-                    <dd className="tabular text-right">
+                    <dd className="tabular text-end">
                       {selected.feature.late_count} · {minutes(selected.feature.avg_late_minutes)} avg
                     </dd>
                     <dt style={{ color: "var(--text-muted)" }}>Early arrivals</dt>
-                    <dd className="tabular text-right">{selected.feature.early_count}</dd>
+                    <dd className="tabular text-end">{selected.feature.early_count}</dd>
                     <dt style={{ color: "var(--text-muted)" }}>Missed visits</dt>
-                    <dd className="tabular text-right">{selected.feature.visits_missed}</dd>
+                    <dd className="tabular text-end">{selected.feature.visits_missed}</dd>
                     <dt style={{ color: "var(--text-muted)" }}>Open findings</dt>
-                    <dd className="tabular text-right">{selected.exceptions}</dd>
+                    <dd className="tabular text-end">{selected.exceptions}</dd>
                     <dt style={{ color: "var(--text-muted)" }}>Clock records typed by a person</dt>
-                    <dd className="tabular text-right">{selected.feature.manual_override_count}</dd>
+                    <dd className="tabular text-end">{selected.feature.manual_override_count}</dd>
                     <dt style={{ color: "var(--text-muted)" }}>Overtime</dt>
-                    <dd className="tabular text-right">
+                    <dd className="tabular text-end">
                       {Math.round((selected.feature.overtime_minutes / 60) * 10) / 10} h
                     </dd>
                     <dt style={{ color: "var(--text-muted)" }}>Time beyond the window</dt>
-                    <dd className="tabular text-right">{selected.feature.overrun_minutes} min</dd>
+                    <dd className="tabular text-end">{selected.feature.overrun_minutes} min</dd>
                     <dt style={{ color: "var(--text-muted)" }}>Time short of the window</dt>
-                    <dd className="tabular text-right">{selected.feature.undertime_minutes} min</dd>
+                    <dd className="tabular text-end">{selected.feature.undertime_minutes} min</dd>
                   </dl>
                 </div>
               </div>

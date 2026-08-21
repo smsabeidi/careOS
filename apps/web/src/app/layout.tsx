@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 
 import { LocaleProvider } from "@/lib/i18n/client";
-import { LOCALE_HTML_LANG } from "@/lib/i18n/config";
+import { LOCALE_DIR, LOCALE_HTML_LANG } from "@/lib/i18n/config";
 import { getLocale } from "@/lib/i18n/server";
 import { ServiceWorkerRegistrar } from "@/lib/offline/register-sw";
 
@@ -14,6 +14,18 @@ const inter = Inter({
   subsets: ["latin"],
   axes: ["opsz"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+/* Arabic, because Inter has no Arabic glyphs at all — without a face that does, an
+   Arabic session falls back to whatever the device happens to have, and the careful
+   type scale collapses on exactly the surface a caregiver reads in a hallway. Both
+   variables are always on <html>; the stack in globals.css puts Inter first, so
+   Latin text (including "Selmou AI" itself) still renders in Inter under `ar`, and
+   only the Arabic runs fall through to Noto. */
+const notoArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-arabic",
   display: "swap",
 });
 
@@ -97,7 +109,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
        tree below it. */
     <html
       lang={LOCALE_HTML_LANG[locale]}
-      className={inter.variable}
+      /* The entire RTL switch. Every logical property below — margin-inline,
+         padding-inline, inset-inline, text-align:start — resolves against this,
+         so no component has to know which language is active. */
+      dir={LOCALE_DIR[locale]}
+      className={`${inter.variable} ${notoArabic.variable}`}
       suppressHydrationWarning
     >
       <head>

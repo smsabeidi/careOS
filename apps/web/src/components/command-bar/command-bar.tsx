@@ -234,7 +234,7 @@ function ContextPicker({
               type="button"
               role="menuitem"
               onClick={() => onPick(entity)}
-              className="flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-[14px]
+              className="flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-start text-[14px]
                          transition-colors hover:bg-[var(--color-surface-100)]"
             >
               <IconUsers width={15} height={15} />
@@ -514,7 +514,7 @@ export function CommandBar({ actionsEnabled }: { actionsEnabled: boolean }) {
       {/* ── The always-visible way in ─────────────────────────────────────────── */}
       {/* Desktop: the top bar's left edge, mirroring the chrome row's geometry so it
           shares that band instead of overlapping the page or the appearance cluster. */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-30 hidden md:block md:pl-64">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-30 hidden md:block md:ps-64">
         <div className="mx-auto flex w-full max-w-5xl px-10 pt-5">
           <button
             ref={desktopTriggerRef}
@@ -532,7 +532,7 @@ export function CommandBar({ actionsEnabled }: { actionsEnabled: boolean }) {
             <IconSearch width={15} height={15} />
             Ask or find anything
             <kbd
-              className="ml-1 rounded px-1.5 py-0.5 text-[11px] font-semibold"
+              className="ms-1 rounded px-1.5 py-0.5 text-[11px] font-semibold"
               style={{ background: "var(--color-surface-100)", color: "var(--text-muted)" }}
             >
               ⌘K
@@ -550,7 +550,7 @@ export function CommandBar({ actionsEnabled }: { actionsEnabled: boolean }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         data-testid="command-bar-fab"
-        className="btn btn-primary fixed right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full p-0 md:hidden"
+        className="btn btn-primary fixed end-4 z-30 flex h-14 w-14 items-center justify-center rounded-full p-0 md:hidden"
         style={{ bottom: "calc(env(safe-area-inset-bottom) + 4.75rem)", boxShadow: "var(--shadow-lg)" }}
       >
         <IconSparkle width={22} height={22} />

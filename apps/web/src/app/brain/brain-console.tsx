@@ -92,7 +92,7 @@ function DispositionBar({ interactionId }: { interactionId: string | null }) {
   return (
     <div className="mt-4 border-t pt-3 hairline">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="mr-1 text-[12px] font-medium" style={{ color: "var(--text-muted)" }}>
+        <p className="me-1 text-[12px] font-medium" style={{ color: "var(--text-muted)" }}>
           Was this useful?
         </p>
         <button
@@ -147,7 +147,7 @@ function DispositionBar({ interactionId }: { interactionId: string | null }) {
       {panel && (
         <div className="mt-3">
           <div role="group" aria-label="Reason" className="flex flex-wrap items-center gap-2">
-            <p className="mr-1 text-[12px]" style={{ color: "var(--text-muted)" }}>
+            <p className="me-1 text-[12px]" style={{ color: "var(--text-muted)" }}>
               {panel.action === "rejected" ? "What was wrong with it?" : "What did you change?"}
             </p>
             {REASONS.map((r) => (

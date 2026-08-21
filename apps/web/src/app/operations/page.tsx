@@ -361,7 +361,7 @@ export default async function OperationsPage() {
                       {fmtTime(v.actual_start)}
                       {v.actual_end ? ` – ${fmtTime(v.actual_end)}` : " – open"}
                       {v.verified_minutes !== null && (
-                        <span className="ml-1.5" style={{ color: "var(--text-muted)" }}>
+                        <span className="ms-1.5" style={{ color: "var(--text-muted)" }}>
                           {fmtMinutes(v.verified_minutes)}
                         </span>
                       )}

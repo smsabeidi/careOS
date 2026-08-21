@@ -40,7 +40,7 @@ export default function Loading() {
             {Array.from({ length: 5 }).map((_, i) => (
               <div key={i} className="flex items-center gap-6 border-b px-5 py-3.5 last:border-0 hairline">
                 <div className="skeleton h-3.5 w-40" />
-                <div className="ml-auto flex gap-6">
+                <div className="ms-auto flex gap-6">
                   {Array.from({ length: 6 }).map((__, j) => (
                     <div key={j} className="skeleton h-3.5 w-10" />
                   ))}
@@ -63,7 +63,7 @@ export default function Loading() {
                 <div className="skeleton h-3.5 w-24" />
                 <div className="skeleton h-3.5 w-32" />
                 <div className="skeleton h-3.5 w-28" />
-                <div className="ml-auto flex gap-4">
+                <div className="ms-auto flex gap-4">
                   <div className="skeleton h-6 w-20 rounded-full" />
                   <div className="skeleton h-6 w-24 rounded-full" />
                 </div>

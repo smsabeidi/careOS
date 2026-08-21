@@ -668,7 +668,7 @@ export default async function EvvPage({
         )}
 
         <p className="mt-6 text-[12px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-          <IconClock width={12} height={12} className="mr-1 inline align-[-1px]" />
+          <IconClock width={12} height={12} className="me-1 inline align-[-1px]" />
           Records and attempts are append-only. A correction never rewrites what was asserted — it appends a new
           record, and any attempt still in flight for the old one is closed as superseded in the same transaction.
         </p>

@@ -80,7 +80,7 @@ export function Sheet({
   const panelBox =
     side === "bottom"
       ? "fixed inset-x-0 bottom-0 mx-auto w-full max-w-2xl max-h-[85dvh]"
-      : "fixed inset-y-0 right-0 w-[min(92vw,26rem)] max-h-dvh";
+      : "fixed inset-y-0 end-0 w-[min(92vw,26rem)] max-h-dvh";
 
   return (
     <>

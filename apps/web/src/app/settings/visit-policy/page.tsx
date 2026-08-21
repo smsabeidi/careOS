@@ -674,7 +674,7 @@ export default async function VisitPolicyPage({
                               <dd className="tabular text-[13px] font-medium">
                                 {displayPolicyValue(field, value)}
                                 {!fromTenant && (
-                                  <span className="ml-2 text-[12px] font-normal" style={{ color: "var(--text-muted)" }}>
+                                  <span className="ms-2 text-[12px] font-normal" style={{ color: "var(--text-muted)" }}>
                                     {differs
                                       ? `agency default: ${displayPolicyValue(field, base)}`
                                       : "same as the agency default"}
@@ -864,7 +864,7 @@ export default async function VisitPolicyPage({
         )}
 
         <p className="mt-6 text-[12px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-          <IconLock width={12} height={12} className="mr-1 inline align-[-1px]" />
+          <IconLock width={12} height={12} className="me-1 inline align-[-1px]" />
           Every save runs through <span className="tabular">app.upsert_visit_policy</span> on your own session.
           The database checks your permission and your verification, assigns the version number, and refuses any
           setting it does not recognise — this screen cannot write around it.

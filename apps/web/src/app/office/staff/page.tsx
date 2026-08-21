@@ -177,7 +177,7 @@ export default async function StaffPage() {
               <section key={g.key}>
                 <SectionTitle icon={GROUP_ICON[g.key]}>
                   {g.title}
-                  <span className="ml-auto tabular text-[13px] font-normal" style={{ color: "var(--text-secondary)" }}>
+                  <span className="ms-auto tabular text-[13px] font-normal" style={{ color: "var(--text-secondary)" }}>
                     {g.members.length}
                   </span>
                 </SectionTitle>
@@ -202,7 +202,7 @@ export default async function StaffPage() {
                           <p className="truncate text-[15px] font-medium tracking-[-0.01em]">
                             {s.full_name}
                             {emp ? (
-                              <span className="ml-2 text-[12px] font-normal" style={{ color: "var(--text-muted)" }}>
+                              <span className="ms-2 text-[12px] font-normal" style={{ color: "var(--text-muted)" }}>
                                 {emp.role_title}
                               </span>
                             ) : null}

@@ -238,7 +238,7 @@ export function FilterTabs({ week, ctx }: { week: WeekModel; ctx: Ctx }) {
         >
           {t.label}
           {typeof t.count === "number" && (
-            <span className="tabular ml-1.5 opacity-60">{t.count}</span>
+            <span className="tabular ms-1.5 opacity-60">{t.count}</span>
           )}
         </Link>
       ))}
@@ -338,7 +338,7 @@ const COLS = "180px repeat(7, minmax(112px, 1fr))";
 function DayHeader({ week }: { week: WeekModel }) {
   return (
     <div className="grid" style={{ gridTemplateColumns: COLS }}>
-      <div className="sticky left-0 z-10 px-3 py-2.5" style={{ background: "var(--panel)" }} />
+      <div className="sticky start-0 z-10 px-3 py-2.5" style={{ background: "var(--panel)" }} />
       {week.days.map((d, i) => (
         <div
           key={i}
@@ -388,7 +388,7 @@ function OpenLane({ week, ctx }: { week: WeekModel; ctx: Ctx }) {
   const byDay = (day: number) => week.openShifts.filter((v) => v.day === day);
   return (
     <div className="grid border-t hairline" style={{ gridTemplateColumns: COLS, background: "color-mix(in srgb, var(--accent-soft) 30%, transparent)" }}>
-      <div className="sticky left-0 z-10 flex items-center gap-2 px-3 py-2.5" style={{ background: "var(--accent-soft)" }}>
+      <div className="sticky start-0 z-10 flex items-center gap-2 px-3 py-2.5" style={{ background: "var(--accent-soft)" }}>
         <span style={{ color: "var(--accent)" }}>
           <IconPlus width={16} height={16} />
         </span>
@@ -423,14 +423,14 @@ function CaregiverRow({
   const over = row.weekHours > 40;
   return (
     <div className="grid border-t hairline" style={{ gridTemplateColumns: COLS }}>
-      <div className="sticky left-0 z-10 flex items-center gap-2.5 px-3 py-2.5" style={{ background: "var(--panel)" }}>
+      <div className="sticky start-0 z-10 flex items-center gap-2.5 px-3 py-2.5" style={{ background: "var(--panel)" }}>
         <Avatar name={row.caregiver.name} size={32} />
         <div className="min-w-0">
           <p className="truncate text-[13.5px] font-medium leading-tight">{row.caregiver.name}</p>
           <p className="tabular mt-0.5 text-[11px] leading-tight" style={{ color: over ? "var(--color-warning-700)" : "var(--text-muted)" }}>
             {row.weekHours.toFixed(0)}h
             {row.credential && (
-              <span style={{ color: "var(--color-warning-700)" }} className="ml-1.5 inline-flex items-center gap-0.5">
+              <span style={{ color: "var(--color-warning-700)" }} className="ms-1.5 inline-flex items-center gap-0.5">
                 <IconAlert width={11} height={11} />
                 {row.credential.type} lapsed
               </span>
@@ -1003,7 +1003,7 @@ export function AssignDrawer({
       {/* Scrim — clicking it closes the drawer (a real link, so it works without JS). */}
       <Link href={closeHref} aria-label="Close" className="scrim fixed inset-0 z-40" />
       <aside
-        className="sheet fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col"
+        className="sheet fixed inset-y-0 end-0 z-50 flex w-full max-w-md flex-col"
         role="dialog"
         aria-modal="true"
         aria-label={`Fill open shift for ${shift.clientName}`}

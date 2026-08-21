@@ -83,7 +83,7 @@ export default function Loading() {
               <div key={i} className="flex items-center gap-6 border-b px-5 py-3.5 last:border-0 hairline">
                 <div className="skeleton h-3.5 w-48" />
                 <div className="skeleton h-6 w-20 rounded-full" />
-                <div className="ml-auto skeleton h-9 w-32 rounded-[var(--radius-sm)]" />
+                <div className="ms-auto skeleton h-9 w-32 rounded-[var(--radius-sm)]" />
               </div>
             ))}
           </div>

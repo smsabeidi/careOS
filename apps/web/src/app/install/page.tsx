@@ -61,7 +61,7 @@ const SECTION = "card p-6 sm:p-7";
 const H2 = "title-lg text-[19px] sm:text-[21px]";
 /* `space-y-3`, not `flex flex-col gap-3`: a flex container blockifies its children and the
    numbers stop rendering where they belong. The digits are the instruction here. */
-const STEPS = "mt-4 list-decimal space-y-3 pl-6 text-[15px] leading-relaxed marker:font-semibold";
+const STEPS = "mt-4 list-decimal space-y-3 ps-6 text-[15px] leading-relaxed marker:font-semibold";
 const NOTE = "mt-4 text-[14px] leading-relaxed";
 
 export default async function InstallPage() {

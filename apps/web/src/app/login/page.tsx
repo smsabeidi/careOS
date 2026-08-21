@@ -6,6 +6,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { elevateDemoSession } from "@/lib/demo-totp";
 import { IconAlert, IconShield, IconCheck, IconClipboardCheck } from "@/components/icons";
 import { BrandLogo } from "@/components/logo";
+import { useT } from "@/lib/i18n/client";
 
 const DEMO_MODE = process.env.NEXT_PUBLIC_CAREOS_DEMO_MODE === "true";
 
@@ -19,12 +20,13 @@ const DEMO_MODE = process.env.NEXT_PUBLIC_CAREOS_DEMO_MODE === "true";
  * Splitting on that is the difference between "you got it wrong" and "we can't reach us
  * right now" — and per docs/10 the second must also say what is preserved.
  */
-const MSG_CREDENTIALS =
-  "Email and password didn't match. Your entries are unchanged. Check and try again.";
-const MSG_UNREACHABLE =
-  "We couldn't reach Selmou AI just now. Nothing was sent and your entries are unchanged. Check your connection and try again in a moment.";
+/* Both sentences live in the corpus (`auth.signInError`, `auth.signInUnreachable`)
+   rather than here, because sign-in is the FIRST screen and a caregiver who reads
+   Spanish, French or Arabic should not have to get past an English one to reach
+   their language. The distinction the two draw is unchanged. */
 
 export default function LoginPage() {
+  const t = useT();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -42,13 +44,13 @@ export default function LoginPage() {
       if (error) {
         const status = (error as { status?: number }).status;
         const rejected = status === 400 || status === 422;
-        setError(rejected ? MSG_CREDENTIALS : MSG_UNREACHABLE);
+        setError(rejected ? t("auth.signInError") : t("auth.signInUnreachable"));
         setBusy(false);
         return;
       }
     } catch {
       // Thrown (not returned) — the request never completed: offline, DNS, CORS, TLS.
-      setError(MSG_UNREACHABLE);
+      setError(t("auth.signInUnreachable"));
       setBusy(false);
       return;
     }
@@ -68,8 +70,21 @@ export default function LoginPage() {
     <main className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
       {/* ── Art panel ──────────────────────────────────────────────────────────
           Decorative on small screens (the form is the task), so it collapses to a
-          short banner rather than pushing the fields below the fold. */}
-      <section className="auth-art hidden flex-col gap-7 p-7 lg:flex xl:gap-8 xl:p-9">
+          short banner rather than pushing the fields below the fold.
+
+          `dir="ltr"` IS NOT A TYPO ON AN RTL PAGE. This panel's copy is fixed
+          English marketing text with no entry in the i18n corpus, and one of its
+          chips says "Verified EVV" — a phrase D-030 bans from that corpus outright,
+          so it cannot simply be translated into it. Left to inherit `rtl`, the bidi
+          algorithm moves each sentence's trailing period to the visual left
+          (".hours every week"), which reads as a rendering bug to everyone. Declaring
+          the true direction of the content is the fix; the panel still SITS on the
+          right under `ar`, because that is the parent grid's decision, not this
+          element's. When this copy is translated, this attribute comes off. */}
+      <section
+        dir="ltr"
+        className="auth-art hidden flex-col gap-7 p-7 lg:flex xl:gap-8 xl:p-9"
+      >
         {/* Brand sits on the panel, not on the photograph — a white mark vanishes against
             a bright interior wall, and scrimming the top to fix that would re-dirty the
             image this layout exists to keep clean. */}
@@ -125,17 +140,17 @@ export default function LoginPage() {
             </span>
             <div className="flex flex-col gap-2">
               <h1 className="title-lg text-[clamp(1.75rem,4vw,2.125rem)] tracking-[-0.02em]">
-                Sign in
+                {t("auth.signIn")}
               </h1>
               <p className="text-[15px]" style={{ color: "var(--text-secondary)" }}>
-                Selmou AI care operations platform
+                {t("auth.tagline")}
               </p>
             </div>
           </div>
 
           <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
             <div>
-              <label className="label" htmlFor="email">Work email</label>
+              <label className="label" htmlFor="email">{t("auth.workEmail")}</label>
               <input
                 id="email"
                 type="email"
@@ -147,11 +162,11 @@ export default function LoginPage() {
                 className="input h-12"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@agency.com"
+                placeholder={t("auth.emailPlaceholder")}
               />
             </div>
             <div>
-              <label className="label" htmlFor="password">Password</label>
+              <label className="label" htmlFor="password">{t("auth.password")}</label>
               <input
                 id="password"
                 type="password"
@@ -179,15 +194,14 @@ export default function LoginPage() {
             )}
 
             <button className="btn btn-primary btn-lg btn-block mt-1" disabled={busy} type="submit">
-              {busy ? "Signing in…" : "Continue"}
+              {busy ? t("auth.signingIn") : t("auth.continue")}
             </button>
 
             <p
               className="text-[13px] leading-snug"
               style={{ color: "var(--text-secondary)" }}
             >
-              You&apos;ll verify with your authenticator app next. Patient records require a
-              verified session.
+              {t("auth.mfaNext")}
             </p>
           </form>
         </div>

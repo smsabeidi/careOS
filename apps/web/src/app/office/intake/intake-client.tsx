@@ -355,7 +355,7 @@ export function IntakeWorkbench({
               type="file"
               accept="image/*"
               multiple
-              className="input file:mr-3 file:rounded-full file:border-0 file:bg-[var(--accent-soft)] file:px-3 file:py-1.5 file:text-[13px] file:font-medium file:text-[var(--accent-text)]"
+              className="input file:me-3 file:rounded-full file:border-0 file:bg-[var(--accent-soft)] file:px-3 file:py-1.5 file:text-[13px] file:font-medium file:text-[var(--accent-text)]"
               style={{ paddingTop: "0.5rem", height: "auto" }}
               onChange={(e) => void addFiles(e.target.files)}
               disabled={busy !== null}

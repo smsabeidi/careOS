@@ -435,7 +435,7 @@ export function Timeline({
           {i < items.length - 1 && (
             <span
               aria-hidden
-              className="absolute left-4 top-9 bottom-0 w-px"
+              className="absolute start-4 top-9 bottom-0 w-px"
               style={{ background: "var(--border)" }}
             />
           )}

@@ -172,7 +172,7 @@ export async function AppShell({
     <div className="flex min-h-dvh">
       {/* ── macOS-style frosted sidebar ── */}
       <aside
-        className="material-strong hidden w-64 shrink-0 flex-col border-r px-3.5 py-5 md:flex hairline"
+        className="material-strong hidden w-64 shrink-0 flex-col border-e px-3.5 py-5 md:flex hairline"
       >
         <Link href="/" className="mb-8 flex items-center gap-3 px-2.5">
           <BrandMark size={30} />
@@ -217,7 +217,7 @@ export async function AppShell({
                       title={`Sign in as ${p.name}`}
                     >
                       <Avatar name={p.name} size={22} />
-                      <span className="min-w-0 flex-1 truncate text-left">{p.label}</span>
+                      <span className="min-w-0 flex-1 truncate text-start">{p.label}</span>
                       {on && <IconCheck width={14} height={14} />}
                     </button>
                   </form>
