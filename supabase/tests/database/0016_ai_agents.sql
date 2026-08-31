@@ -1,6 +1,14 @@
 -- pgTAP · AI action plane (0016): the approvals-inbox spine and its disposition ledger,
 -- document extraction with human acceptance, the agent runtime, clinical flags, evidence
--- packets, and the two deterministic engines (rank_fill_candidates, denial_risk).
+-- packets, and the deterministic fill engine (rank_fill_candidates).
+--
+-- WHERE THE denial_risk ASSERTIONS WENT. 0016's second deterministic engine,
+-- app.denial_risk, is dropped and re-created as app.billing_readiness by migration 0065
+-- (ST-263, D-029). Its ten assertions were not deleted — every one of them lives in
+-- tests/0065_billing_readiness.sql, against the successor function and against fixtures
+-- that satisfy a strictly wider gate, with a one-for-one mapping table in that file's
+-- header. Nothing about denial_risk is asserted here any more because there is no
+-- denial_risk; 0065 asserts that too.
 --
 -- What this file proves, invariant by invariant:
 --   1 (append-only)  — every new table refuses UPDATE/DELETE at BOTH layers (no grant,
@@ -15,8 +23,8 @@
 --   8 (human dispose)— actor/created_by are DB-pinned to auth.uid(); a disposition cannot
 --                      be attributed to a colleague.
 --  13 (deterministic)— rank_fill_candidates blocks a lapsed-credential caregiver via
---                      app.assert_schedulable, and denial_risk names the gaps on an
---                      incomplete visit while passing a complete one.
+--                      app.assert_schedulable. (The claim-readiness half of this
+--                      invariant moved to tests/0065_billing_readiness.sql.)
 -- Style mirrors 0011_scheduling.sql / 0015_ai_governance.sql.
 -- @trace: docs/16 Waves 2–5, invariants 1/2/3/7/8/13
 begin;
@@ -116,7 +124,8 @@ insert into public.visit (id, tenant_id, client_id, caregiver_id, scheduled_star
    date_trunc('day', now()) + interval '32 hours', date_trunc('day', now()) + interval '36 hours', 'scheduled');
 
 -- The completed visit has a clock pair, a finalized signed note, and a caregiver whose
--- credential was valid — i.e. nothing for denial_risk to flag.
+-- credential was valid. It is retained because the AI-plane fixtures below reference it;
+-- the claim-readiness assertions it used to serve now live in 0065 with their own.
 insert into public.visit_event
   (tenant_id, visit_id, caregiver_id, event_type, occurred_at) values
   ('cccccccc-0000-0000-0000-000000000001', 'cccccccc-0000-0000-0000-00000000e002',
@@ -536,10 +545,7 @@ select ok(has_function_privilege('authenticated', 'app.rank_fill_candidates(uuid
   'authenticated can call app.rank_fill_candidates');
 select ok(not has_function_privilege('anon', 'app.rank_fill_candidates(uuid)', 'execute'),
   'anon cannot call app.rank_fill_candidates');
-select ok(has_function_privilege('authenticated', 'app.denial_risk(uuid)', 'execute'),
-  'authenticated can call app.denial_risk');
-select ok(not has_function_privilege('anon', 'app.denial_risk(uuid)', 'execute'),
-  'anon cannot call app.denial_risk');
+-- (The denial_risk grant assertions moved with the function — 0065.)
 
 select pg_temp.login('cccccccc-0000-0000-0000-0000000000c0', 'aal2');   -- schedule.read/write
 select is(
@@ -589,41 +595,6 @@ select throws_ok(
   $$select * from app.rank_fill_candidates('cccccccc-0000-0000-0000-00000000e001')$$,
   '42501', null,
   'rank_fill_candidates -: an AAL1 session is refused (invariant 3)');
-
--- ═══ Engine: app.denial_risk (docs/16 B2) ══════════════════════════════════
-reset role;
-select pg_temp.login('cccccccc-0000-0000-0000-0000000000c0', 'aal2');
-select is(
-  app.denial_risk('cccccccc-0000-0000-0000-00000000e001') ->> 'ready',
-  'false', 'denial_risk -: an unworked, unassigned visit is not claim-ready');
-select ok(
-  jsonb_array_length(app.denial_risk('cccccccc-0000-0000-0000-00000000e001') -> 'gaps') >= 4,
-  'denial_risk -: it names every gap (status, caregiver, clock pair, note)');
-select ok(
-  app.denial_risk('cccccccc-0000-0000-0000-00000000e001') -> 'gaps'
-    @> '["No clock-in was recorded for the visit"]'::jsonb,
-  'denial_risk -: the missing EVV clock-in is stated in plain language');
-select is(
-  app.denial_risk('cccccccc-0000-0000-0000-00000000e002') ->> 'ready',
-  'true', 'denial_risk +: a clocked, finalized, signed visit by a credentialed caregiver is ready');
-select is(
-  jsonb_array_length(app.denial_risk('cccccccc-0000-0000-0000-00000000e002') -> 'gaps'),
-  0, 'denial_risk +: a ready visit reports no gaps');
-select is(
-  app.denial_risk('cccccccc-0000-0000-0000-0000000e0000') ->> 'ready',
-  'false', 'denial_risk -: an unknown visit is reported, not assumed ready');
-reset role;
-select pg_temp.login('dddddddd-0000-0000-0000-0000000000ad', 'aal2');
-select ok(
-  app.denial_risk('cccccccc-0000-0000-0000-00000000e002') -> 'gaps'
-    @> '["The visit was not found"]'::jsonb,
-  'denial_risk -: another tenant''s visit is indistinguishable from a missing one');
-reset role;
-select pg_temp.login('cccccccc-0000-0000-0000-0000000000c0', 'aal1');
-select throws_ok(
-  $$select app.denial_risk('cccccccc-0000-0000-0000-00000000e002')$$,
-  '42501', null,
-  'denial_risk -: an AAL1 session is refused (invariant 3)');
 
 reset role;
 select * from finish();

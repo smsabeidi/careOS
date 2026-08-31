@@ -15,7 +15,17 @@ That first run earned its keep immediately: it caught a real WCAG violation
 label as a sibling, so the bar had no accessible name on any screen that used it). Fixed in
 `src/components/ui.tsx`; the fix names every existing call site, not just the new one.
 
-**Everything under `specs/caregiver/` and `specs/operations/` remains unexecuted.** They are
+**One exception, added 2026-08-31.** The detector block at the end of
+`specs/operations/no-void-control.spec.ts` — "the sweep's detector actually reads
+controls" — **has been executed and passes (4 tests)**. It drives a fixture through
+`page.setContent`, so it needs a browser and nothing else: no Supabase, no personas, no
+app server. It exists because the sweep it guards was blind. The original control reader
+resolved every plain `<button>` to the empty string (`HTMLButtonElement.value` is `""`,
+not `undefined`, so the `??` chain stopped there), dropped it as unnamed, and reported
+zero offenders on a page whose only control said "Void charge". A sweep that reads nothing
+passes on an empty page, so the detector now carries its own standing proof.
+
+**Everything else under `specs/caregiver/` and `specs/operations/` remains unexecuted.** They are
 specified and wired — every selector was written against the actual page and component
 source in `apps/web/src/app/**`, every assertion traces to a doc section or a ratified
 decision, and `playwright test --list` enumerates them without error. That is still the
@@ -24,7 +34,9 @@ geographic anchors and the self-approver fixture that the a11y specs do not.
 
 What has **not** happened for those journeys: no browser has driven them, no assertion has
 been evaluated against a running Selmou AI, and no result — pass or fail — has been observed.
-Nothing under `specs/caregiver/` or `specs/operations/` is evidence about the product yet.
+Nothing under `specs/caregiver/` or `specs/operations/` is evidence about the product yet —
+except the detector block named above, which is evidence about the *sweep* and makes no
+claim about any surface.
 
 The reason was stated plainly rather than buried, and still explains the shape of this
 directory: the machine they were authored on runs a
@@ -57,6 +69,8 @@ that is what the a11y entry above is.
 | `specs/operations/approve-hours.spec.ts` | Approve hours · self-approval refusal · blocked-by-critical-exception refusal | docs/17 §4.7, D-024, D-027 |
 | `specs/operations/payroll-close-export.spec.ts` | Period open → close → export → content hash shown → re-run reproduces it | docs/17 §4.7 §7.2 |
 | `specs/operations/location-attestation.spec.ts` | Geocode attestation records a named human | D-025, invariant 1 |
+| `specs/operations/billing-degraded.spec.ts` | A narrowed or broken read never renders as "nothing to bill" | D-034 §7, invariants 3 & 5 |
+| `specs/operations/no-void-control.spec.ts` | No billing surface offers to edit/delete/void/overwrite — **detector block executed** | invariant 1 (in UI copy), invariant 5 |
 | `specs/settings/visit-policy-version.spec.ts` | Policy save appends a NEW VERSION; no control says "edit" | invariant 1, docs/17 §3.4 |
 | `specs/a11y/axe-sweep.spec.ts` | axe (WCAG 2.0/2.1 A + AA) on every new route, zero serious/critical | docs/12 §4, docs/17 §12 |
 | `specs/a11y/status-not-colour-alone.spec.ts` | Status is colour + icon + **label**, never colour alone | D-012 ratification condition |

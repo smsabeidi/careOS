@@ -121,6 +121,77 @@ tables:
   # Zero client grants (the 0027 domain_event posture): both sides are definer RPCs —
   # app.my_onboarding_milestones reads, app.record_onboarding_milestone writes, both AAL2.
   public.onboarding_milestone: { scope: tenant, authenticated: none-rpc-read-only, writes: rpc, delete: none, append_only: true }
+  # ── Revenue cycle, D-034 clause 1: the payer dimension and coverage (0063) ──
+  # `payer` is CFG and deliberately NOT append-only: D-034 clause 1's claim is that
+  # renaming a payer is an UPDATE of one row, never a data migration across an append-only
+  # ledger (the 0049 evv_adapter posture). No AAL2, because the row names no client and
+  # carries no amount (the 0018:88 precedent, argued in the migration header). Readable
+  # tenant-wide, the service_type posture, for one reason: a coverage row that a lawful
+  # reader cannot resolve to a payer name is a bare uuid.
+  public.payer:             { scope: tenant, authenticated: select-tenant, writes: rpc }
+  # PHI — "this named person is on Medicaid" is health-plan enrolment about an identified
+  # individual — so AAL2, and append-only: a correction is a new row carrying supersedes_id
+  # and a mandatory reason, and the head of chain is the row nothing supersedes. Care-team
+  # membership IS sufficient to read, unlike the authorisation tables below: who a client
+  # is insured by is a fact about that client's own care, while what a payer reimburses is
+  # not clinical business. Zero INSERT grant — a client that could append a coverage row
+  # could assert an enrolment every later authorisation and charge is built on.
+  public.client_coverage:   { scope: tenant, authenticated: select-authorization.read-or-careteam-aal2, writes: rpc, delete: none, append_only: true }
+  # ── Revenue cycle, D-034 clause 1: the authorisation (0064) ──
+  # All three are PHI and AAL2: what a payer authorised for a named person, in minutes.
+  # Read is gated on `authorization.read`/`.manage` and NOT on care-team membership — an
+  # RN on the case has clinical business with this client, and what a payer reimburses is
+  # not clinical business (the 0050 reasoning, run the other way round). Zero INSERT
+  # grants anywhere: a client that could append a grant, a line or a `release` could
+  # manufacture its own eligibility, which under wave 3 becomes money. Writes are the
+  # ST-262 definer RPCs.
+  public.service_authorization: { scope: tenant, authenticated: select-authorization.read-aal2, writes: rpc, delete: none, append_only: true }
+  public.service_authorization_line: { scope: tenant, authenticated: select-authorization.read-aal2, writes: rpc, delete: none, append_only: true }
+  public.authorization_draw: { scope: tenant, authenticated: select-authorization.read-aal2, writes: rpc, delete: none, append_only: true }
+  # ── Revenue cycle, D-034 clause 1: the rate ladder (0066) ──
+  # Read is gated on `billing.amounts`, NOT on tenant membership, and deliberately takes
+  # no AAL2: the row names no client so it is not PHI (the 0018:88 precedent), while the
+  # confidentiality that does apply is commercial — a coordinator holding `billing.read`
+  # clears holds without learning what the agency negotiated.
+  public.billing_policy:    { scope: tenant, authenticated: select-billing.amounts, writes: rpc, delete: none, append_only: true }
+  # ── Revenue cycle, D-034 clause 1: the charge (0067) ──
+  # [AO] PHI and AAL2 on every policy: a monetary assertion about a NAMED person's care is
+  # PHI by content as well as by linkage, so the payroll_period / legal_authority no-AAL2
+  # reasoning (0018:88) deliberately does NOT transfer. Read is gated on `billing.amounts`
+  # or `billing.manage` and NOT on `billing.read`, care-team membership or payroll.read:
+  # every column here either is money or points at money, and the column-level split that
+  # would let a hold-clearing coordinator read the row without the rate belongs with the
+  # docs/09 §4 sensitive-column story. Zero INSERT grant — a client that could append a
+  # charge could assert that an agency is owed money for care nobody approved; the write
+  # path is app.derive_charge / app.correct_charge / app.reverse_charge only.
+  public.billable_charge:   { scope: tenant, authenticated: select-billing.amounts-or-manage-aal2, writes: rpc, delete: none, append_only: true }
+  # ── Revenue cycle, D-034 clause 1: the batch (0069) ──
+  # THE HEADER/LINE SPLIT IS THE ENTRY THAT MATTERS HERE, so it is stated twice — once as
+  # policy and once as reasoning. `billing_batch` is a payer, two calendar dates, a count,
+  # a total and a digest; it NAMES NO CLIENT, so it is not PHI and its SELECT policy
+  # deliberately carries no `app.is_aal2()` (the public.legal_authority [0018:88] posture,
+  # shared with payroll_period, feature_flag and evv_adapter). It is NOT append_only and
+  # NOT a lie about immutability: open → closed → released are transitions of ONE row, so
+  # it carries the 0036 sms_log `before delete` no_delete trigger and never the
+  # `before update or delete` literal Rule 4 greps for. Read is gated on `billing.amounts`
+  # OR `billing.manage` and not on `billing.read` — DN-0069c, which contradicts D-034 §5.1
+  # out loud and is the decision log's to settle, because `total_amount` is on this row and
+  # RLS gates rows, not columns.
+  public.billing_batch:      { scope: tenant, authenticated: select-billing.amounts-or-manage, writes: rpc, delete: none, append_only: false }
+  # [AO] PHI. THE HALF THAT NAMES THE CLIENT — a monetary assertion about a named person's
+  # care — so AAL2 on every policy (invariant 3) and the same permission set as
+  # billable_charge, since this table is a projection of that one and must not be the
+  # easier door. Care-team membership is deliberately NOT sufficient. Zero INSERT grant,
+  # stricter than the usual [AO] select+insert: a client that could append a line could
+  # place a charge into a closed batch after its digest was taken.
+  public.billing_batch_line: { scope: tenant, authenticated: select-billing.amounts-or-manage-aal2, writes: rpc, delete: none, append_only: true }
+  # CFG, and deliberately not append_only for the same reason evv_adapter (0049) is not:
+  # "are we transmitting?" must be answerable by reading ONE row rather than by folding a
+  # version chain. no_delete only. No AAL2 — a target, a mode, a version and non-secret
+  # config carry no PHI. NO WRITE PATH AT ALL ships in 0069: no grant and no RPC, because
+  # `target`/`mode` are single-valued CHECKs held open on V10/V17/D-Q16 (D-034 clause 2)
+  # and `enabled = true` is therefore UNREPRESENTABLE, not merely unseeded.
+  public.billing_adapter:    { scope: tenant, authenticated: select-billing.amounts-or-manage, writes: none, delete: none, append_only: false }
 tests:
   - 001_schema_invariants.sql
   - 002_rls_matrix.sql
@@ -162,9 +233,18 @@ tests:
   - 0048_trust_score.sql
   - 0049_evv_canonical.sql
   - 0050_payroll_boundary.sql
+  - 0067_billable_charge.sql
   - 0051_workforce_analytics.sql
   - 0052_visit_ai_capabilities.sql
   - 0054_alert_ack.sql
   # ── First-run welcome (0058) ──
   - 0058_user_onboarding.sql
   - 0059_onboarding_milestone_per_step.sql
+  # ── Revenue cycle, D-034 clause 1: the authorisation (0064) ──
+  - 0064_authorization.sql
+  # ── Revenue cycle, D-034 clause 1 (0066) ──
+  - 0066_billing_policy.sql
+  # ── Revenue cycle, D-034 clause 1: the payer dimension and coverage (0063) ──
+  - 0063_payer_coverage.sql
+  # ── Revenue cycle, D-034 clause 1: the batch (0069) ──
+  - 0069_billing_batch.sql

@@ -4,7 +4,8 @@
 import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import Link from "next/link";
 import {
-  IconAlert, IconArrowDownRight, IconArrowUpRight, IconCheck, IconClock, IconLock, IconSparkle,
+  IconAlert, IconArrowDownRight, IconArrowUpRight, IconCheck, IconClock, IconHistory, IconLock,
+  IconSparkle,
 } from "./icons";
 
 /* Interactive primitives live in the client sibling; re-exported so callers keep
@@ -34,6 +35,31 @@ const CHIP_STYLES: Record<string, { cls: string; icon?: ReactNode }> = {
   discharged: { cls: "chip-neutral", icon: <Dot /> },
   aal2: { cls: "chip-accent", icon: <IconLock width={12} height={12} /> },
   ai: { cls: "chip-accent", icon: <IconSparkle width={12} height={12} /> },
+
+  /* ── Billing and authorisation (ST-264, D-034) ──
+   * Every one of these carries an icon as well as a tone. D-012's ratification condition
+   * is colour + icon + label, never colour alone, and `status-not-colour-alone.spec.ts`
+   * walks each billing route to enforce the label half. The keys are prefixed because
+   * this is a flat namespace shared by the whole product: an unprefixed `ready` would be
+   * one careless import away from meaning something else on another screen.
+   *
+   * `billing_unapproved` is deliberately the loudest of them. It is bucket A — care
+   * delivered that nobody has approved — which is the largest real revenue leak in home
+   * care and the one every earlier version of this metric was blind to. */
+  billing_unapproved: { cls: "chip-danger", icon: <IconAlert width={12} height={12} /> },
+  billing_not_ready: { cls: "chip-neutral", icon: <Dot /> },
+  billing_held: { cls: "chip-warning", icon: <IconAlert width={12} height={12} /> },
+  billing_ready: { cls: "chip-success", icon: <IconCheck width={12} height={12} /> },
+  billing_charged: { cls: "chip-info", icon: <IconCheck width={12} height={12} /> },
+  billing_batched: { cls: "chip-info", icon: <IconLock width={12} height={12} /> },
+  billing_released: { cls: "chip-success", icon: <IconCheck width={12} height={12} /> },
+  charge_charge: { cls: "chip-neutral", icon: <Dot /> },
+  charge_reversal: { cls: "chip-warning", icon: <IconHistory width={12} height={12} /> },
+  auth_active: { cls: "chip-success", icon: <IconCheck width={12} height={12} /> },
+  auth_expiring: { cls: "chip-warning", icon: <IconClock width={12} height={12} /> },
+  auth_expired: { cls: "chip-neutral", icon: <Dot /> },
+  auth_exhausted: { cls: "chip-danger", icon: <IconAlert width={12} height={12} /> },
+  auth_unknown: { cls: "chip-neutral", icon: <Dot /> },
 };
 
 function Dot() {
@@ -53,6 +79,24 @@ const LABELS: Record<string, string> = {
   discharged: "Discharged",
   aal2: "Verified session",
   ai: "AI-assisted",
+
+  /* Billing and authorisation. Plain words an operator uses out loud — no "claim", no
+   * regulatory vocabulary, and none of the four banned money words (Edit, Delete, Void,
+   * Overwrite), which `no-void-control.spec.ts` sweeps every billing route to prove. */
+  billing_unapproved: "Hours not approved",
+  billing_not_ready: "Not checked yet",
+  billing_held: "Held",
+  billing_ready: "Ready to bill",
+  billing_charged: "Billed",
+  billing_batched: "In a closed batch",
+  billing_released: "Handed over",
+  charge_charge: "Charge",
+  charge_reversal: "Reversal",
+  auth_active: "Active",
+  auth_expiring: "Ending soon",
+  auth_expired: "Ended",
+  auth_exhausted: "No time left",
+  auth_unknown: "Time left not known",
 };
 
 export function StatusChip({ status, label }: { status: string; label?: string }) {
