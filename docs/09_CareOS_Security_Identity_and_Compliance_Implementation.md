@@ -109,7 +109,7 @@ Rules: no secret in the repo (secret-scanning in CI blocks); every secret has an
 | Log store (Axiom/Datadog) | Log drains (scrubbed) | BAA | Blocking for observability |
 | Checkr | Background checks (PII) | Standard DPA (+BAA posture verify) | Sprint-0 start (lead time) |
 | DocuSign | External signatures | BAA | Before external-sign feature |
-| QuickBooks | Financial (no clinical PHI) | Standard terms; PHI-free mapping enforced | Phase 2 |
+| ~~QuickBooks~~ | ~~Financial (no clinical PHI)~~ | ~~Standard terms; PHI-free mapping enforced~~ | **Corrected by D-034, condition 4.** The "no clinical PHI" characterisation was **false, not merely stale**, and it is struck rather than edited so the error stays visible. A claim or an invoice **names the client by construction**, so any recipient of a billing artifact is a Business Associate and needs an executed BAA — the `payroll_export` precedent it was modelled on is PHI-free only because that file carries four fields and no client identity (`0050:1092`). **No vendor row exists for the revenue cycle today, and none is needed under D-034 clause 1, which produces no artifact that leaves the building.** A vendor enters here — with a BAA executed first and the artifact's exact PHI field set decided by counsel (V12) and asserted by a canary — only when clause 3 opens. |
 | Resend/Postmark | Email (zero PHI by design) | Standard terms — **kept out of PHI path structurally** | — |
 | ISAS/LTSSMaryland | State EVV system | State onboarding/agreements | Sprint-0 start (lead time) |
 

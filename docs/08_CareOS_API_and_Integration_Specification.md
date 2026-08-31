@@ -212,7 +212,7 @@ Lane-A reads for these surfaces go through the views the migrations ship — `pu
 | `/api/v1/intake/{job}/review` | GET/POST | Extraction draft fetch / reviewer commit (writes via user-scoped RPCs) |
 | `/api/v1/voice/notes` | POST (stream) | Deepgram relay → structured note draft (T2) |
 | `/api/v1/brain/query` | POST | Agency Brain Q&A (RBAC-aware retrieval; SSE stream; citations) |
-| `/api/v1/exports/quickbooks` | POST | Build claim/invoice export batch |
+| ~~`/api/v1/exports/quickbooks`~~ | ~~POST~~ | **Withdrawn by D-034, condition 4.** No endpoint transmits a billing artifact anywhere under clause 1. Batch closing is `app.close_billing_batch` (migration 0069), which appends its lines, canonicalises them and takes the SHA-256 in one transaction; the artifact is downloaded by a human. A transmission endpoint returns only when clause 2 or 3 is ratified, and then through `billing_adapter`, never a vendor-named route |
 | `/api/v1/webhooks/{twilio\|checkr\|docusign\|powersync}` | POST | Signed inbound webhooks → `q_integrations` |
 | `/api/v1/admin/*` | — | Settings, templates, rules (permission-gated; config-audit on every change) |
 
@@ -239,8 +239,15 @@ Messaging Service + registered **10DLC** campaign (lead time — start Sprint 0)
 ### 6.3 Checkr (background checks) — supports COMAR 10.07.05.10
 Candidate invite from onboarding flow → status webhooks (`invitation.completed`, `report.completed`, adjudication) → `credential` rows of type `background_check` with report reference (no raw report content stored beyond required determinations). **Adjudication is always human** (FR-AI-052 boundary); Maryland State CHRC handled procedurally alongside (tracked as a credential type with document evidence).
 
-### 6.4 QuickBooks Online (GL) — Selmou AI bills, QBO books
-OAuth2 connection (tokens in Vault). Export batches map `billable_visit` (EVV-verified only — FR-AI-070 gate) → invoices/journal entries with idempotent external refs; payroll summary export per period; drift report reconciles QBO vs Selmou AI monthly. Selmou AI never becomes the accounting book of record (Doc 01 non-goal).
+### 6.4 ~~QuickBooks Online (GL) — Selmou AI bills, QBO books~~ — superseded by D-034
+
+**Struck by D-034, condition 4** (docs/00 §3). This section was v1.0 design that had never been ratified, and it answered the revenue-cycle question in the direction PD-2 explicitly did *not* recommend — so a future engineer reading it found settled-looking design with nothing behind it. Under `docs/00 §1` an unratified proposal overrides nothing, which made this a genuine conflict requiring explicit resolution rather than silent precedence.
+
+**What replaces it.** D-034 clause 1 keeps the record of what is *owed* in Selmou AI (`payer`, `client_coverage`, `service_authorization` + `_line`, `authorization_draw`, `billing_policy`, `billable_charge`, `billing_batch` + `_line`, `billing_adapter`; migrations 0063–0069) and puts **money movement out of scope by concept** — no cash receipt, payment, remittance, receivable, aging, adjustment against a receivable, write-off, GL account or trial balance, and no column or enum value expressing one. Doc 01's *never the accounting book of record* non-goal therefore survives on a single refusal: **Selmou AI records no payment**, so it cannot age a receivable, reconcile to cash, or produce a trial balance.
+
+**No accounting integration exists and none is specified.** There is no OAuth2 connection, no vendor token in Vault, no export batch mapping and no drift report. `billable_visit` was never built; the derived unit is `billable_charge`, keyed to an `approved_work_segment` on a table with no INSERT grant. **`FR-AI-070`** — the EVV-verified-only billing gate this section cited — lives in doc 05, which is absent from the repository; D-034 condition 3 requires it be re-ratified in the founder's own words before it may be cited anywhere. The deterministic gate that stands in for it today is `app.billing_readiness` (migration 0065), which asserts no regulation.
+
+An accounting vendor returns to this document only when D-034 clause 3 is ratified, and then behind `billing_adapter` with a `docs/09 §6` register row and an executed BAA — never as a vendor-named route.
 
 ### 6.5 Deepgram (medical STT) — BAA required
 Short-lived scoped tokens minted server-side; live streaming for field dictation (mobile) and batch for uploads; transcripts land only in the structured-note pipeline (never raw into logs). Fallback: record-locally → batch on reconnect (offline path, Doc 10 §6).
