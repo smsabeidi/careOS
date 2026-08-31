@@ -105,6 +105,38 @@ describe("extractPdfPages — a whole file, end to end", () => {
     expect(detectScanned(result.pages).scanned).toBe(false);
   });
 
+  /**
+   * REGRESSION. The bytes→string mapping was `new TextDecoder("latin1")`, which in the
+   * WHATWG Encoding Standard is a label for WINDOWS-1252, not ISO-8859-1. The two differ in
+   * exactly 0x80–0x9F: 0x80 decodes to U+20AC, so the `charCodeAt & 0xff` inverse hands back
+   * 0xAC. Structure is ASCII and never noticed; a deflate stream is dense binary and hits
+   * that range constantly, so FlateDecode content inflated to NOTHING and detect.ts then
+   * called a perfectly good digital PDF a scan.
+   *
+   * The case above did not catch it on its own, so this one is built to be hostile: content
+   * chosen so its compressed form lands in the lossy range, with a canary that FAILS if the
+   * fixture stops exercising it. Without the canary this test could pass for the wrong
+   * reason the day zlib's output happens to shift.
+   */
+  it("survives a compressed stream whose bytes fall in the windows-1252 divergence range", async () => {
+    const varied = Array.from(
+      { length: 120 },
+      (_, i) => `0 -14 Td (Field ${i} — value ${(i * 7919) % 1000}) Tj`,
+    ).join(" ");
+    const content = `BT /F1 10 Tf 72 760 Td (Date of birth) Tj ${varied} ET`;
+
+    const compressed = deflateSync(Buffer.from(content, "latin1"));
+    const lossy = [...compressed].filter((b) => b >= 0x80 && b <= 0x9f);
+    expect(lossy.length).toBeGreaterThan(0); // canary: the fixture really is hostile
+
+    const result = await extractPdfPages(pdf([CATALOG, PAGES, PAGE, flateStream(content)]));
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.pages[0].text).toContain("Date of birth");
+    expect(result.pages[0].text).toContain("Field 119");
+    expect(detectScanned(result.pages).scanned).toBe(false);
+  });
+
   it("yields an empty page for an image-only page, so the scan detector catches it", async () => {
     // This is the whole v1 boundary (R3/3A): a scanned page has structure and no text.
     const result = await extractPdfPages(

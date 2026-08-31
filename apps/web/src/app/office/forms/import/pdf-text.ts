@@ -39,14 +39,35 @@ export type PdfExtraction =
   | { ok: false; reason: "not_a_pdf" | "encrypted" | "unreadable" };
 
 /* ══ Bytes → a byte-faithful string ═══════════════════════════════════════════
-   PDF structure is ASCII markers around arbitrary binary. Decoding as latin1 maps every
-   byte to exactly one code unit, so string offsets and byte offsets agree — which is what
-   makes `/Length` and `endstream` positions usable at all. Never UTF-8: one multi-byte
-   sequence would shift every offset after it.
+   PDF structure is ASCII markers around arbitrary binary. We need a mapping where every
+   byte becomes exactly one code unit of the SAME numeric value, so string offsets and byte
+   offsets agree — which is what makes `/Length` and `endstream` positions usable at all,
+   and what lets `fromLatin1` invert it. Never UTF-8: one multi-byte sequence would shift
+   every offset after it.
+
+   NOT `new TextDecoder("latin1")`. In the WHATWG Encoding Standard "latin1" is a LABEL FOR
+   WINDOWS-1252, not for ISO-8859-1, and the two differ in exactly the range 0x80–0x9F:
+   0x80 decodes to U+20AC, 0x85 to U+2026, 0x91 to U+2018. `charCodeAt(i) & 0xff` then
+   returns 0xAC, 0x26, 0x18 — a different byte. The round trip is silently lossy for 32 of
+   the 256 possible values.
+
+     new TextDecoder("latin1").decode([0x80,0x85,0x91,0x9f])  →  back out as ac 26 18 78
+
+   That is invisible in ASCII-only structure and fatal in a compressed stream, because
+   deflate output is dense binary and hits that range constantly. The observable symptom was
+   that FlateDecode content — "the case almost every real PDF is", per this file's own
+   header — inflated to nothing, so a perfectly good digital PDF produced zero text and
+   `detect.ts` then classified it as a SCAN and sent the user down the scan fallback.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 function toLatin1(bytes: Uint8Array): string {
-  return new TextDecoder("latin1").decode(bytes);
+  // Chunked so a large document cannot blow the argument limit on `apply`; 0x8000 is the
+  // usual safe stride. Identity mapping byte → code unit, which is what ISO-8859-1 is.
+  let out = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    out += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return out;
 }
 
 function fromLatin1(s: string): Uint8Array {

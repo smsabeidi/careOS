@@ -80,3 +80,38 @@ jobs:
         run: |
           if [ -n "$OPENAI_API_KEY" ]; then export CAREOS_EVALS_REQUIRED=1; fi
           node scripts/evals/run.mjs
+
+  fresh-apply:
+    name: migrations apply from scratch (ST-254)
+    # pgTAP is STRUCTURALLY BLIND to migration ordering: `supabase test db` runs against a
+    # database that is already migrated, so a forward reference — a foreign key naming a
+    # table its own file creates 170 lines further down — passed 2623 assertions while a
+    # fresh deploy was broken. `db-tests` above starts a database too, but via
+    # `supabase db start`, which is the same already-migrated shape. This job is the one
+    # that answers "would a clean environment come up?", and it is cheap.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Start the stack (for the container the harness talks to)
+        run: supabase db start
+      - name: Apply every migration in order into a clean database
+        run: bash scripts/fresh-apply-check.sh
+
+  web-tests:
+    name: web unit tests + typecheck
+    # 460 vitest assertions — including the billing money helpers, whose whole job is to
+    # keep an amount a decimal STRING and never let it become a JavaScript number — were
+    # not run by CI at all until ST-254. A test nothing executes is documentation.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test:web

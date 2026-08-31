@@ -1,10 +1,10 @@
-# CareOS — RLS policy catalog
+# Selmou AI — RLS policy catalog
 
 **GENERATED FILE — do not edit by hand.** Regenerate with `bash scripts/gen-policies.sh`.
 Introspected from `pg_policies` on a database with the full migration chain applied,
 so this is the policy set Postgres *enforces*, not the one the migration text implies.
 
-`106` policies across `71` tables. `5` further RLS-enabled tables
+`116` policies across `81` tables. `5` further RLS-enabled tables
 carry no policy at all and are therefore deny-by-default (listed at the end).
 
 RLS is the perimeter (invariant 2): app code is convenience, Postgres authorizes.
@@ -237,6 +237,84 @@ Every PHI policy must carry `app.is_aal2()` (invariant 3) and pin
 | WITH CHECK | `-` |
 
 
+## public.authorization_draw
+
+### `authorization_draw_select_scoped`
+
+| | |
+|---|---|
+| operation | `SELECT` |
+| roles | `authenticated` |
+| kind | permissive |
+| USING | `((tenant_id = app.current_tenant_id()) AND app.is_aal2() AND (app.has_perm('authorization.read'::text) OR app.has_perm('authorization.manage'::text)))` |
+| WITH CHECK | `-` |
+
+
+## public.billable_charge
+
+### `billable_charge_select_billing`
+
+| | |
+|---|---|
+| operation | `SELECT` |
+| roles | `authenticated` |
+| kind | permissive |
+| USING | `((tenant_id = app.current_tenant_id()) AND app.is_aal2() AND (app.has_perm('billing.amounts'::text) OR app.has_perm('billing.manage'::text)))` |
+| WITH CHECK | `-` |
+
+
+## public.billing_adapter
+
+### `billing_adapter_select_scoped`
+
+| | |
+|---|---|
+| operation | `SELECT` |
+| roles | `authenticated` |
+| kind | permissive |
+| USING | `((tenant_id = app.current_tenant_id()) AND (app.has_perm('billing.amounts'::text) OR app.has_perm('billing.manage'::text)))` |
+| WITH CHECK | `-` |
+
+
+## public.billing_batch
+
+### `billing_batch_select_billing`
+
+| | |
+|---|---|
+| operation | `SELECT` |
+| roles | `authenticated` |
+| kind | permissive |
+| USING | `((tenant_id = app.current_tenant_id()) AND (app.has_perm('billing.amounts'::text) OR app.has_perm('billing.manage'::text)))` |
+| WITH CHECK | `-` |
+
+
+## public.billing_batch_line
+
+### `billing_batch_line_select_billing`
+
+| | |
+|---|---|
+| operation | `SELECT` |
+| roles | `authenticated` |
+| kind | permissive |
+| USING | `((tenant_id = app.current_tenant_id()) AND app.is_aal2() AND (app.has_perm('billing.amounts'::text) OR app.has_perm('billing.manage'::text)))` |
+| WITH CHECK | `-` |
+
+
+## public.billing_policy
+
+### `billing_policy_select_amounts`
+
+| | |
+|---|---|
+| operation | `SELECT` |
+| roles | `authenticated` |
+| kind | permissive |
+| USING | `((tenant_id = app.current_tenant_id()) AND app.has_perm('billing.amounts'::text))` |
+| WITH CHECK | `-` |
+
+
 ## public.cadence_rule
 
 ### `cadence_rule_select_tenant`
@@ -340,6 +418,19 @@ Every PHI policy must carry `app.is_aal2()` (invariant 3) and pin
 | kind | permissive |
 | USING | `((tenant_id = app.current_tenant_id()) AND app.is_aal2() AND app.has_perm('client.write'::text))` |
 | WITH CHECK | `(tenant_id = app.current_tenant_id())` |
+
+
+## public.client_coverage
+
+### `client_coverage_select_scoped`
+
+| | |
+|---|---|
+| operation | `SELECT` |
+| roles | `authenticated` |
+| kind | permissive |
+| USING | `((tenant_id = app.current_tenant_id()) AND app.is_aal2() AND (app.has_perm('authorization.read'::text) OR app.has_perm('authorization.manage'::text) OR app.on_care_team(client_id)))` |
+| WITH CHECK | `-` |
 
 
 ## public.clinical_flag
@@ -925,6 +1016,19 @@ Every PHI policy must carry `app.is_aal2()` (invariant 3) and pin
 | WITH CHECK | `-` |
 
 
+## public.payer
+
+### `payer_select_member`
+
+| | |
+|---|---|
+| operation | `SELECT` |
+| roles | `authenticated` |
+| kind | permissive |
+| USING | `(tenant_id = app.current_tenant_id())` |
+| WITH CHECK | `-` |
+
+
 ## public.payroll_export
 
 ### `payroll_export_select_scoped`
@@ -1023,6 +1127,32 @@ Every PHI policy must carry `app.is_aal2()` (invariant 3) and pin
 | roles | `authenticated` |
 | kind | permissive |
 | USING | `((tenant_id = app.current_tenant_id()) AND app.is_aal2() AND (EXISTS ( SELECT 1  FROM visit v  WHERE ((v.id = schedule_exception.visit_id) AND (app.has_perm('schedule.read'::text) OR app.on_care_team(v.client_id) OR (v.caregiver_id = auth.uid()))))))` |
+| WITH CHECK | `-` |
+
+
+## public.service_authorization
+
+### `service_authorization_select_scoped`
+
+| | |
+|---|---|
+| operation | `SELECT` |
+| roles | `authenticated` |
+| kind | permissive |
+| USING | `((tenant_id = app.current_tenant_id()) AND app.is_aal2() AND (app.has_perm('authorization.read'::text) OR app.has_perm('authorization.manage'::text)))` |
+| WITH CHECK | `-` |
+
+
+## public.service_authorization_line
+
+### `service_authorization_line_select_scoped`
+
+| | |
+|---|---|
+| operation | `SELECT` |
+| roles | `authenticated` |
+| kind | permissive |
+| USING | `((tenant_id = app.current_tenant_id()) AND app.is_aal2() AND (app.has_perm('authorization.read'::text) OR app.has_perm('authorization.manage'::text)))` |
 | WITH CHECK | `-` |
 
 
