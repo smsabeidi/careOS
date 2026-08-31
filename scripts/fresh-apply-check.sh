@@ -6,9 +6,17 @@
 set -uo pipefail
 cd /Users/admin/Desktop/careOS
 DB=careos_freshapply
-P() { docker exec -i supabase_db_careOS psql -U postgres -d "$1" -X -q -v ON_ERROR_STOP=1; }
+# The container name follows the project directory, which is `careOS` locally and on a
+# GitHub checkout alike. Overridable for anyone whose checkout is named differently —
+# same escape hatch the evals job takes with CAREOS_EVALS_DB_CONTAINER.
+CONTAINER="${CAREOS_DB_CONTAINER:-supabase_db_careOS}"
+if ! docker inspect "$CONTAINER" >/dev/null 2>&1; then
+  echo "FAIL no such container: $CONTAINER — start the stack, or set CAREOS_DB_CONTAINER" >&2
+  exit 1
+fi
+P() { docker exec -i "$CONTAINER" psql -U postgres -d "$1" -X -q -v ON_ERROR_STOP=1; }
 
-docker exec -i supabase_db_careOS psql -U postgres -d postgres -X -q \
+docker exec -i "$CONTAINER" psql -U postgres -d postgres -X -q \
   -c "drop database if exists $DB;" -c "create database $DB;" >/dev/null 2>&1
 
 # Supabase provides auth/storage itself; scaffold the minimum so we test OUR ordering.
