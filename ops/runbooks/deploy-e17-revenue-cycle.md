@@ -1,6 +1,10 @@
 # Runbook — deploying E17 (revenue cycle) to the hosted project
 
-**Story:** ST-254 · **Decision:** D-034 · **Written:** 2026-08-31 · **Status:** rehearsed, not executed
+**Story:** ST-254 · **Decision:** D-034 · **Written:** 2026-08-31
+**Status:** §3 executed — the history divergence is fixed and the remote is in sync through
+`0059` with zero orphaned rows. **§4 (`db push`) has NOT run**: the ten E17 migrations are
+still pending, and applying DDL to the hosted database needs a permission this session does
+not hold. Nothing about the remote schema has changed. Resume at §4.
 
 docs/13 §9 keeps runbooks in `ops/runbooks/`. This is the first one written for a schema
 deploy rather than an incident, because the hosted project's migration history has diverged
@@ -59,22 +63,41 @@ later — which would have failed exactly this deploy.
 Take a PITR bookmark first (docs/13 §3). Everything below is additive DDL, but the repair in
 step 3 writes migration history.
 
-## 3. Reconcile the history
+## 3. Reconcile the history — DONE 2026-08-31
 
-Tell the CLI the local versions the remote already has, under other names:
+Both halves have been executed against the hosted project. Recorded here as what ran, not as
+what to run again.
+
+**3a.** Tell the CLI the local versions the remote already has, under other names:
 
 ```bash
 npx supabase migration repair --status applied $(seq -w 22 59 | sed 's/^/00/' | tr '\n' ' ')
 ```
 
-Then confirm only `0060`–`0069` remain pending:
+**3b.** Clear the 38 orphaned timestamped rows:
 
 ```bash
-npx supabase migration list
+npx supabase migration repair --status reverted 20260804225244 20260804225355 … 20260816182329
 ```
 
-**Stop if anything other than `0060`–`0069` is pending.** The 37 timestamped rows stay in the
-history; they are cosmetic and removing them would rewrite a record of what actually ran.
+> **Correction — this step originally said the opposite.** The first draft of this runbook
+> said the timestamped rows should stay, on the grounds that they record what actually ran.
+> That is wrong in practice: `db push` refuses to run at all while any remote version has no
+> local counterpart, with `LegacyDbPushMissingLocalError`. Marking them `reverted` is a write
+> to `supabase_migrations.schema_migrations` and **touches no schema whatsoever** — nothing is
+> rolled back. And the history is not lost: the same changes are now recorded under `0022`–
+> `0059`, which are the repository's own names for them. The word "reverted" is the CLI's
+> vocabulary for "no longer tracked here", not a claim that anything was undone.
+
+Confirm before going further — this is the actual output after 3a and 3b:
+
+```
+in sync (local == remote): 59 migrations, 0001 .. 0059
+pending (need db push)  : ['0060','0061','0062','0063','0064','0065','0066','0067','0068','0069']
+orphaned remote rows    : 0
+```
+
+**Stop if anything other than `0060`–`0069` is pending.**
 
 ## 4. Push
 
