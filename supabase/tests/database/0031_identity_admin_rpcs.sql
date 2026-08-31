@@ -160,9 +160,15 @@ select throws_like(
   'lockout: revoking the sole rbac.manage holder''s role is refused');
 
 reset role;
+-- "of this drill" is the whole claim, and the drill is tenant A. The count runs as the
+-- superuser, so RLS is not scoping it; unscoped it spans every tenant's history and would
+-- report 7 whether or not these six RPCs wrote anything. Scoped to the tenant the drill
+-- created, the number means what the name says. Expected 7 unchanged: one role grant, an
+-- assignment created and ended, two employee updates, a suspension and a reinstatement.
 select is(
   (select count(*)::int from audit.audit_event
-    where action in ('identity.role_granted','assignment.created','assignment.ended',
+    where tenant_id = 'aaaaaaaa-0000-0000-0000-000000000001'
+      and action in ('identity.role_granted','assignment.created','assignment.ended',
                      'identity.suspended','identity.reinstated','employee.updated')),
   7, 'ledger: every consequential identity action of this drill is audited');
 
