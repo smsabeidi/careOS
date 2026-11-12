@@ -1,2 +1,8 @@
 .vercel
 .env*
+
+# Playwright's DEFAULT output directory. `playwright.config.ts` sends artifacts to
+# e2e/.artifacts (already ignored, with its reason), but a run under any other config
+# lands them here — and a trace or screenshot of a billing surface is a rendered
+# PHI-shaped page. Ignored so it can never be committed by accident.
+test-results/

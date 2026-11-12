@@ -1,4 +1,4 @@
-# CareOS — Testing, Quality & Acceptance Strategy
+# Selmou AI — Testing, Quality & Acceptance Strategy
 
 **Client:** American Care Team (Maryland) · **Document:** 12 of 15 · **Version:** 1.1 (Draft) · **Prepared by:** OCTSERVICES LLC
 **Implements:** verification for Docs 01–11 and Doc 17 §12; acceptance mechanics for Doc 04 milestones; release gates referenced by Doc 13 CI.

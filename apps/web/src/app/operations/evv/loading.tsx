@@ -10,7 +10,7 @@ export default function Loading() {
   return (
     <AppShell active="/operations/evv" skeleton>
       <div aria-busy="true" aria-label="Loading EVV records">
-        <PageHeader title="EVV records" sub="What CareOS asserts about each visit, and what has been sent" />
+        <PageHeader title="EVV records" sub="What Selmou AI asserts about each visit, and what has been sent" />
 
         {/* Metric tiles */}
         <div className="mb-3 grid grid-cols-2 gap-3 lg:grid-cols-4">

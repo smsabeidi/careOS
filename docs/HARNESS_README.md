@@ -1,6 +1,6 @@
-# CareOS Agent Harness — CLAUDE.md + Skills
+# Selmou AI Agent Harness — CLAUDE.md + Skills
 
-**What this is.** The operating system for the AI coding agent(s) that build CareOS. It converts the 16-document spec package (`docs/00–15`) into *enforceable, in-context engineering law*: a master constitution that is always loaded, plus nine deep skills that load on demand when the agent touches the corresponding domain.
+**What this is.** The operating system for the AI coding agent(s) that build Selmou AI. It converts the 16-document spec package (`docs/00–15`) into *enforceable, in-context engineering law*: a master constitution that is always loaded, plus nine deep skills that load on demand when the agent touches the corresponding domain.
 
 **Design.** Two layers, matching how 2026 agents actually consume context:
 
@@ -30,7 +30,7 @@ your-repo/
 - Commit everything — project-scoped skills in `.claude/skills/` travel with the repo, so every engineer's agent (and CI agents) get identical law.
 - Personal experiments can go in `~/.claude/skills/`, but **team law lives in the repo**.
 - The SKILL.md format follows the open Agent Skills standard, so the same files work in Claude Code, Claude.ai (zip-upload under Settings → Features), the API, and other compatible agents.
-- Verify loading: start a session in the repo and ask "which CareOS skills do you have?" — the agent should list all nine from their descriptions.
+- Verify loading: start a session in the repo and ask "which Selmou AI skills do you have?" — the agent should list all nine from their descriptions.
 
 ## Enforcement beyond prompting (recommended, phase-in)
 

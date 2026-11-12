@@ -1,4 +1,4 @@
-# CareOS — DevOps, Reliability & Operations (SRE) Specification
+# Selmou AI — DevOps, Reliability & Operations (SRE) Specification
 
 **Client:** American Care Team (Maryland) · **Document:** 13 of 15 · **Version:** 1.1 (Draft) · **Prepared by:** OCTSERVICES LLC
 
@@ -6,7 +6,7 @@
 
 **Implements:** Doc 06 §5/§9 (backbone, reliability posture) · Doc 09 (security ops) · Doc 12 §9 (release gates) · Doc 17 §13 (verified-visit observability).
 
-> **Purpose.** How CareOS is built, shipped, observed, kept alive, and recovered — on Supabase + Vercel, to an enterprise operations bar, with a team small enough to actually run it.
+> **Purpose.** How Selmou AI is built, shipped, observed, kept alive, and recovered — on Supabase + Vercel, to an enterprise operations bar, with a team small enough to actually run it.
 
 ---
 
@@ -78,7 +78,7 @@ AAL2 + `workforce.read`, window capped at 366 days (a cost bound — this scans 
 | Sweep latency | `sweep{job_key, expected_interval_seconds, last_ok_at, seconds_since_last_ok, stale}`, read from `public.job_heartbeat` — platform telemetry with zero tenant data. A sweep that has never run reports `stale`, not unknown. |
 | Lawful breakdown | `by_service_type[]` — visits, clock-in success rate and missing-clock-out rate per `service_type.code`, with `unassigned` as a real bucket (a visit with no service type is itself an EVV completeness problem) |
 
-**A geographic breakdown is prohibited (D-030).** A distribution of where caregivers clock in answers no question about whether EVV capture is working, and it builds a location history of named people inside the one surface built for dashboards, exports and screenshots — surveillance telemetry wearing an operations-metric costume. The function has no such dimension and must not grow one. `evv_capture_fact` does not select `latitude`, `longitude`, `distance_m` or even raw `accuracy_m`, and the pgTAP suite greps the view's own catalog definition to keep that structural rather than remembered. Doc 17 §13 also asked for a **browser-family** breakdown; there is no user-agent column anywhere in the schema (`visit_event.device_session_id` is opaque and rotating and is explicitly not a device fingerprint), so the dimension is omitted rather than invented. Both omissions are named in the return value's `dimensions_omitted` array, so a consumer charting them learns *why* the data is absent instead of assuming the query failed. The `org_id` dimension collapses to the caller's own tenant — CareOS has no sub-org unit, and a cross-tenant breakdown would be exactly the privileged retrieval invariant 9 forbids.
+**A geographic breakdown is prohibited (D-030).** A distribution of where caregivers clock in answers no question about whether EVV capture is working, and it builds a location history of named people inside the one surface built for dashboards, exports and screenshots — surveillance telemetry wearing an operations-metric costume. The function has no such dimension and must not grow one. `evv_capture_fact` does not select `latitude`, `longitude`, `distance_m` or even raw `accuracy_m`, and the pgTAP suite greps the view's own catalog definition to keep that structural rather than remembered. Doc 17 §13 also asked for a **browser-family** breakdown; there is no user-agent column anywhere in the schema (`visit_event.device_session_id` is opaque and rotating and is explicitly not a device fingerprint), so the dimension is omitted rather than invented. Both omissions are named in the return value's `dimensions_omitted` array, so a consumer charting them learns *why* the data is absent instead of assuming the query failed. The `org_id` dimension collapses to the caller's own tenant — Selmou AI has no sub-org unit, and a cross-tenant breakdown would be exactly the privileged retrieval invariant 9 forbids.
 
 ## 7. SLOs, alerting & on-call
 

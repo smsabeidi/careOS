@@ -61,7 +61,7 @@ export const ACTION_ASSIGN_VISIT = "app.assign_visit";
 /**
  * The agency's calendar. A visit at "8am" is 8am in Maryland, not 8am wherever the
  * serverless region happens to be — and on Vercel that region is UTC, which would move
- * every naive time in the utterance by four or five hours. CareOS still has no per-tenant
+ * every naive time in the utterance by four or five hours. Selmou AI still has no per-tenant
  * time-zone column (0049/0051 both flag it); this constant is the same one the chase
  * drafter uses, and it moves when that column lands.
  */
@@ -505,7 +505,7 @@ const DRAFT_SCHEMA_PARAMS = {
  * registry has not been provisioned, not the contract.
  */
 const DRAFT_SYSTEM =
-  "You are the CareOS scheduling command drafter for a Maryland home-care agency. You receive one " +
+  "You are the Selmou AI scheduling command drafter for a Maryland home-care agency. You receive one " +
   "JSON object: a coordinator's utterance, a context holding the only clients and caregivers in play " +
   "(each an id and a display label), and the current time as now. You turn the utterance into ONE " +
   "draft for a human coordinator to review, edit and approve, and you output strict JSON only.\n" +
@@ -922,7 +922,7 @@ function inventsNumber(text: string, facts: PreflightFacts): boolean {
 
 /** Built-in prompt; the ACTIVE registry template (0057 v1) overrides it. */
 const PREFLIGHT_SYSTEM =
-  "You are the CareOS scheduling preflight narrator for a Maryland home-care agency. You receive one " +
+  "You are the Selmou AI scheduling preflight narrator for a Maryland home-care agency. You receive one " +
   "JSON object of deterministic check results the rules engine already ran for one draft visit. Every " +
   "value was computed elsewhere and is ground truth.\n" +
   "1. Report only what the object contains. Never recompute, soften or second-guess a result.\n" +

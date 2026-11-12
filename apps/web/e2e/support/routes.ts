@@ -124,6 +124,74 @@ export const NEW_SURFACES: Surface[] = [
     permission: "policy.manage",
     note: "The policy editor, which only ever appends a version (docs/17 §3.4).",
   },
+
+  /* ── Billing and authorisations (ST-264, D-034 clause 1) ───────────────────────────
+   * All four are AAL2 surfaces: every one of them names a client, so `gotoVerified` is
+   * doing real work here and an unverified sweep lands on the verify-session stop rather
+   * than on the screen. That stop is a legitimate render with its own heading, which is
+   * why each entry's heading is the page's own h1 and not a string only the happy path
+   * produces.
+   *
+   * ⚠ TWO LANDING DEPENDENCIES, RECORDED SO A FAILURE HERE NAMES ITSELF.
+   *
+   * 1. `billing.read` IS SEEDED BY NO MIGRATION. 0067's header assigns `billing.read` to
+   *    "the migration that enforces it", and the surfaces are that consumer — but this is
+   *    a web-only story with no migration lane, and 0063–0067 seed `authorization.read`,
+   *    `authorization.manage`, `billing.amounts` and `billing.manage` and not this one.
+   *    Until a migration seeds `billing.read` and wires it to a role, `requirePerm`
+   *    redirects every reader and the two /operations/billing rows below fail on landing.
+   *    That failure is the missing permission, not the screen.
+   *
+   * 2. Migrations 0063–0067 must be applied. Until they are, the pages render their
+   *    designed `not_provisioned` state — which still carries the h1, the chrome and every
+   *    chip, so the axe pass and the colour-alone pass are both meaningful on the day
+   *    these land, ahead of the data.
+   */
+  {
+    path: "/operations/billing",
+    heading: "Billing",
+    persona: "payroll",
+    permission: "billing.read",
+    note: "Money at a glance: the three buckets, their ages, and the drill-down into a charge.",
+  },
+  {
+    path: "/operations/billing/ready",
+    heading: "Ready to bill",
+    persona: "payroll",
+    permission: "billing.read",
+    note: "The held queue — each hold in the words of whoever can clear it (D-034 §7.3).",
+  },
+  {
+    path: "/operations/billing/ready?tab=ready",
+    heading: "Ready to bill",
+    persona: "payroll",
+    permission: "billing.read",
+    note: "The ready tab — a different set of four states from the held tab.",
+  },
+  {
+    path: "/operations/authorizations",
+    heading: "Authorisations",
+    persona: "coordinator",
+    permission: "authorization.read",
+    note: "Authorisation burn-down across clients; remaining minutes come from the ledger.",
+  },
+
+  /* ⚠ A SURFACE THIS REGISTRY CANNOT REACH, RECORDED RATHER THAN LEFT SILENT.
+   *
+   * `/office/clients/[id]/authorizations` — one client's authorisations tab — is a real
+   * AAL2 PHI surface and it is NOT swept by either a11y spec. Every entry here is a
+   * LITERAL path, and that route needs a client id: the harness seeds no client-id
+   * constant, and `env.ts` exposes none. Inventing one in a spec would be a fixture
+   * obligation dressed up as a route.
+   *
+   * What partially covers it today: `specs/operations/no-void-control.spec.ts` reaches it
+   * by clicking the first client link on the board, so the forbidden-control sweep does
+   * walk it when the seeded tenant has an authorisation on file (and skips, saying so,
+   * when it does not). The AXE PASS AND THE COLOUR-ALONE PASS DO NOT.
+   *
+   * Closing it needs a seeded client id in the E2E environment — a harness change, and one
+   * that belongs with whoever owns the fixture rather than being improvised here. Until
+   * then this comment is the honest statement of what is not covered. */
 ];
 
 /** Grouped by persona so a sweep signs in once per role rather than once per route. */

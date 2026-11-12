@@ -41,7 +41,7 @@ export const POLICY_GROUPS: { key: PolicyGroupKey; title: string; blurb: string 
     key: "arrival",
     title: "Arrival check",
     blurb:
-      "How close to the place of care a clock-in has to be before CareOS calls it verified, and what happens when it cannot tell. These are the agency's operating choices — no regulation sets a distance.",
+      "How close to the place of care a clock-in has to be before Selmou AI calls it verified, and what happens when it cannot tell. These are the agency's operating choices — no regulation sets a distance.",
   },
   {
     key: "timing",
@@ -128,7 +128,7 @@ export const POLICY_FIELDS: PolicyField[] = [
     kind: "int",
     label: "Usable fix quality",
     help:
-      "When the phone's own margin of error is wider than this, CareOS refuses to judge the distance at all and records that it could not tell — rather than guessing and calling it an exception.",
+      "When the phone's own margin of error is wider than this, Selmou AI refuses to judge the distance at all and records that it could not tell — rather than guessing and calling it an exception.",
     unit: "metres",
     min: 10,
     max: 5000,

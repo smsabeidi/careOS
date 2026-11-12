@@ -149,7 +149,7 @@ async function authorized(req: Request): Promise<boolean> {
 // on every token grant including refresh ("Invalid Refresh Token: User Banned",
 // internal/tokens/service.go), so one admin call both bans and renders every refresh
 // token unusable immediately. The residual access-token tail (≤1 h) carries zero
-// authority in CareOS because of 0022. A hard session delete (auth.sessions) would need
+// authority in Selmou AI because of 0022. A hard session delete (auth.sessions) would need
 // a 0035 definer RPC — flagged to the main session, not improvised here.
 //
 // Each step is idempotent: the ban re-applies harmlessly and

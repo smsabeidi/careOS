@@ -18,7 +18,7 @@ export default function globalSetup(): void {
   const say = (text: string) => process.stdout.write(`${text}\n`);
 
   say(line);
-  say("CareOS E2E — Verified Visit & Workforce Intelligence journeys (docs/12 §4, docs/17 §12)");
+  say("Selmou AI E2E — Verified Visit & Workforce Intelligence journeys (docs/12 §4, docs/17 §12)");
 
   if (HAS_PLATFORM) {
     say(`Platform: configured. Target: ${BASE_URL}`);

@@ -142,7 +142,7 @@ test.describe("Operations · payroll period close and export", () => {
     expect(
       download.suggestedFilename(),
       "The file is named for the period it covers — a folder of payroll files has to be readable."
-    ).toBe(`careos-payroll-${startsOn}-to-${endsOn}.csv`);
+    ).toBe(`selmou-payroll-${startsOn}-to-${endsOn}.csv`);
 
     await expect(row.getByText("File fingerprint (SHA-256)")).toBeVisible();
     const fingerprint = (await row.locator("code").first().innerText()).trim();

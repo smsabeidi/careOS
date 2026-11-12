@@ -14,7 +14,7 @@ wave program into it; it supersedes nothing and inherits every invariant (CLAUDE
 D-001..D-031). Source analysis: `docs/reviews/2026-08-12-takecareos-competitive-product-analysis.md`.
 
 The competitive read in one line: TakeCareOS wins on legibility (one conversational door, one
-alert queue, installable PWA); CareOS wins on everything enforceable (forced RLS, AAL2,
+alert queue, installable PWA); Selmou AI wins on everything enforceable (forced RLS, AAL2,
 append-only, verifiable audit chain, DB-enforced AI tiers). This program closes the legibility
 gap using rails that already exist, and makes each taken feature *provably* smarter: theirs
 drafts, ours drafts inside enforced tiers with deterministic pre-flight evidence.

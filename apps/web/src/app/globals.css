@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   CareOS design system — "Apple 2026" language (rebrand)
+   Selmou AI design system — "Apple 2026" language (rebrand)
    ───────────────────────────────────────────────────────────────────────────
    Inter — one corporate face (UI · display titles · numerals) · 4-pt grid · continuous corners
    Apple systemGray canvas · one confident system-blue accent · soft depth · frosted chrome
@@ -14,8 +14,11 @@
 
 @theme {
   /* ── Type: Inter — the single corporate face for display, UI, and numerals ── */
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  /* Inter first, so Latin text keeps the corporate face in every locale; Noto Sans
+     Arabic catches the Arabic runs Inter has no glyphs for (D-033). A font stack
+     resolves per character, so one stack serves all four languages. */
+  --font-sans: var(--font-inter), var(--font-arabic), -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   /* ── Surface ramp — Apple systemGray (cool, neutral; replaces warm stone) ── */
   --color-surface-25: #fdfdfd;
@@ -612,14 +615,20 @@
     transition: background-color var(--dur) var(--ease-out);
   }
   .switch::after {
-    content: ""; position: absolute; top: 2px; left: 2px; width: 1.75rem; height: 1.75rem;
+    content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 1.75rem; height: 1.75rem;
     /* Knob stays white in BOTH appearances — this is Apple's behaviour, and on the
        dark #48484a off-track it is the only thing that reads. Not a missed token. */
     border-radius: 50%; background: #fff; box-shadow: var(--shadow-sm);
     transition: transform var(--dur) var(--spring);
   }
   .switch:checked { background: var(--color-success-600); }
-  .switch:checked::after { transform: translateX(1.25rem); }
+  /* `translateX` is PHYSICAL — it has no logical twin — so the travel direction is
+     the one thing on this switch that RTL cannot inherit. Under `dir="rtl"` the knob
+     must travel toward the left edge, or the control animates out of its own track
+     (D-033). The offset lives in a custom property so the two rules cannot drift. */
+  .switch { --switch-travel: 1.25rem; }
+  :dir(rtl) .switch { --switch-travel: -1.25rem; }
+  .switch:checked::after { transform: translateX(var(--switch-travel)); }
   .switch:disabled { opacity: 0.5; cursor: not-allowed; }
 
   /* ── Segmented control (iOS) ── */

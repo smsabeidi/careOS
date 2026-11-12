@@ -699,7 +699,7 @@ const ROUTER_SCHEMA = {
 
 /** Built-in prompt; the ACTIVE analytics.query registry template overrides it. */
 const ROUTER_SYSTEM =
-  "You are the CareOS analytics router for a Maryland home-care agency.\n" +
+  "You are the Selmou AI analytics router for a Maryland home-care agency.\n" +
   "You do not answer questions and you never write SQL. You map the question onto exactly " +
   "one governed, read-only report from the catalog and fill its window argument.\n" +
   "- Choose one report id from the catalog, copied exactly, or none.\n" +

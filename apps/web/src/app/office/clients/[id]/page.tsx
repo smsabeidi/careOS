@@ -101,7 +101,7 @@ export default async function ClientChart({ params }: { params: Promise<{ id: st
         <SectionTitle icon={<IconClipboard width={16} height={16} />}>
           Records
           {forms?.length ? (
-            <span className="ml-auto tabular text-[13px] font-normal" style={{ color: "var(--text-muted)" }}>
+            <span className="ms-auto tabular text-[13px] font-normal" style={{ color: "var(--text-muted)" }}>
               {forms.length} on file
             </span>
           ) : null}

@@ -370,7 +370,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     // The ACTIVE registry prompt (ai_prompt_template · note.voice_draft v1) overrides this;
     // it exists only so a pre-0015 environment still behaves.
     system:
-      "You are the CareOS visit-note structurer. Return only a JSON object whose keys are exactly " +
+      "You are the Selmou AI visit-note structurer. Return only a JSON object whose keys are exactly " +
       "the template field keys. Fill a field only from what the transcript actually says; use null " +
       "when it isn't covered. Never invent an observation, task, time, or measurement. Keep the " +
       "caregiver's plain words. This output is a draft the author reviews before anything is saved.",

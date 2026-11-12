@@ -4,7 +4,7 @@ import { BrandLogo } from "@/components/logo";
 import { CopyInstallLink } from "./copy-link";
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   /install — how a caregiver puts CareOS on their phone (ST-240a, Front Door W6a)
+   /install — how a caregiver puts Selmou AI on their phone (ST-240a, Front Door W6a)
    ───────────────────────────────────────────────────────────────────────────
    PUBLIC BY DESIGN, AND THEREFORE EMPTY OF EVERYTHING. This page is in the
    middleware's PUBLIC_PATHS: it renders for a visitor with no session at all,
@@ -32,11 +32,11 @@ import { CopyInstallLink } from "./copy-link";
    and can be pasted into a text message — which is how it will actually travel.
 ──────────────────────────────────────────────────────────────────────────── */
 
-/* The root layout's template appends " · CareOS", so the tab reads
-   "Install on your phone · CareOS" rather than the stuttering "Install CareOS · CareOS". */
+/* The root layout's template appends " · Selmou AI", so the tab reads
+   "Install on your phone · Selmou AI" rather than the stuttering "Install Selmou AI · Selmou AI". */
 export const metadata: Metadata = {
   title: "Install on your phone",
-  description: "Add CareOS to your phone's home screen. No app store needed.",
+  description: "Add Selmou AI to your phone's home screen. No app store needed.",
 };
 
 /**
@@ -61,7 +61,7 @@ const SECTION = "card p-6 sm:p-7";
 const H2 = "title-lg text-[19px] sm:text-[21px]";
 /* `space-y-3`, not `flex flex-col gap-3`: a flex container blockifies its children and the
    numbers stop rendering where they belong. The digits are the instruction here. */
-const STEPS = "mt-4 list-decimal space-y-3 pl-6 text-[15px] leading-relaxed marker:font-semibold";
+const STEPS = "mt-4 list-decimal space-y-3 ps-6 text-[15px] leading-relaxed marker:font-semibold";
 const NOTE = "mt-4 text-[14px] leading-relaxed";
 
 export default async function InstallPage() {
@@ -71,17 +71,17 @@ export default async function InstallPage() {
     <main className="mx-auto flex w-full max-w-[44rem] flex-col gap-6 px-5 py-10 sm:px-8 sm:py-14">
       {/* ── Hero ─────────────────────────────────────────────────────────────── */}
       <header className="rise flex flex-col gap-4">
-        <BrandLogo size={44} onLight />
+        <BrandLogo size={44} />
         <h1 className="title-lg text-[clamp(1.875rem,6vw,2.5rem)] tracking-[-0.025em]">
-          Put CareOS on your phone
+          Put Selmou AI on your phone
         </h1>
         <p className="text-[16px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-          It takes about a minute, and you only do it once. Afterwards CareOS opens from your
+          It takes about a minute, and you only do it once. Afterwards Selmou AI opens from your
           home screen like any other app — full screen, already signed in, and able to hold a
           clock-in when you are somewhere with no signal.
         </p>
         <p className="text-[14px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-          If this page opened without a web address bar across the top, CareOS is already
+          If this page opened without a web address bar across the top, Selmou AI is already
           installed on this phone and you have nothing to do.
         </p>
       </header>
@@ -106,7 +106,7 @@ export default async function InstallPage() {
             Scroll down the list and tap <strong>Add to Home Screen</strong>.
           </li>
           <li>
-            Tap <strong>Add</strong>, top right. CareOS is now on your home screen.
+            Tap <strong>Add</strong>, top right. Selmou AI is now on your home screen.
           </li>
         </ol>
         <p className={NOTE} style={{ color: "var(--text-muted)" }}>
@@ -133,12 +133,12 @@ export default async function InstallPage() {
             <strong>Add to Home screen</strong> instead — either one is the right button.
           </li>
           <li>
-            Tap <strong>Install</strong>. CareOS appears on your home screen and in your app
+            Tap <strong>Install</strong>. Selmou AI appears on your home screen and in your app
             list.
           </li>
         </ol>
         <p className={NOTE} style={{ color: "var(--text-muted)" }}>
-          Chrome sometimes offers to install CareOS on its own, in a bar along the bottom of
+          Chrome sometimes offers to install Selmou AI on its own, in a bar along the bottom of
           the screen. Tapping that does exactly the same thing.
         </p>
       </section>
@@ -157,7 +157,7 @@ export default async function InstallPage() {
               className="mt-2 text-[15px] leading-relaxed"
               style={{ color: "var(--text-secondary)" }}
             >
-              The phone is the thing that needs CareOS, so get this address onto it: type it
+              The phone is the thing that needs Selmou AI, so get this address onto it: type it
               into the phone&apos;s browser, or copy it and send it to yourself in a message.
             </p>
             <p
@@ -188,14 +188,14 @@ export default async function InstallPage() {
         </h2>
         <p className="mt-2 text-[15px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>
           A phone will only send notifications from an app that has been installed — never
-          from a browser tab. So install CareOS first, then sign in. If your agency has
-          notifications switched on, CareOS asks your permission once, right after that first
+          from a browser tab. So install Selmou AI first, then sign in. If your agency has
+          notifications switched on, Selmou AI asks your permission once, right after that first
           sign-in.
         </p>
         <p className="mt-3 text-[15px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>
           Nothing about a client ever appears in a notification — not a name, not an address,
           not a word about their care. A notification only tells you that something is waiting;
-          you open CareOS and sign in to see what it is.
+          you open Selmou AI and sign in to see what it is.
         </p>
 
         <h3 className="mt-6 text-[16px] font-semibold">If you already tapped &ldquo;Don&apos;t Allow&rdquo;</h3>
@@ -217,7 +217,7 @@ export default async function InstallPage() {
                 Tap <strong>Apps</strong> — it is in the list, below Privacy &amp; Security.
               </li>
               <li>
-                Tap <strong>CareOS</strong>, then <strong>Notifications</strong>.
+                Tap <strong>Selmou AI</strong>, then <strong>Notifications</strong>.
               </li>
               <li>
                 Turn on <strong>Allow Notifications</strong>.
@@ -233,7 +233,7 @@ export default async function InstallPage() {
               </li>
               <li>
                 Scroll to the very bottom, past all the Apple settings, and tap{" "}
-                <strong>CareOS</strong>.
+                <strong>Selmou AI</strong>.
               </li>
               <li>
                 Tap <strong>Notifications</strong>.
@@ -248,7 +248,7 @@ export default async function InstallPage() {
             <h4 className="text-[15px] font-semibold">On Android</h4>
             <ol className={STEPS}>
               <li>
-                Press and hold the CareOS icon, then tap <strong>App info</strong>.
+                Press and hold the Selmou AI icon, then tap <strong>App info</strong>.
               </li>
               <li>
                 Tap <strong>Notifications</strong> and turn them on.
@@ -258,7 +258,7 @@ export default async function InstallPage() {
         </div>
 
         <p className={NOTE} style={{ color: "var(--text-muted)" }}>
-          No CareOS anywhere in that Settings list? Then it has not been installed to the home
+          No Selmou AI anywhere in that Settings list? Then it has not been installed to the home
           screen yet — go back to the steps at the top of this page and add it first.
         </p>
       </section>
@@ -269,8 +269,8 @@ export default async function InstallPage() {
           No app store needed
         </h2>
         <p className="mt-2 text-[15px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-          CareOS is not in the App Store or on Google Play, and it does not need to be. What
-          you just added is the same CareOS you use in a browser — there is nothing to
+          Selmou AI is not in the App Store or on Google Play, and it does not need to be. What
+          you just added is the same Selmou AI you use in a browser — there is nothing to
           download, nothing to update, and no password to make up a second time. Sign in the
           way you always do.
         </p>

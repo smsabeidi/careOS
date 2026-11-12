@@ -13,3 +13,7 @@ coverage/
 .vercel
 .env*
 .claude/worktrees/
+
+# Python bytecode (scripts/brand/* is run directly, never packaged)
+__pycache__/
+*.pyc

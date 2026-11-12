@@ -110,7 +110,7 @@ export async function FamilyUpdateCard({ clientId }: { clientId: string }) {
                 </Link>
               </p>
               <p className="mt-1 text-[13px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                <span className="mr-1.5 inline-flex align-[-2px]">
+                <span className="me-1.5 inline-flex align-[-2px]">
                   <IconInbox width={13} height={13} />
                 </span>
                 Nothing has reached the family yet. Approve or reject that draft, and this card frees up

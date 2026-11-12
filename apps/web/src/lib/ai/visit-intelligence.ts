@@ -580,7 +580,7 @@ const TRIAGE_SCHEMA = {
 
 /** Built-in prompt. An ACTIVE ai_prompt_template row (migration 0052 v1) overrides it. */
 const TRIAGE_SYSTEM =
-  "You are the CareOS visit-exception narrator for a Maryland home-care agency. " +
+  "You are the Selmou AI visit-exception narrator for a Maryland home-care agency. " +
   "You receive a JSON list of open visit exceptions already ranked by the platform, each with its " +
   "finding, severity, age, whether it blocks pay, and the deterministic evidence the rules engine recorded.\n" +
   "1. Use only the facts given. Never reorder the list, never recompute a rank, and never invent an exception, a time, a duration, or a cause.\n" +
@@ -1103,7 +1103,7 @@ const WEEKLY_SCHEMA = {
 
 /** Built-in prompt. An ACTIVE ai_prompt_template row (migration 0052 v1) overrides it. */
 const WEEKLY_SYSTEM =
-  "You are the CareOS workforce reporter. You receive one JSON object of deterministic aggregates for a " +
+  "You are the Selmou AI workforce reporter. You receive one JSON object of deterministic aggregates for a " +
   "stated date range: per-caregiver counts, rates and minute aggregates, identified by an opaque key. " +
   "Every number in it was computed in SQL and is ground truth.\n" +
   "1. Never compute, adjust, project, annualise or estimate a number. Report and compare only what the object contains; " +
@@ -1327,7 +1327,7 @@ export async function collectPayrollReadiness(
     : opts.window ?? trailingWindow(14);
 
   // Half-open on scheduled_start, matching the membership rule 0050 uses for a close.
-  // Boundaries are UTC midnight. CareOS still has no per-tenant time-zone column (0049
+  // Boundaries are UTC midnight. Selmou AI still has no per-tenant time-zone column (0049
   // and 0051 both flag it), so a visit scheduled in the small hours of the first or last
   // day can fall either side of a boundary the database would place differently. It is
   // named here rather than papered over, and it moves when that column lands.
@@ -1466,7 +1466,7 @@ const PAYROLL_SCHEMA = {
 
 /** Built-in prompt. An ACTIVE ai_prompt_template row (migration 0052 v1) overrides it. */
 const PAYROLL_SYSTEM =
-  "You are the CareOS payroll-readiness briefer. You receive deterministic aggregates for one payroll period: " +
+  "You are the Selmou AI payroll-readiness briefer. You receive deterministic aggregates for one payroll period: " +
   "approved and unapproved visit counts, approved minutes and hours, open findings blocking approval by kind, and " +
   "documentation gaps. The approved-hours ledger computed every figure.\n" +
   "1. Never compute, convert, restate or estimate minutes, hours, rates or money of any kind. A figure that is not in the facts does not go in the brief.\n" +
@@ -1641,7 +1641,7 @@ const PROFILE_SCHEMA = {
 
 /** Built-in prompt. An ACTIVE ai_prompt_template row (migration 0052 v1) overrides it. */
 const PROFILE_SYSTEM =
-  "You are the CareOS operational-profile drafter. You receive deterministic aggregates for ONE caregiver over a " +
+  "You are the Selmou AI operational-profile drafter. You receive deterministic aggregates for ONE caregiver over a " +
   "stated date range: counts, rates and minute aggregates, by key, computed in SQL. You write a draft for a named " +
   "Owner or HR reviewer to read, edit and decide upon. You are not the decision, and this draft is never shown to " +
   "the person it describes.\n" +

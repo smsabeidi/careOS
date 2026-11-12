@@ -1,6 +1,6 @@
 /**
  * JOURNEY — /install opens for somebody who is not signed in, and tells them how to put
- * CareOS on their phone (ST-240a, Front Door W6a).
+ * Selmou AI on their phone (ST-240a, Front Door W6a).
  *
  * ⚠ NEVER EXECUTED. Specified and wired against the real page source; not proven.
  * See apps/web/e2e/README.md.
@@ -45,7 +45,7 @@ const REQUIREMENT = {};
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const BLOCKING_IMPACTS = new Set(["serious", "critical"]);
 
-test.describe("Front Door · install — the public guide to putting CareOS on a phone", () => {
+test.describe("Front Door · install — the public guide to putting Selmou AI on a phone", () => {
   test.skip(unavailable(REQUIREMENT), skipReason(REQUIREMENT));
 
   test.beforeEach(async ({ page }) => {
@@ -63,7 +63,7 @@ test.describe("Front Door · install — the public guide to putting CareOS on a
     ).toBe("/install");
 
     await expect(
-      page.getByRole("heading", { name: "Put CareOS on your phone", level: 1 })
+      page.getByRole("heading", { name: "Put Selmou AI on your phone", level: 1 })
     ).toBeVisible();
 
     expect(

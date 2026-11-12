@@ -252,7 +252,7 @@ export default async function EvidencePage({
                 <IconSearch
                   width={17}
                   height={17}
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2"
+                  className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2"
                   style={{ color: "var(--text-muted)" }}
                 />
                 <input
@@ -261,7 +261,7 @@ export default async function EvidencePage({
                   name="q"
                   defaultValue={q}
                   placeholder="Search by name"
-                  className="input w-full pl-10"
+                  className="input w-full ps-10"
                 />
               </div>
             </form>
@@ -712,7 +712,7 @@ export default async function EvidencePage({
                         hour: "numeric",
                         minute: "2-digit",
                       })}
-                      , under that account&rsquo;s own permissions, from records held in CareOS. This packet is
+                      , under that account&rsquo;s own permissions, from records held in Selmou AI. This packet is
                       itself an append-only record: it is never edited, and rebuilding produces a new packet
                       alongside it. Packet identifier {openPacket.id}.
                     </p>

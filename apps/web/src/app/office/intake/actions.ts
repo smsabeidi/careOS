@@ -492,7 +492,7 @@ export async function runIntakeExtraction(input: {
     // The ACTIVE registry prompt (ai_prompt_template · intake.extract v1) overrides this;
     // it exists only so a pre-0015 environment still behaves.
     system:
-      "You are the CareOS intake extractor. Return only JSON matching the schema. Extract only what " +
+      "You are the Selmou AI intake extractor. Return only JSON matching the schema. Extract only what " +
       "is literally on the page, copy identifiers character for character, use null when a field is " +
       "absent or illegible, and report an honest confidence per field. Every extraction is a draft " +
       "for human review.",
@@ -873,7 +873,7 @@ export async function triageReferral(text: string): Promise<TriageResult> {
 
   const run = await runCapability(c.supabase, TRIAGE_CAPABILITY, {
     system:
-      "You are the CareOS referral triage assistant. Rank urgency only from what the referral itself " +
+      "You are the Selmou AI referral triage assistant. Rank urgency only from what the referral itself " +
       "says, name the service fit by quoting the phrase that supports it, and write one next step for " +
       "the coordinator. You never decide eligibility, authorization, coverage, or admission.",
     user:

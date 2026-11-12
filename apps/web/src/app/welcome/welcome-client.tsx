@@ -158,7 +158,7 @@ export default function WelcomeClient({
                 <Link
                   href={step.href}
                   onClick={() => mark(step)}
-                  className="row-link w-full px-5 py-4 text-left sm:px-6"
+                  className="row-link w-full px-5 py-4 text-start sm:px-6"
                 >
                   <TintTile icon={icon} size={40} tone={isTicked ? "success" : "accent"} />
                   <StepText title={title} body={body} />
@@ -201,7 +201,7 @@ export default function WelcomeClient({
                     onClick={() => toggle(step)}
                     aria-expanded={openKey === step.key}
                     aria-controls={`${baseId}-${step.key}`}
-                    className="row-link w-full px-5 py-4 text-left sm:px-6"
+                    className="row-link w-full px-5 py-4 text-start sm:px-6"
                   >
                     <TintTile icon={icon} size={40} tone={isTicked ? "success" : "accent"} />
                     <StepText title={title} />
@@ -223,7 +223,7 @@ export default function WelcomeClient({
                     hidden={openKey !== step.key}
                     /* Indented to the row's text on a wide screen (tile 40 + gap 16), flush
                        on a phone where 56px of indent would cost a third of the column. */
-                    className="px-5 pb-4 sm:px-6 sm:pl-[4.5rem]"
+                    className="px-5 pb-4 sm:px-6 sm:ps-[4.5rem]"
                   >
                     <p className="text-[14px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                       {body}

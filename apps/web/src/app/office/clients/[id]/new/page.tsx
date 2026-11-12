@@ -66,7 +66,7 @@ export default async function NewFormPage({ params }: { params: Promise<{ id: st
                 <input type="hidden" name="client_id" value={client.id} />
                 <button
                   type="submit"
-                  className="card card-interactive row-link group w-full text-left"
+                  className="card card-interactive row-link group w-full text-start"
                 >
                   <TintTile icon={<IconClipboard />} />
                   <div className="min-w-0 flex-1">

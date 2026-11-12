@@ -10,7 +10,7 @@
  * is the one surface where a coordinate is legitimate, because a coordinator is ATTESTING
  * to it (D-025). Someone confirming "this pin is on the right house" has to be able to see
  * the pin they are confirming. It is shown here, to `location.manage` holders, and nowhere
- * else in CareOS — not on an operations board, not in a notification, not in telemetry, not
+ * else in Selmou AI — not on an operations board, not in a notification, not in telemetry, not
  * in a prompt.
  *
  * It fails closed: anything it cannot read with certainty returns null, and the caller says

@@ -175,7 +175,7 @@ export function VoiceNote({
         setPhase("review");
       } catch {
         setError(
-          "We couldn't reach CareOS to draft that note. Nothing was saved and the audio wasn't kept — check your signal and try again, or type the note."
+          "We couldn't reach Selmou AI to draft that note. Nothing was saved and the audio wasn't kept — check your signal and try again, or type the note."
         );
         setPhase("error");
       }
@@ -428,7 +428,7 @@ export function VoiceNote({
         >
           <IconAlert width={15} height={15} className="mt-0.5 shrink-0" style={{ color: "var(--color-warning-700)" }} />
           <p style={{ color: "var(--color-warning-700)" }}>
-            CareOS doesn't have access to your microphone. Allow it in your browser settings, or{" "}
+            Selmou AI doesn't have access to your microphone. Allow it in your browser settings, or{" "}
             <Link href={typedNoteHref} className="underline">
               type this note instead
             </Link>

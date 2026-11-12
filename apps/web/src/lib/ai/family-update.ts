@@ -264,7 +264,7 @@ export async function collectFamilyFacts(
   clientId: string,
   window: WindowSpec
 ): Promise<FamilyFacts> {
-  // UTC boundaries over an agency-local window. CareOS still has no per-tenant time-zone
+  // UTC boundaries over an agency-local window. Selmou AI still has no per-tenant time-zone
   // column (0049/0051 both flag it), so a visit scheduled in the small hours of the first
   // or last day can fall either side of a boundary the database would place differently.
   // Named here rather than papered over; it moves when that column lands.
@@ -383,7 +383,7 @@ export function toFamilyPromptFacts(
 
 /** Built-in prompt. The ACTIVE ai_prompt_template row (0057 v1) overrides it. */
 const FAMILY_SYSTEM =
-  "You are the CareOS family-update drafter for a Maryland home-care agency. You receive one JSON " +
+  "You are the Selmou AI family-update drafter for a Maryland home-care agency. You receive one JSON " +
   "object: a client's first-name label (client_label), the period covered, a list of visit facts " +
   "(date, caregiver label, activities, and short excerpts from visit notes), and the family's " +
   "consent scope (consent_scope). You write a draft that a coordinator reads, edits and approves " +

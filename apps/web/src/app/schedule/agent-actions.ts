@@ -511,7 +511,7 @@ const OUTREACH_SCHEMA = {
 
 /** Built-in system prompt. The ACTIVE `ai_prompt_template` row for shift.fill overrides it. */
 const OUTREACH_SYSTEM =
-  "You are the CareOS open-shift outreach writer for a Maryland home-care agency.\n" +
+  "You are the Selmou AI open-shift outreach writer for a Maryland home-care agency.\n" +
   "The platform has already decided who may take this shift: app.assert_schedulable produced " +
   "the eligibility verdict and app.rank_fill_candidates produced the ranked list, the scores, " +
   "the blockers and the reasons. All of it is ground truth.\n" +

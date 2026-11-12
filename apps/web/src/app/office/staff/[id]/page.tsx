@@ -164,9 +164,9 @@ export default async function StaffDetailPage({
             <SectionTitle icon={<IconLock width={16} height={16} />}>
               Revocation checklist
               {pendingRevocation.length ? (
-                <span className="ml-2"><Badge tone="danger">{pendingRevocation.length} open</Badge></span>
+                <span className="ms-2"><Badge tone="danger">{pendingRevocation.length} open</Badge></span>
               ) : (
-                <span className="ml-2"><Badge tone="success">verified</Badge></span>
+                <span className="ms-2"><Badge tone="success">verified</Badge></span>
               )}
             </SectionTitle>
             <div className="card divide-y hairline overflow-hidden">

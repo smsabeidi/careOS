@@ -236,7 +236,7 @@ function MenuButton<T extends string>({
           role="menu"
           aria-label={label}
           onKeyDown={onMenuKeyDown}
-          className="popover absolute right-0 top-[calc(100%+0.5rem)] z-50 min-w-[10.5rem] p-1"
+          className="popover absolute end-0 top-[calc(100%+0.5rem)] z-50 min-w-[10.5rem] p-1"
           style={{ "--transform-origin": "top right" } as CSSProperties}
         >
           {options.map((option) => {
@@ -252,7 +252,7 @@ function MenuButton<T extends string>({
                   onSelect(option.value);
                   close();
                 }}
-                className="flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-[13px]
+                className="flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-start text-[13px]
                            font-medium transition-colors hover:bg-[var(--color-surface-100)]"
                 style={{ color: checked ? "var(--accent-text)" : "var(--text)" }}
               >

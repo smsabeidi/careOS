@@ -4,7 +4,7 @@
    Offline · service-worker registration (docs/17 §7.6)
    ───────────────────────────────────────────────────────────────────────────
    The first service worker in this app. It exists for ONE reason: a caregiver
-   who opens CareOS with no signal should meet a page that explains itself
+   who opens Selmou AI with no signal should meet a page that explains itself
    instead of the browser's dinosaur. It is deliberately not a caching layer for
    the product.
 

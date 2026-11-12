@@ -1,4 +1,4 @@
--- CareOS E2E — arrange the synthetic universe so the journeys are REPEATABLE.
+-- Selmou AI E2E — arrange the synthetic universe so the journeys are REPEATABLE.
 -- ============================================================================
 -- Why this exists at all.
 --

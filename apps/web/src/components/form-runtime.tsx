@@ -489,7 +489,7 @@ export function FormRuntime(props: {
             <IconHistory width={15} height={15} style={{ color: "var(--text-muted)" }} />
             History
           </p>
-          <ol className="relative space-y-4 border-l pl-4 hairline">
+          <ol className="relative space-y-4 border-s ps-4 hairline">
             {props.versions.map((v) => (
               <li key={v.id} className="relative">
                 <span aria-hidden className="absolute -left-[21.5px] top-1.5 size-2.5 rounded-full border-2"

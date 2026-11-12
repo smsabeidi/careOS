@@ -204,7 +204,7 @@ export function SeparateForm({ userId, fullName }: { userId: string; fullName: s
     <form action={act} className="card flex flex-col gap-3 p-4"
       style={{ borderColor: "var(--danger, #b00020)" }}>
       <p className="text-[14px] font-medium">Separating {fullName} will, immediately:</p>
-      <ul className="ml-4 list-disc text-[13px]" style={{ color: "var(--text-secondary)" }}>
+      <ul className="ms-4 list-disc text-[13px]" style={{ color: "var(--text-secondary)" }}>
         <li>close their access — every open session goes dark at commit</li>
         <li>end their care-team assignments and vacate their future visits</li>
         <li>open the six-step revocation checklist with the 15-minute clock</li>

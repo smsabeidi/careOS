@@ -456,9 +456,25 @@ select is(
   0, 'canary: no coordinate reached a notification');
 
 -- ═══ Audit + outbox: invariant 7 holds on the machine path too ═════════════
+-- The claim is about the ONE finding this sweep detected — the open clock-in on e001 —
+-- and its attribution. Nothing above this line has switched role yet (the first
+-- pg_temp.login is far below), so this count runs as the superuser with RLS bypassed and,
+-- unscoped, it spans every tenant's exception history: "= 1" would then be a statement
+-- about how much history the database holds, not about what app.detect_missing_clock_out
+-- just wrote. 0047 emits this row via app.emit_audit_system with entity_type
+-- 'visit_exception' and the new exception's id, so the ledger row is tied back to the
+-- drill's own exception on e001. The expected 1, and the actor_kind = 'system' that is
+-- the real subject of the test, are unchanged.
 select ok(
   (select count(*) from audit.audit_event
-    where action = 'visit_exception.missing_clock_out' and actor_kind = 'system') = 1,
+    where tenant_id = 'aaaaaaaa-0000-0000-0000-000000000001'
+      and action = 'visit_exception.missing_clock_out'
+      and actor_kind = 'system'
+      and entity_type = 'visit_exception'
+      and entity_id = (select e.id from public.visit_exception e
+                        where e.tenant_id = 'aaaaaaaa-0000-0000-0000-000000000001'
+                          and e.visit_id = 'aaaaaaaa-0000-0000-0000-00000000e001'
+                          and e.kind = 'missing_clock_out')) = 1,
   'audit: a sweep-detected exception lands on the ledger as a system actor');
 select ok(
   (select count(*) from public.domain_event

@@ -855,7 +855,7 @@ const NARRATION_SCHEMA = {
 
 /** Built-in system prompt. An ACTIVE ai_prompt_template row overrides this (docs/11). */
 const HUDDLE_SYSTEM =
-  "You are the CareOS huddle narrator for a Maryland home-care agency.\n" +
+  "You are the Selmou AI huddle narrator for a Maryland home-care agency.\n" +
   "You receive one JSON object of deterministic facts computed by the platform for a single role and date. " +
   "Every count, date, name, and rank in it is ground truth.\n" +
   "Your job is to rank and narrate. Nothing else.\n" +

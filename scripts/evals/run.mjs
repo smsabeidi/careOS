@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// CareOS eval harness (WE / ST-245 — docs/16 §3.1). See README.md beside this file.
+// Selmou AI eval harness (WE / ST-245 — docs/16 §3.1). See README.md beside this file.
 //
 // Reads each capability's ACTIVE system prompt from the LOCAL database registry
 // (prompts are rows, never literals — invariant 10), runs every case in
@@ -22,7 +22,7 @@ const REQUIRED = process.env.CAREOS_EVALS_REQUIRED === "1";
 const DB_CONTAINER = process.env.CAREOS_EVALS_DB_CONTAINER ?? "supabase_db_careOS";
 const only = process.argv[2] ?? null;
 // Evaluation-only model override. The registry pin is what SHIPS; this exists because the
-// pin is CareOS vocabulary and the evaluating provider may not serve that exact id.
+// pin is Selmou AI vocabulary and the evaluating provider may not serve that exact id.
 const MODEL_OVERRIDE = process.env.CAREOS_EVALS_MODEL || null;
 
 // ST-244: a gate whose failure reason is only in the log is a gate only an admin can
@@ -177,7 +177,7 @@ for (const cap of targets) {
   const evaluated = passed + assertionFailures;
   if (evaluated === 0) {
     // Every call failed before the prompt was ever exercised. The overwhelmingly common
-    // cause is a model id the provider does not serve: `ai_capability.model` pins CareOS's
+    // cause is a model id the provider does not serve: `ai_capability.model` pins Selmou AI's
     // OWN vocabulary (D-013), which is not guaranteed to be a provider-side model name.
     // CAREOS_EVALS_MODEL overrides the pin for evaluation only — it never touches the
     // registry, so what SHIPS stays exactly what the registry says.

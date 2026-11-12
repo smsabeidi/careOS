@@ -57,7 +57,7 @@ const MAX_GOAL_CHARS = 300;
  * assistant with no rules about clinical judgement or invention.
  */
 const COACH_SYSTEM =
-  "You are the CareOS shift-note quality coach for a Maryland home-care agency. You receive one " +
+  "You are the Selmou AI shift-note quality coach for a Maryland home-care agency. You receive one " +
   'JSON object: "note", a caregiver\'s draft shift note, and "goals", the client\'s active ' +
   "care-plan goals. You offer a few optional coaching prompts to consider before saving. You are " +
   "advisory only — the note stays in the caregiver's own words.\n" +

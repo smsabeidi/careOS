@@ -1,4 +1,4 @@
-# 17 — CareOS Verified Visit & Workforce Intelligence
+# 17 — Selmou AI Verified Visit & Workforce Intelligence
 
 **Status:** v1.0 · **Owner:** Eng · **Ratified by:** D-022…D-030 (docs/00 §3) · **Supersedes:** nothing; extends docs/07 §6, docs/08 §3/§6.1, docs/09 §6, docs/10 §6, docs/16 §2
 
@@ -364,7 +364,7 @@ evv_submission: id · tenant_id · evv_record_id → evv_record(id) · adapter_i
   · request_sha256 text · submitted_at · resolved_at · created_at   [AO]
 ```
 Maryland ships as `('isas','MD', mode='reconcile', enabled=false)`. **This is correct under both
-answers to V17**: in a closed model CareOS reconciles against ISAS as system of record; in an open
+answers to V17**: in a closed model Selmou AI reconciles against ISAS as system of record; in an open
 model the same canonical record flips to `mode='capture'` with one row update and an adapter
 implementation. The build is not blocked on the answer (D-026).
 

@@ -1,6 +1,6 @@
 "use client";
 
-/** CareOS interactive primitives — the client island half of the component set.
+/** Selmou AI interactive primitives — the client island half of the component set.
  *  Kept separate from ui.tsx (which is server-safe) and re-exported from it, so
  *  callers still `import { Sheet } from "@/components/ui"`. Apple 2026 language:
  *  frosted scrim, spring-eased sheet, reduced-motion-safe via globals.css. */
@@ -80,7 +80,7 @@ export function Sheet({
   const panelBox =
     side === "bottom"
       ? "fixed inset-x-0 bottom-0 mx-auto w-full max-w-2xl max-h-[85dvh]"
-      : "fixed inset-y-0 right-0 w-[min(92vw,26rem)] max-h-dvh";
+      : "fixed inset-y-0 end-0 w-[min(92vw,26rem)] max-h-dvh";
 
   return (
     <>

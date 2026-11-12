@@ -46,7 +46,7 @@ export default function Loading() {
               <div className="skeleton h-3.5 w-32 shrink-0" />
               <div className="skeleton h-3.5 w-36 shrink-0" />
               <div className="skeleton hidden h-3.5 w-36 shrink-0 sm:block" />
-              <div className="skeleton ml-auto h-6 w-24 shrink-0 rounded-full" />
+              <div className="skeleton ms-auto h-6 w-24 shrink-0 rounded-full" />
             </div>
           ))}
         </div>

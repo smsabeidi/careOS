@@ -129,9 +129,24 @@ select is(
     where lower(email) = 'new.hire@meadowbrook.test'),
   ('accepted', 'aaaaaaaa-0000-0000-0000-00000000f001')::text,
   'accept: the invitation closed onto the new account');
+-- The ledger is global, append-only and shared by every tenant, and this block runs as
+-- the superuser — so nothing scopes the count for us the way RLS scopes the assertions
+-- that run under `authenticated`. Counted across the whole table, "3" cannot tell "this
+-- enrollment emitted three events" from "the database happens to hold three matching
+-- rows", and it passes for the wrong reason on any database with history in it. The
+-- assertion is about ONE enrollment, so it is scoped to this drill's tenant and to that
+-- enrollment's two subjects: the invitation row (`identity.invited`) and the account it
+-- opened (`identity.invitation_accepted`, `identity.role_granted`). The expected 3 is
+-- unchanged; only the predicate that chooses the rows is.
 select is(
   (select count(*)::int from audit.audit_event
-    where action in ('identity.invited','identity.invitation_accepted','identity.role_granted')),
+    where tenant_id = 'aaaaaaaa-0000-0000-0000-000000000001'
+      and action in ('identity.invited','identity.invitation_accepted','identity.role_granted')
+      and entity_id in (
+        (select i.id from public.invitation i
+          where i.tenant_id = 'aaaaaaaa-0000-0000-0000-000000000001'
+            and lower(i.email) = 'new.hire@meadowbrook.test'),
+        'aaaaaaaa-0000-0000-0000-00000000f001')),
   3, 'accept: the whole enrollment story is on the audit ledger');
 
 -- ── Expiry + revocation ────────────────────────────────────────────────────

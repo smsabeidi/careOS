@@ -375,7 +375,7 @@ const FLAG_SUMMARY_SCHEMA = {
 } as const;
 
 const FLAG_SYSTEM =
-  "You are the CareOS early-warning summarizer for a Maryland home-care agency.\n" +
+  "You are the Selmou AI early-warning summarizer for a Maryland home-care agency.\n" +
   "The platform's rules engine has already detected each pattern and set its severity. You receive the deterministic series behind it.\n" +
   "- Describe only what the series shows, using the values and dates given. Never recompute, extrapolate, or project.\n" +
   "- Never diagnose, never name a condition, never state a cause, never recommend a clinical action.\n" +
@@ -775,7 +775,7 @@ const REVIEW_SCHEMA = {
 } as const;
 
 const REVIEW_SYSTEM =
-  "You are the CareOS care-plan review drafter for a Maryland home-care agency.\n" +
+  "You are the Selmou AI care-plan review drafter for a Maryland home-care agency.\n" +
   "You receive the current plan with its goals and interventions, recent records from the chart with reference labels, and deterministic facts.\n" +
   "- Every proposal must be anchored to one supplied record ref. A proposal you cannot anchor is not allowed — leave it out.\n" +
   "- Propose only goals, interventions, frequencies described in the plan, and the plan summary. Never medications, dosages, orders, diagnoses, levels of care, or discharge.\n" +

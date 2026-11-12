@@ -51,7 +51,7 @@ insert into public.cadence_rule
    'assessment.annual', 'Annual RN assessment', 'client', 'interval_days', 365, null,
    0, 30, 'high', 'rn_assessment', 'COMAR 10.07.05.12'),
   -- ⚠ The three supervisory intervals are MUTUALLY EXCLUSIVE per client — COMAR selects one
-  -- by medication-involvement level. CareOS has no medication_involvement attribute (docs/07
+  -- by medication-involvement level. Selmou AI has no medication_involvement attribute (docs/07
   -- §8 specs it; no migration creates it), so there is no way to choose. All three are
   -- defined here so the corrected UNITS are preserved and pgTAP-testable, but only the 90d
   -- default is ACTIVE. Leaving all three active triple-counts every client's supervisory

@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   /welcome — the first authenticated frame of CareOS
+   /welcome — the first authenticated frame of Selmou AI
    ───────────────────────────────────────────────────────────────────────────
    Shown once, after MFA, before somebody's home screen. It is a checklist of
    REAL work on LIVE screens rather than a tour, because the ratified training

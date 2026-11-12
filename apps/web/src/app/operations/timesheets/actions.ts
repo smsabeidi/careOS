@@ -458,8 +458,8 @@ export async function exportPayrollPeriod(fd: FormData): Promise<ExportResult> {
   ].join("\r\n");
 
   const filename = period
-    ? `careos-payroll-${period.starts_on}-to-${period.ends_on}.csv`
-    : `careos-payroll-${periodId}.csv`;
+    ? `selmou-payroll-${period.starts_on}-to-${period.ends_on}.csv`
+    : `selmou-payroll-${periodId}.csv`;
 
   /* No revalidatePath — see approveVisitHours above. A response that carries a
    * revalidated tree for this surface never settles in the browser, so the form that

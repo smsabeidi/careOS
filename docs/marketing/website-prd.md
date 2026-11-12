@@ -1,9 +1,9 @@
-# CareOS — Marketing Website PRD
+# Selmou AI — Marketing Website PRD
 
 **Audience:** Web design & build team (external) · **Owner:** Product/Founder · **Version:** 1.0 · **Date:** 2026-08-05
 **Sources:** Spec corpus `docs/00`–`docs/16` (this PRD is derived from ratified specs; nothing here is invented). Where a claim needs verification before it can go public, it is flagged inline and collected in §15.
 
-> **Purpose.** Everything the website team needs to design and write the CareOS marketing site: what the product is, who it's for, every feature worth selling, the differentiators, the proof points, the messaging bank, the recommended site structure, the design direction, and — critically — the claims-discipline rules that keep a healthcare-compliance product's marketing honest. Read §15 (claims discipline) before writing a single headline.
+> **Purpose.** Everything the website team needs to design and write the Selmou AI marketing site: what the product is, who it's for, every feature worth selling, the differentiators, the proof points, the messaging bank, the recommended site structure, the design direction, and — critically — the claims-discipline rules that keep a healthcare-compliance product's marketing honest. Read §15 (claims discipline) before writing a single headline.
 
 ---
 
@@ -13,13 +13,13 @@ Sections 2–10 are **raw material**: the product, the market, the pillars, the 
 
 ---
 
-## 2. What CareOS is
+## 2. What Selmou AI is
 
-**One-liner:** CareOS is the AI-native operating platform for home-care agencies — records that can never be lost, compliance that runs itself, a field app that works offline, and governed AI that carries the administrative load.
+**One-liner:** Selmou AI is the AI-native operating platform for home-care agencies — records that can never be lost, compliance that runs itself, a field app that works offline, and governed AI that carries the administrative load.
 
-**Elevator pitch (30 seconds):** Home-care agencies run on the founder's memory and a sprawl of overwrite-prone shared drives — while carrying HIPAA, state licensure, and federal EVV obligations that can end the business on a bad survey day. CareOS replaces that with a single, HIPAA-grade, role-aware platform: append-only records that make lost data structurally impossible, database-enforced least privilege, regulatory cadences executed by software, GPS-verified visits, a credential-gated workforce, and an intelligence layer that drafts the paperwork, fills the shifts, and briefs the team every morning — while a licensed human approves anything that matters. Staff give care. The platform runs the office.
+**Elevator pitch (30 seconds):** Home-care agencies run on the founder's memory and a sprawl of overwrite-prone shared drives — while carrying HIPAA, state licensure, and federal EVV obligations that can end the business on a bad survey day. Selmou AI replaces that with a single, HIPAA-grade, role-aware platform: append-only records that make lost data structurally impossible, database-enforced least privilege, regulatory cadences executed by software, GPS-verified visits, a credential-gated workforce, and an intelligence layer that drafts the paperwork, fills the shifts, and briefs the team every morning — while a licensed human approves anything that matters. Staff give care. The platform runs the office.
 
-**Boilerplate paragraph (for footer / press / about):** CareOS is a care-operations platform purpose-built for licensed home-care agencies. It unifies client records, clinical forms, scheduling, electronic visit verification, credentials, compliance cadences, and family communication on one system — with an append-only, tamper-evident record architecture and a governed AI layer in which artificial intelligence proposes and a licensed human disposes. CareOS is built for HIPAA compliance, designed around Maryland RSA requirements (COMAR 10.07.05) and federal EVV mandates, and engineered to an enterprise quality bar.
+**Boilerplate paragraph (for footer / press / about):** Selmou AI is a care-operations platform purpose-built for licensed home-care agencies. It unifies client records, clinical forms, scheduling, electronic visit verification, credentials, compliance cadences, and family communication on one system — with an append-only, tamper-evident record architecture and a governed AI layer in which artificial intelligence proposes and a licensed human disposes. Selmou AI is built for HIPAA compliance, designed around Maryland RSA requirements (COMAR 10.07.05) and federal EVV mandates, and engineered to an enterprise quality bar.
 
 **Category:** Home-care agency management software / care operations platform (competing set: AlayaCare, WellSky, AxisCare, Axxess, HHAeXchange).
 
@@ -42,15 +42,15 @@ The industry burden is enormous and quantifiable — these are the third-party s
 | One provider doubled referral conversion (20.7% → 44.8%) with automated referral handling | The Rowan Report |
 | Payers are auto-downcoding claims with weak documentation | Cigna policy, Oct 2025 |
 
-**The whitespace CareOS claims** (no incumbent occupies these): compliance-grade AI provenance (verifiable citations, an append-only AI ledger, surveyor-ready evidence trails), database-enforced governed autonomy, the automated daily huddle (no vendor ships one), and documentation AI for private-duty / Medicaid personal care (the entire ambient-scribe race — WellSky Scribe, Netsmart Bells, HCHB Curate — targets skilled home health / OASIS; the RSA/COMAR segment has none).
+**The whitespace Selmou AI claims** (no incumbent occupies these): compliance-grade AI provenance (verifiable citations, an append-only AI ledger, surveyor-ready evidence trails), database-enforced governed autonomy, the automated daily huddle (no vendor ships one), and documentation AI for private-duty / Medicaid personal care (the entire ambient-scribe race — WellSky Scribe, Netsmart Bells, HCHB Curate — targets skilled home health / OASIS; the RSA/COMAR segment has none).
 
 ---
 
 ## 4. Positioning & competitive frame
 
-Incumbents are broad, legacy, online-first, and AI-thin. CareOS is narrow-and-deep where it matters. The one-table thesis (this is the backbone of a "Why CareOS" or comparison page):
+Incumbents are broad, legacy, online-first, and AI-thin. Selmou AI is narrow-and-deep where it matters. The one-table thesis (this is the backbone of a "Why Selmou AI" or comparison page):
 
-| Axis | Incumbents | CareOS |
+| Axis | Incumbents | Selmou AI |
 |---|---|---|
 | Data integrity | App-level edit history at best; audits reconstructed manually | **Database-enforced append-only records + hash-chained audit trail**; survey evidence in seconds |
 | AI | Bolt-on chatbots, marketing-grade "AI" | **AI-native fabric**: governed autonomy tiers, a permissions-aware Brain, document-driven intake, agents that leave a full audit trail |
@@ -59,7 +59,7 @@ Incumbents are broad, legacy, online-first, and AI-thin. CareOS is narrow-and-de
 | Fit | Generic multi-state feature sprawl | Purpose-built for the agency operating model — then productizable |
 | Velocity & TCO | Legacy stacks, quarterly releases, per-seat sprawl | Modern integrated platform, weekly releases, a fraction of the run-rate |
 
-**The governance attack line** (use with care, §15): at least one incumbent's automation auto-resolves EVV verification failures with no human disposer. CareOS makes the opposite promise structural: anything clinical, compliance-final, or adverse to an employee **cannot execute** without a licensed human's recorded approval — enforced in the database, not in a policy PDF. When a payer asks "did AI write this?", CareOS converts a liability question into a demonstrable audit answer: every AI-touched record carries its full lineage — model, prompt version, inputs manifest, confidence, and the named human who approved it.
+**The governance attack line** (use with care, §15): at least one incumbent's automation auto-resolves EVV verification failures with no human disposer. Selmou AI makes the opposite promise structural: anything clinical, compliance-final, or adverse to an employee **cannot execute** without a licensed human's recorded approval — enforced in the database, not in a policy PDF. When a payer asks "did AI write this?", Selmou AI converts a liability question into a demonstrable audit answer: every AI-touched record carries its full lineage — model, prompt version, inputs manifest, confidence, and the named human who approved it.
 
 ---
 
@@ -68,12 +68,12 @@ Incumbents are broad, legacy, online-first, and AI-thin. CareOS is narrow-and-de
 Every page, section, and demo should ladder up to one of these.
 
 ### Pillar 1 — Nothing is ever lost. Ever.
-The industry's quiet catastrophe is overwritten and vanished records. CareOS is append-only at the database layer: every save is a new version; edits never destroy history; corrections reference what they correct; there is **no overwrite button anywhere in the product** — not in the UI, not in the API, not for administrators. When two people edit the same record, CareOS keeps both versions and walks them through a side-by-side merge; both originals are preserved and linked forever. Every consequential action lands on a tamper-evident, hash-chained audit ledger whose daily anchor hashes are exported to independent write-once storage — so even a database administrator cannot rewrite history undetected. Autosave everywhere; progress survives dead batteries, dead zones, and dropped connections.
+The industry's quiet catastrophe is overwritten and vanished records. Selmou AI is append-only at the database layer: every save is a new version; edits never destroy history; corrections reference what they correct; there is **no overwrite button anywhere in the product** — not in the UI, not in the API, not for administrators. When two people edit the same record, Selmou AI keeps both versions and walks them through a side-by-side merge; both originals are preserved and linked forever. Every consequential action lands on a tamper-evident, hash-chained audit ledger whose daily anchor hashes are exported to independent write-once storage — so even a database administrator cannot rewrite history undetected. Autosave everywhere; progress survives dead batteries, dead zones, and dropped connections.
 
 **Site copy angle:** "The record you signed is the record that exists — provably, forever."
 
 ### Pillar 2 — Compliance by construction, not by checklist.
-Regulatory cadences (initial assessments, annual reassessments, supervisory visits at the regulation's own intervals, credential expiries) are executable rules evaluated by a deterministic engine — deadlines are computed by software, never guessed by staff and never "judged" by an AI. Obligations appear on dashboards with plain-language explanations, escalate when at risk, and require a licensed nurse with a recorded reason to waive. Regulatory citations shown in the product are human-verified against primary sources with document checksums — an AI is structurally incapable of publishing a regulation in CareOS. Scheduling is credential-gated: an expired license blocks assignment automatically, with a plain-language reason. And when a surveyor says "show me," the owner exports a hash-verified evidence packet — records, signatures, audit trail, and a plain-language index — in clicks, not weekends.
+Regulatory cadences (initial assessments, annual reassessments, supervisory visits at the regulation's own intervals, credential expiries) are executable rules evaluated by a deterministic engine — deadlines are computed by software, never guessed by staff and never "judged" by an AI. Obligations appear on dashboards with plain-language explanations, escalate when at risk, and require a licensed nurse with a recorded reason to waive. Regulatory citations shown in the product are human-verified against primary sources with document checksums — an AI is structurally incapable of publishing a regulation in Selmou AI. Scheduling is credential-gated: an expired license blocks assignment automatically, with a plain-language reason. And when a surveyor says "show me," the owner exports a hash-verified evidence packet — records, signatures, audit trail, and a plain-language index — in clicks, not weekends.
 
 **Site copy angle:** "A survey should be a demonstration, not an emergency."
 
@@ -83,14 +83,14 @@ The primary users are caregivers and nurses on mid-tier phones, in homes, often 
 **Site copy angle:** "Built for a tired caregiver on a mid-tier Android in a basement — because that's who actually delivers care."
 
 ### Pillar 4 — AI that carries the load. Humans that stay in charge.
-CareOS is AI-native, not AI-decorated: forty-plus mapped automation workflows across every role, from voice-to-visit-note to intake-packet extraction to a coordination agent that fills open shifts by SMS. But the headline is governance: a tiered autonomy model (T0–T3) **enforced in the database**, in which AI drafts, ranks, narrates, and proposes — and a licensed human approves, edits, or rejects anything clinical, compliance-final, or adverse to an employee. Every AI action is a ledger row: model, prompt version, inputs, confidence, cost, disposition, approver. The Brain answers policy and operational questions with citations or abstains — retrieval runs under the asking user's own permissions, so it structurally cannot reveal what that user couldn't already see. Deterministic questions (deadlines, eligibility, money) are never delegated to a model. Per-capability kill switches, budgets, and evaluation gates round out an AI story no incumbent can tell.
+Selmou AI is AI-native, not AI-decorated: forty-plus mapped automation workflows across every role, from voice-to-visit-note to intake-packet extraction to a coordination agent that fills open shifts by SMS. But the headline is governance: a tiered autonomy model (T0–T3) **enforced in the database**, in which AI drafts, ranks, narrates, and proposes — and a licensed human approves, edits, or rejects anything clinical, compliance-final, or adverse to an employee. Every AI action is a ledger row: model, prompt version, inputs, confidence, cost, disposition, approver. The Brain answers policy and operational questions with citations or abstains — retrieval runs under the asking user's own permissions, so it structurally cannot reveal what that user couldn't already see. Deterministic questions (deadlines, eligibility, money) are never delegated to a model. Per-capability kill switches, budgets, and evaluation gates round out an AI story no incumbent can tell.
 
 **Site copy angle:** "AI proposes. A licensed human disposes. Enforced in the database, not in a slide deck."
 
 ### Pillar 5 — Security that is the architecture, not a feature page.
 Authorization lives in the database: row-level security on every table means every read and write is checked at the row, for every user, on every path — the app can have bugs; the perimeter holds. Mandatory multi-factor authentication for all staff; protected-health-information access requires an MFA-verified session. Column-level encryption for highest-sensitivity fields. No PHI in emails, push notifications, URLs, logs, or analytics — structurally, verified continuously by an automated canary suite that plants fake PHI and asserts it never leaks. Offboarded staff lose all access — web, mobile, synced device data — in a drilled ≤15-minute procedure. Every vendor in the PHI path operates under a Business Associate Agreement. Backups every five minutes; quarterly restore drills; and the field app's offline-first design means care delivery continues through any backend outage.
 
-**Site copy angle:** "We didn't add security to CareOS. We built CareOS out of it."
+**Site copy angle:** "We didn't add security to Selmou AI. We built Selmou AI out of it."
 
 ---
 
@@ -141,7 +141,7 @@ This is the exhaustive sellable-feature inventory. Feature-status flags (Live / 
 ### 6.6 Credentials, HR & the staff lifecycle
 - Credential vault per employee: licenses, TB tests, CPR, background checks, training hours — with verification workflow (AI extracts, a human verifies, expiry math stays in the deterministic engine).
 - Expiry engine feeding both the compliance dashboard and the scheduling guard: lapses block scheduling automatically.
-- Credential renewal chase: drafted, personalized reminder outreach and document re-verification on return (a 40-caregiver agency handles 200+ expiry events a year — CareOS makes it a review-and-approve flow).
+- Credential renewal chase: drafted, personalized reminder outreach and document re-verification on return (a 40-caregiver agency handles 200+ expiry events a year — Selmou AI makes it a review-and-approve flow).
 - Hiring pipeline: candidate → invite → complete employee file, with a deterministic file-readiness verdict; the owner disposes the hire itself.
 - Onboarding checklists auto-generated from role requirements; missing documents surface at onboarding, not at scheduling time.
 - Background-check orchestration (Checkr integration) with a hard, structural rule: **adjudication is always human** — the system is built so it cannot auto-adjudicate.
@@ -150,7 +150,7 @@ This is the exhaustive sellable-feature inventory. Feature-status flags (Live / 
 - Quarterly access reviews generated by the system; role and permission changes are themselves audited configuration events.
 
 ### 6.7 Intake & document intelligence
-- Upload or fax-in a referral packet; CareOS classifies the document type, extracts structured fields with per-field confidence (vision AI, two-pass self-check on low-confidence fields), validates against cross-field rules, and detects duplicates against the existing roster — **never auto-merging, never auto-committing.**
+- Upload or fax-in a referral packet; Selmou AI classifies the document type, extracts structured fields with per-field confidence (vision AI, two-pass self-check on low-confidence fields), validates against cross-field rules, and detects duplicates against the existing roster — **never auto-merging, never auto-committing.**
 - Side-by-side review: source image next to extracted fields, confidence-colored; low-confidence fields require explicit human touch; the reviewer commits, and every committed record carries import provenance.
 - A 30-page referral packet becomes a reviewed, provenance-stamped chart in minutes, every field showing its confidence and its human approver.
 - Referral triage: inbound inquiries classified and urgency-ranked, first-response drafts ready for approval — because speed-to-respond drives conversion.
@@ -165,7 +165,7 @@ This is the exhaustive sellable-feature inventory. Feature-status flags (Live / 
 - Injection-hardened: retrieved documents are treated as reference material, never as instructions; the Brain has zero ability to modify data.
 
 ### 6.9 The Daily Huddle Brief (the category-defining feature — no vendor ships one)
-- Every morning, each role opens CareOS to a brief that is already waiting: overnight call-outs, at-risk clients, coverage gaps, overdue obligations, expiring credentials, yesterday's exceptions, the unsigned queue — each item one tap from action.
+- Every morning, each role opens Selmou AI to a brief that is already waiting: overnight call-outs, at-risk clients, coverage gaps, overdue obligations, expiring credentials, yesterday's exceptions, the unsigned queue — each item one tap from action.
 - Every fact comes from deterministic queries; AI only narrates, ranks, and writes the plain-language "why this matters."
 - Owner, coordinator, and nurse editions; caregiver day-sheets in plain language — in Spanish where that's the caregiver's language.
 - The demo moment: it's 7:55 AM, the owner opens the dashboard, and the morning scramble has already been done.
@@ -190,7 +190,7 @@ This is the exhaustive sellable-feature inventory. Feature-status flags (Live / 
 
 ### 6.13 Communication, chase & escalation engine
 - Automated detection + human-approved drafted messages for: credential renewals, stale drafts, missing signatures, schedule exceptions, late notes, obligation cures.
-- SMS via a healthcare-grade path with minimized content ("Your 2:00 PM shift is confirmed — details in CareOS") — no diagnoses or care details in a text message, ever.
+- SMS via a healthcare-grade path with minimized content ("Your 2:00 PM shift is confirmed — details in Selmou AI") — no diagnoses or care details in a text message, ever.
 - On-call hotline with IVR and escalation policy; call metadata logged as compliance evidence for response-time requirements.
 - Notification center with acknowledgment trails — escalations stop when someone actually acknowledges.
 - Push notifications carry a title and a deep link, never PHI.
@@ -212,7 +212,7 @@ This is the exhaustive sellable-feature inventory. Feature-status flags (Live / 
 - Deterministic claim-readiness gates: billing export includes **only EVV-verified visits** with complete documentation and signatures — the biggest claims-error class closed by construction.
 - EVV exception pre-adjudication: deterministic rules classify every clock/schedule/authorization mismatch; AI drafts the documented correction narrative; a human approves.
 - Denial-risk pre-check before export — completeness gaps narrated in plain language ~60 days before they'd otherwise surface as denials.
-- QuickBooks Online export with idempotent references and a monthly drift report. CareOS bills; QuickBooks books.
+- QuickBooks Online export with idempotent references and a monthly drift report. Selmou AI bills; QuickBooks books.
 
 ### 6.17 Migration: switching without fear (a first-class product)
 - A decade of Google Drive folders, personal drives, and paper becomes a structured, provenance-tagged system of record: AI classifies and extracts; humans adjudicate every identity match; **nothing is deleted, nothing is auto-merged.**
@@ -282,7 +282,7 @@ This page is a sales asset, not boilerplate — buyers in this market have compl
 
 ## 9. The switching story (dedicated page or prominent section)
 
-Agencies don't fear new software; they fear losing ten years of records in the move. CareOS treats migration as a first-class engineered product (§6.17). The narrative arc for this page: (1) *We take everything* — Drive folders, personal drives, paper, email attachments; (2) *We lose nothing* — provenance-tagged, hash-verified, originals archived read-only; (3) *Humans decide every match* — no auto-merge, ever; (4) *You get a compliance audit for free* — the scorecard shows exactly where your records stand before a surveyor ever asks; (5) *You cut over in waves, with a rollback path* — pilot cohort, parallel run, then a dated, signed cutover day. Close with the reframe: "Gaps found during migration are fixable. Gaps found by a surveyor are citations."
+Agencies don't fear new software; they fear losing ten years of records in the move. Selmou AI treats migration as a first-class engineered product (§6.17). The narrative arc for this page: (1) *We take everything* — Drive folders, personal drives, paper, email attachments; (2) *We lose nothing* — provenance-tagged, hash-verified, originals archived read-only; (3) *Humans decide every match* — no auto-merge, ever; (4) *You get a compliance audit for free* — the scorecard shows exactly where your records stand before a surveyor ever asks; (5) *You cut over in waves, with a rollback path* — pilot cohort, parallel run, then a dated, signed cutover day. Close with the reframe: "Gaps found during migration are fixable. Gaps found by a surveyor are citations."
 
 ---
 
@@ -296,7 +296,7 @@ Agencies don't fear new software; they fear losing ten years of records in the m
 3. A 30-page faxed referral packet becomes a reviewed chart in under five minutes, every field showing its confidence and its human approver.
 4. A 6:02 AM call-out; by 6:04 the coordinator approves an outreach plan; by 6:20 the shift is filled — the entire chain replayable from the audit ledger.
 5. A surveyor asks "show me supervisory visits for this client"; the owner clicks once and hands over a hash-verified evidence packet.
-6. Two people edit the same note; CareOS keeps both and merges them side by side; nothing was lost.
+6. Two people edit the same note; Selmou AI keeps both and merges them side by side; nothing was lost.
 7. Airplane mode on: a full visit — clock-in, tasks, voice note, clock-out — completed offline, then synced perfectly.
 8. An owner flips a kill switch and watches an AI capability refuse politely, with a ledger row for every prior call.
 
@@ -328,15 +328,15 @@ Home
 │   ├── Field App & EVV           (Pillar 3: offline-first mobile, voice, geofenced visits)
 │   ├── AI & The Agency Brain     (Pillar 4: huddle, voice-to-note, intake intelligence, approvals inbox, governance)
 │   └── Family Portal             (updates, translation, consent-gated access)
-├── Why CareOS                    (manifesto + competitive frame + the five pillars)
-├── Switching to CareOS           (§9 migration story + scorecard)
+├── Why Selmou AI                    (manifesto + competitive frame + the five pillars)
+├── Switching to Selmou AI           (§9 migration story + scorecard)
 ├── Trust & Security              (§8 content spec)
 ├── Company / About
 ├── Book a Demo                   (primary CTA sitewide)
 └── FAQ
 ```
 
-**Home page brief.** Hero: one pillar-4 or pillar-1 headline (see §13), one demo-moment video, one CTA ("Book a demo"). Then: the problem strip (three industry stats), the five pillars as a scrolling narrative (one screen each, product visual per pillar), the governance block ("AI proposes. A licensed human disposes." with the approvals-inbox visual), the trust strip (BAA / MFA / append-only / offline-first icons — claims per §8 only), the switching teaser, final CTA. Keep it exception-led, like the product: lead with what CareOS *prevents*, not feature counts.
+**Home page brief.** Hero: one pillar-4 or pillar-1 headline (see §13), one demo-moment video, one CTA ("Book a demo"). Then: the problem strip (three industry stats), the five pillars as a scrolling narrative (one screen each, product visual per pillar), the governance block ("AI proposes. A licensed human disposes." with the approvals-inbox visual), the trust strip (BAA / MFA / append-only / offline-first icons — claims per §8 only), the switching teaser, final CTA. Keep it exception-led, like the product: lead with what Selmou AI *prevents*, not feature counts.
 
 **Per-product-page pattern.** Persona pain (one paragraph) → the demo moment (visual) → 3–5 feature blocks from §6 → the guarantee block (what's structural vs. best-effort) → cross-link to Trust → CTA.
 
@@ -360,7 +360,7 @@ Home
 - Compliance by construction. Care by humans.
 
 **Section-line bank:**
-- "Nothing is ever lost. There is no overwrite button anywhere in CareOS."
+- "Nothing is ever lost. There is no overwrite button anywhere in Selmou AI."
 - "AI proposes. A licensed human disposes. Enforced in the database, not in a policy binder."
 - "A survey should be a demonstration, not an emergency."
 - "Built for a tired caregiver on a mid-tier Android in a basement."
@@ -369,7 +369,7 @@ Home
 - "Ask anything. Get an answer with citations — or an honest 'I don't know' and the right person to ask."
 - "Gaps found during migration are fixable. Found by a surveyor, they're citations."
 - "Care delivery never blocks on our uptime."
-- "We didn't add security to CareOS. We built CareOS out of it."
+- "We didn't add security to Selmou AI. We built Selmou AI out of it."
 - "Un-clone the founder."
 - "The offline app that's honest about being offline."
 
@@ -397,7 +397,7 @@ Home
 
 This is a HIPAA-adjacent product for licensed healthcare agencies. Marketing errors here are not embarrassing — they are legally consequential. These rules bind every page:
 
-1. **Never "HIPAA-certified" or "HIPAA-compliant" as a badge.** There is no HIPAA certification. Approved framing: "built for HIPAA compliance," "HIPAA-grade architecture," "every vendor in the PHI path under a Business Associate Agreement." HIPAA compliance is a program the *agency* runs; CareOS provides the technical safeguards and the evidence machinery.
+1. **Never "HIPAA-certified" or "HIPAA-compliant" as a badge.** There is no HIPAA certification. Approved framing: "built for HIPAA compliance," "HIPAA-grade architecture," "every vendor in the PHI path under a Business Associate Agreement." HIPAA compliance is a program the *agency* runs; Selmou AI provides the technical safeguards and the evidence machinery.
 2. **No unmeasured outcome claims.** The spec corpus explicitly commits: *we do not market time-savings claims we have not measured in our own ledger.* The "235–285 hours/week" figure is an engineering estimate — publishable only labeled as such ("designed to return…," "our engineering estimate…"), never as a customer result. No fabricated testimonials, case studies, or ROI figures, ever. When real measured numbers exist (the product's own telemetry is built to produce them), they replace estimates — that's the plan.
 3. **No regulatory citation numbers on the website.** COMAR/CFR section numbers require human verification against primary sources even *inside* the product (a ratified decision). The marketing site should say "Maryland RSA requirements" / "federal EVV mandates" generically. Any specific citation must go through compliance review first.
 4. **EVV/state-integration language stays capability-level.** The exact Maryland ISAS integration modality is an open verification item. Say "designed around Maryland's state EVV program"; do not promise submission mechanics until the state integration is verified.
@@ -405,7 +405,7 @@ This is a HIPAA-adjacent product for licensed healthcare agencies. Marketing err
 6. **Every screenshot uses synthetic data only.** All demo data comes from the synthetic "Meadowbrook" universe (fictional clients, staff, addresses). Real PHI on a marketing asset is a reportable breach. Full stop. If a screenshot's provenance is uncertain, it does not ship.
 7. **Competitor claims need evidence files.** Named-competitor statements (e.g., specific automation behavior) must carry a dated source archived before publication, and go through counsel. The safer default: compare against "legacy platforms" as a category.
 8. **AI claims stay inside the governance frame.** Never "fully automated," "autonomous agents," or "AI-powered decisions." The accurate—and stronger—framing is always: AI drafts/proposes/ranks; humans approve; everything is audited. The governance *is* the differentiator; don't market it away.
-9. **Product name check.** "CareOS" is a working name flagged as rebrandable in the master index. Confirm final name and trademark clearance before domain, logo, and launch.
+9. **Product name check.** "Selmou AI" is a working name flagged as rebrandable in the master index. Confirm final name and trademark clearance before domain, logo, and launch.
 10. **No security detail beyond §8's approved altitude.** No secret-custody specifics, no internal threat-model rows, no vendor-register internals.
 11. **Product status honesty.** The site must not present roadmap features as shipped — see §16. "Coming soon" labeling or capability-level framing for in-flight work.
 12. **Industry statistics get fresh citations.** Every §3 stat re-verified against its primary source, cited with publication and date, before it renders publicly.
@@ -448,4 +448,4 @@ Framing guidance: the site may describe the full vision (it is specced, ratified
 
 ---
 
-*Prepared from the CareOS spec corpus (docs/00–16). This document sells nothing the specs don't back — that discipline is itself the brand.*
+*Prepared from the Selmou AI spec corpus (docs/00–16). This document sells nothing the specs don't back — that discipline is itself the brand.*

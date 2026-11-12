@@ -148,9 +148,18 @@ select is(
     where candidate_user_id = 'aaaaaaaa-0000-0000-0000-0000000000c1'),
   'superseded',
   'offers: the sibling offer superseded the moment the visit was taken');
+-- "the trail" is this visit's trail. The bare table count runs as the superuser (the
+-- `reset role` above), so RLS is not narrowing it to the drill's tenant the way it
+-- narrows the reads under `authenticated` — it spans every tenant's offer history, and
+-- the drill goes on to write two more trails (exhaust-probe, c1-probe) into this same
+-- tenant below. Scoped through public.offer to the one visit this section is about, the
+-- four are the two creations, the acceptance and the supersession it names.
 select is(
-  (select count(*)::int from public.offer_event), 4,
-  'offers: the trail carries both creations, the acceptance, and the supersession');
+  (select count(*)::int from public.offer_event oe
+    join public.offer o on o.id = oe.offer_id
+   where oe.tenant_id = 'aaaaaaaa-0000-0000-0000-000000000001'
+     and o.visit_id = (select id from public.visit where note = 'offer-probe-visit')),
+  4, 'offers: the trail carries both creations, the acceptance, and the supersession');
 
 -- ── Exhaustion is loud ─────────────────────────────────────────────────────
 select pg_temp.login('aaaaaaaa-0000-0000-0000-0000000000ad', 'aal2');

@@ -209,7 +209,7 @@ export function TrustEvidence({ assessment }: { assessment: TrustAssessment | nu
                   )}
                 </p>
                 {rs.length > 0 && (
-                  <ul className="mt-1 flex flex-col gap-1 pl-4">
+                  <ul className="mt-1 flex flex-col gap-1 ps-4">
                     {rs.map((r, i) => (
                       <li
                         key={`${r.code}-${r.detail_id ?? i}`}

@@ -1,4 +1,4 @@
-/** CareOS icon set — monoline, SF-Symbols-inspired: even optical weight, rounded
+/** Selmou AI icon set — monoline, SF-Symbols-inspired: even optical weight, rounded
  *  terminals, currentColor, zero dependency. Default 18px on a 24 grid. */
 import type { SVGProps } from "react";
 

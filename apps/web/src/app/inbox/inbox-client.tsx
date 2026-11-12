@@ -149,7 +149,7 @@ export function GenerateDraftsButton({ canGenerate }: { canGenerate: boolean }) 
       </button>
       <p
         aria-live="polite"
-        className="max-w-sm text-right text-[12px] leading-relaxed"
+        className="max-w-sm text-end text-[12px] leading-relaxed"
         style={{ color: result?.ok === false ? "var(--color-danger-700)" : "var(--text-muted)" }}
       >
         {pending

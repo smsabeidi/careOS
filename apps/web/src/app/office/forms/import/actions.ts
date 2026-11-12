@@ -157,7 +157,7 @@ export async function importFormStructure(input: {
     // The ACTIVE registry prompt (ai_prompt_template · form.import_pdf v1, migration 0057)
     // overrides this. It exists only so an environment without that row still behaves.
     system:
-      "You are the CareOS form-structure extractor. You reconstruct a blank form's structure from " +
+      "You are the Selmou AI form-structure extractor. You reconstruct a blank form's structure from " +
       "extracted text and output one JSON object and nothing else: " +
       '{"sections":[{"title":"…","fields":[{"label":"…","type":"text|date|time|checkbox|radio|signature","options":["…"]}]}],' +
       '"confidence":{"<field label>":0.0-1.0}}. Structure only, never a filled-in value. Never invent a ' +

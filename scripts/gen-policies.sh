@@ -77,7 +77,7 @@ nopol_count="$(printf '%s\n' "$nopol" | grep -c . || true)"
 
 tmp="$(mktemp)"
 {
-  echo "# CareOS — RLS policy catalog"
+  echo "# Selmou AI — RLS policy catalog"
   echo
   echo "**GENERATED FILE — do not edit by hand.** Regenerate with \`bash scripts/gen-policies.sh\`."
   echo "Introspected from \`pg_policies\` on a database with the full migration chain applied,"

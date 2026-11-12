@@ -383,7 +383,7 @@ export async function executeApprovedProposal(
       return {
         executed: false,
         message:
-          "Approved and recorded. CareOS does not send messages yet — copy the approved wording to send it from your own phone or email.",
+          "Approved and recorded. Selmou AI does not send messages yet — copy the approved wording to send it from your own phone or email.",
         revalidate: [],
       };
     }

@@ -6,7 +6,7 @@
  * Three things happen on this surface, and the order matters:
  *   1. Pages are added from the device. They are read with FileReader, downscaled in the
  *      browser, and sent once. They are never uploaded to storage and never written to
- *      disk on the server — CareOS records the values a person accepted and which page
+ *      disk on the server — Selmou AI records the values a person accepted and which page
  *      each came from, not the image. That is stated on screen, because a coordinator
  *      scanning a stack of paper deserves to know where it goes.
  *   2. The extraction comes back as a SIDE-BY-SIDE review: the pages on the left, every
@@ -138,7 +138,7 @@ function PagePanel({ pages, job }: { pages: UploadedPage[]; job: ExtractionJobVi
           </figure>
         ))}
         <p className="text-[12px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-          These pages are held in this browser tab only. CareOS stores the values a person accepts and
+          These pages are held in this browser tab only. Selmou AI stores the values a person accepts and
           the page each one came from — not the image.
         </p>
       </div>
@@ -355,7 +355,7 @@ export function IntakeWorkbench({
               type="file"
               accept="image/*"
               multiple
-              className="input file:mr-3 file:rounded-full file:border-0 file:bg-[var(--accent-soft)] file:px-3 file:py-1.5 file:text-[13px] file:font-medium file:text-[var(--accent-text)]"
+              className="input file:me-3 file:rounded-full file:border-0 file:bg-[var(--accent-soft)] file:px-3 file:py-1.5 file:text-[13px] file:font-medium file:text-[var(--accent-text)]"
               style={{ paddingTop: "0.5rem", height: "auto" }}
               onChange={(e) => void addFiles(e.target.files)}
               disabled={busy !== null}
